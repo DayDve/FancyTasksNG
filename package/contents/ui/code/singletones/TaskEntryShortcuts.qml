@@ -275,9 +275,9 @@ Item {
     // task that shows every screen, then one that shows only its own; with no
     // active task anywhere (to launch a pinned app), one showing every
     // screen, then any.
-    // Instances with Letter Jump turned on.
+    // Instances with Letter Jump turned on, in the icons-only mode it's for.
     function letterJumpTargets() {
-        return targets.filter(target => target.config.keyboardHints);
+        return targets.filter(target => target.config.keyboardHints && target.iconsOnly);
     }
 
     function dispatchTarget(candidates = activeTargets()) {

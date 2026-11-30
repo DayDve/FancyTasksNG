@@ -120,6 +120,8 @@ Kirigami.Page {
     property bool cfg_showTaskNumbersDefault: true
     property bool cfg_keyboardHints: false
     property bool cfg_keyboardHintsDefault: false
+    property int cfg_letterJumpTimeout: 5
+    property int cfg_letterJumpTimeoutDefault: 5
     property bool cfg_minimizeActiveTaskOnClick: true
     property bool cfg_minimizeActiveTaskOnClickDefault: true
     property bool cfg_reverseMode: false

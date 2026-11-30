@@ -705,4 +705,24 @@ Item {
         }
     }
 }
+
+    // Letter Jump on a group: this window's letter, in the corner.
+    Loader {
+        id: windowHint
+        readonly property var tasksRoot: root.parentTask ? root.parentTask.tasksRoot : null
+        readonly property string hint: tasksRoot && tasksRoot.groupHintMode && tasksRoot.groupHintTask === root.parentTask
+            ? tasksRoot.groupHintLabel(root.index) : ""
+        active: hint !== ""
+        z: 1000
+        // On a thumbnail in its middle and larger; in a list, by the title.
+        x: root.showThumbnails ? Math.round((root.width - width) / 2) : Kirigami.Units.smallSpacing
+        y: root.showThumbnails ? Math.round((root.height - height) / 2) : Kirigami.Units.smallSpacing
+        sourceComponent: Badge {
+            height: Math.round(Kirigami.Units.gridUnit * (root.showThumbnails ? 2 : 1.1))
+            colorMode: 4
+            // Shown only with a number; the letter replaces it.
+            number: root.index + 1
+            textOverride: windowHint.hint
+        }
+    }
 }

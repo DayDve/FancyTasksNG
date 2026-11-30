@@ -65,6 +65,14 @@ PlasmoidItem {
     function hintLabel(index: int): string {
         return index >= 0 && index < hintAssignment.length ? hintAssignment[index].label : "";
     }
+    // A group's letter pressed: its windows get letters in the group's
+    // tooltip (thumbnails or a list, as a click on the group shows it).
+    property bool groupHintMode: false
+    property Task groupHintTask: null
+    property var groupHintAssignment: []
+    function groupHintLabel(index: int): string {
+        return index >= 0 && index < groupHintAssignment.length ? groupHintAssignment[index].label : "";
+    }
     function assignHints(): void {
         tasks.hintAssignment = TaskTools.assignHintKeys(internalTaskRepeater.count);
     }
@@ -267,6 +275,10 @@ PlasmoidItem {
         function onKeyboardHintsChanged() {
             TaskEntryShortcuts.refresh();
         }
+        // Letter Jump is for the icons-only mode only.
+        function onIconOnlyChanged() {
+            TaskEntryShortcuts.refresh();
+        }
         function onShowOnlyCurrentDesktopChanged() {
             modelUpdateTimer.restart();
             tasks.filteredTasksModel.invalidateFilter();
@@ -462,11 +474,12 @@ PlasmoidItem {
 
     // The one place a hovered tooltip closes: once neither its task nor the
     // tooltip (nor a thumbnail's menu) has the cursor. The interval is the
-    // time to cross the gap between them.
+    // time to cross the gap between them. Not while Letter Jump shows a
+    // group's windows in it: it was opened from the keyboard.
     Timer {
         id: tooltipCloseTimer
         interval: 250
-        running: !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
+        running: !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
         onTriggered: {
             if (!tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
                 tasks.currentHoveredTask = null;
@@ -560,7 +573,10 @@ PlasmoidItem {
     }
 
     onWindowsHovered: (winIds, hovered) => {
-        if (!tasks.config.highlightWindows || !tasks.config.enableToolTips)
+        // Not while Letter Jump shows a group's windows: the cursor may just
+        // happen to be where a thumbnail comes up, and KWin's highlight hides
+        // every other window, the Letter Jump note too.
+        if (!tasks.config.highlightWindows || !tasks.config.enableToolTips || tasks.groupHintMode)
             return;
         DBus.SessionBus.asyncCall({
             service: "org.kde.KWin.HighlightWindow",
@@ -987,7 +1003,12 @@ PlasmoidItem {
             tasks.endHintMode();
             return;
         }
-        if (!tasks.config.keyboardHints || internalTaskRepeater.count === 0)
+        if (tasks.groupHintMode) {
+            tasks.endHintMode();
+            return;
+        }
+        // The hints are for icons: the classic panel has the titles.
+        if (!tasks.config.keyboardHints || !tasks.iconsOnly || internalTaskRepeater.count === 0)
             return;
         tasks.assignHints();
         tasks.hintMode = true;
@@ -998,8 +1019,13 @@ PlasmoidItem {
         letterJumpCountdownAnimation.restart();
     }
     function endHintMode(): void {
-        if (!tasks.hintMode)
+        if (!tasks.hintMode && !tasks.groupHintMode)
             return;
+        if (tasks.groupHintMode) {
+            tasks.groupHintMode = false;
+            tasks.groupHintTask = null;
+            tasks.dismissTooltip();
+        }
         tasks.hintMode = false;
         hintTimeout.stop();
         letterJumpPopup.visible = false;
@@ -1011,13 +1037,29 @@ PlasmoidItem {
     }
     Timer {
         id: hintTimeout
-        interval: 5000
+        interval: Math.max(1, tasks.config.letterJumpTimeout) * 1000
         onTriggered: tasks.endHintMode()
     }
     PlasmaCore.Dialog {
         id: letterJumpPopup
         // Over the task buttons, not the whole widget (it can fill the panel).
-        visualParent: taskListView
+        // On a group's windows, centered over their tooltip's frame, set by
+        // hand: with an item of a window that bypasses the window manager
+        // (the tooltip's) as visualParent, Dialog::popupPosition() places a
+        // popup outside that whole window, as it does for panels, and the
+        // tooltip's window is larger than its frame (winBgFrame, which moves
+        // inside it). Kept on the screen, as popupPosition() does.
+        readonly property bool overTooltip: tasks.groupHintMode && windowTooltipDialog.visible
+        readonly property rect screenArea: tasks.tasksModel.screenGeometry
+        visualParent: overTooltip ? null : taskListView
+        x: overTooltip ? Math.round(Math.max(screenArea.x, Math.min(screenArea.x + screenArea.width - width,
+            windowTooltipDialog.x + winBgFrame.x + (winBgFrame.width - width) / 2))) : 0
+        // Away from the panel: under the tooltip on a top panel, over it on
+        // the others.
+        y: !overTooltip ? 0 : Math.round(Math.max(screenArea.y, Math.min(screenArea.y + screenArea.height - height,
+            tasks.effectiveLocation === PlasmaCore.Types.TopEdge
+                ? windowTooltipDialog.y + winBgFrame.y + winBgFrame.height - letterJumpKeys.shadowPadding + Kirigami.Units.smallSpacing
+                : windowTooltipDialog.y + winBgFrame.y - height + letterJumpKeys.shadowPadding - Kirigami.Units.smallSpacing)))
         location: tasks.effectiveLocation
         // A popup, so it takes the keyboard; it closes on a click elsewhere.
         type: PlasmaCore.Dialog.PopupMenu
@@ -1129,7 +1171,7 @@ PlasmoidItem {
 
             Keys.onPressed: (event) => {
                 // Switched already, the popup waiting to close.
-                if (!tasks.hintMode)
+                if (!tasks.hintMode && !tasks.groupHintMode)
                     return;
                 event.accepted = true;
                 // The modifiers of the shortcut pressed again: it ends the
@@ -1139,8 +1181,40 @@ PlasmoidItem {
                         || event.key === Qt.Key_AltGr)
                     return;
                 const code = event.nativeScanCode;
+                if (tasks.groupHintMode) {
+                    const group = tasks.groupHintTask;
+                    const child = tasks.groupHintAssignment.findIndex(hint => hint.code === code);
+                    const groupIndex = group ? group.modelIndex() : null;
+                    if (!group || child < 0 || !groupIndex || !groupIndex.valid) {
+                        tasks.endHintMode();
+                        return;
+                    }
+                    tasks.groupHintMode = false;
+                    tasks.groupHintTask = null;
+                    hintTimeout.stop();
+                    tasks.dismissTooltip();
+                    tasks.tasksModel.requestActivate(tasks.tasksModel.makeModelIndex(groupIndex.row, child));
+                    letterJumpClose.restart();
+                    return;
+                }
                 const index = tasks.hintAssignment.findIndex(hint => hint.code === code);
                 const task = index >= 0 ? internalTaskRepeater.itemAt(index) as Task : null;
+                // A group combined into one button: its windows' letters
+                // next, in its tooltip. (Not combined, every window has a
+                // button and a letter of its own.)
+                if (task && task.model.IsGroupParent && tasks.config.groupPopups) {
+                    const groupIndex = task.modelIndex();
+                    tasks.hintMode = false;
+                    tasks.groupHintTask = task;
+                    tasks.groupHintAssignment = TaskTools.assignHintKeys(tasks.tasksModel.rowCount(groupIndex));
+                    tasks.groupHintMode = true;
+                    tasks.cancelHighlightWindows();
+                    // As on hover: thumbnails when they're on.
+                    tasks.showTooltip(task, false);
+                    hintTimeout.restart();
+                    letterJumpCountdownAnimation.restart();
+                    return;
+                }
                 // Esc, or a key with no task: nothing is switched.
                 if (!task) {
                     tasks.endHintMode();
@@ -1549,7 +1623,8 @@ PlasmoidItem {
         flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.BypassWindowManagerHint
         hideOnWindowDeactivate: false
 
-        readonly property bool shouldShow: tasks.config.enableToolTips && tasks.currentHoveredTask !== null
+        // Letter Jump shows a group's tooltip with tooltips turned off too.
+        readonly property bool shouldShow: (tasks.config.enableToolTips || tasks.groupHintMode) && tasks.currentHoveredTask !== null
         visible: (shouldShow && toolTipInstance.implicitWidth > 0) || winContainer.opacity > 0
         visualParent: tooltipStrip
 
