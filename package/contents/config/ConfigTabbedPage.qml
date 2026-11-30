@@ -12,6 +12,8 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 
+import "sectionrequest.js" as SectionRequest
+
 // A settings section split into tabs: the Live Preview, then the options
 // that apply to the whole section (header), then a tab bar over a
 // scrollable form. Content declared inside an instance must be ConfigTab
@@ -55,7 +57,13 @@ ColumnLayout {
         return false;
     }
     onCurrentTabChanged: _syncTabs()
-    Component.onCompleted: _syncTabs()
+    Component.onCompleted: {
+        // Opened from a link to one of its tabs.
+        const requested = SectionRequest.take();
+        if (requested >= 0 && requested < tabColumn.children.length)
+            tabbedPage.currentTab = requested;
+        _syncTabs();
+    }
 
 
     LivePreview {

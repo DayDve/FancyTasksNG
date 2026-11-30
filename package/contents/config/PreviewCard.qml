@@ -59,6 +59,8 @@ AbstractButton {
     property bool buttonBackground: true
     // Show the Meta+N numbers, as while Meta is held.
     property bool taskNumbers: false
+    // Show the Letter Jump letters.
+    property bool letterHints: false
     readonly property int maxTasks: card.classic ? card.classicTasks : card.iconTasks
     // A classic button's width here: its share of the card. Worked out
     // from the card's own width, not the panel's, which reads as 0 through
@@ -101,6 +103,7 @@ AbstractButton {
             previewModel: taskModel
             activeRow: card.maxTasks === 1 ? 0 : 1
             forceTaskNumbers: card.taskNumbers
+            forceLetterHints: card.letterHints
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter

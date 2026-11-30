@@ -38,8 +38,15 @@ KSvg.FrameSvgItem {
     property int activeChildRow: 0
     // Show the Meta+N numbers, as while Meta is held.
     property bool forceTaskNumbers: false
-    readonly property bool hintMode: false
-    function hintLabel(index: int): string { return ""; }
+    // Show the Letter Jump letters, as while it's on.
+    property bool forceLetterHints: false
+    readonly property bool hintMode: forceLetterHints
+    function hintLabel(index: int): string {
+        if (!forceLetterHints)
+            return "";
+        const hints = TaskTools.assignHintKeys(index + 1);
+        return hints[index] ? hints[index].label : "";
+    }
     readonly property bool shiftHeld: false
     readonly property bool pointerInside: false
     readonly property var iconReplacements: TaskTools.parseIconReplacements(config.iconReplacements)
