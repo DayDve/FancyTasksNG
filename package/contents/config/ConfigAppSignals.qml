@@ -30,7 +30,7 @@ ConfigPage {
         header: Kirigami.FormLayout {
             RowLayout {
                 CheckBox {
-                    text: Wrappers.i18n("Show app signals")
+                    text: Wrappers.i18n("Enable app signals")
                     checked: signalsPage.cfg_showAppSignals
                     onToggled: signalsPage.cfg_showAppSignals = checked
                 }
@@ -294,7 +294,7 @@ ConfigPage {
             }
         }
 
-        // Not affected by "Show app signals": it's the window's state, not
+        // Not affected by "Enable app signals": it's the window's state, not
         // something the app draws on its button.
         ConfigTab {
             title: Wrappers.i18n("Attention request")

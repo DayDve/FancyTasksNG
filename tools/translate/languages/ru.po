@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 16:36+0200\n"
+"POT-Creation-Date: 2026-11-30 17:23+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -155,8 +155,8 @@ msgid "App signals are turned off."
 msgstr "Показ сигналов приложений выключен."
 
 #: package/contents/config/ConfigAppSignals.qml
-msgid "Show app signals"
-msgstr "Показывать сигналы приложений"
+msgid "Enable app signals"
+msgstr "Включить сигналы приложений"
 
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Audio, notifications and progress on task buttons"
@@ -441,7 +441,7 @@ msgstr "Убивает процесс без подтверждения. Нес�
 msgid "Animation:"
 msgstr "Анимация:"
 
-#: package/contents/config/ConfigContextMenu.qml package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigContextMenu.qml package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
 msgctxt "No animation"
 msgid "None"
 msgstr "Нет"
@@ -818,12 +818,12 @@ msgstr "Только незапущенные"
 msgid "Unpinning animation:"
 msgstr "Анимация открепления:"
 
-#: package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
 msgctxt "Animation"
 msgid "Smoke"
 msgstr "Дым"
 
-#: package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigPinnedApps.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
 msgctxt "Animation"
 msgid "Shatter"
 msgstr "Осколки"
@@ -908,26 +908,41 @@ msgid "Only when the windows of an application are combined into one button."
 msgstr "Только когда окна приложения объединяются в одну кнопку."
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
+msgid "Mouse"
+msgstr "Мышь"
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Close a task with a middle click"
+msgstr "Закрывать задачу щелчком средней кнопки"
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
+msgid "Closing animation"
+msgstr "Анимация закрытия"
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Mouse Actions"
+msgstr "Действия мыши"
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Task activation"
-msgstr "Активация задач"
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/ui/main.qml
+msgctxt "Name of the mode: a letter shown on every task switches to it"
+msgid "Letter Jump"
+msgstr "Letter Jump"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-msgctxt "Shortcut keys shown on tasks"
-msgid "Show hints"
-msgstr "Показывать подсказки"
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-msgctxt "%1 is the held keys, such as Meta or Ctrl+Alt"
-msgid "While %1 is held, tasks show the keys that switch to them."
-msgstr "Пока зажато %1, на задачах видны клавиши для переключения на них."
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-msgid "Task Actions"
-msgstr "Действия с задачами"
+msgid ""
+"A mode for switching to any window from the keyboard.\n"
+"Turned on by pressing the configured shortcut (Meta+J by default).\n"
+"Pressing the matching key (shown in the hints on the task buttons) switches to the window.\n"
+"Left on timeout or with Esc."
+msgstr ""
+"Режим переключения в любое окно с клавиатуры.\n"
+"Включается нажатием настроенного сочетания (по умолчанию, Meta+J).\n"
+"Переключение в нужное окно происходит по нажатию соответствующей клавиши (показываются в подсказках на кнопках задач).\n"
+"Выход из режима по таймауту или по нажатию Esc"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
 msgctxt "@action:button opens the global shortcuts in System Settings"
@@ -935,9 +950,13 @@ msgid "Shortcuts…"
 msgstr "Сочетания клавиш…"
 
 #: package/contents/config/ConfigQuickSetup.qml
-msgctxt "App signals"
-msgid "Show"
-msgstr "Показывать"
+msgid "Keyboard Actions"
+msgstr "Действия клавиатуры"
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgctxt "App signals: turns them all on"
+msgid "Enable"
+msgstr "Включить"
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Grouping of tasks"
@@ -971,6 +990,10 @@ msgstr "Без миниатюр окон"
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "With window thumbnails"
 msgstr "С миниатюрами окон"
+
+#: package/contents/config/ConfigTaskActions.qml
+msgid "Task Actions"
+msgstr "Действия с задачами"
 
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "A settings section's description"
@@ -1008,10 +1031,6 @@ msgstr "Регулирует громкость группы"
 #: package/contents/config/ConfigTaskActions.qml
 msgid "Adjusts volume of the active window"
 msgstr "Регулирует громкость активного окна"
-
-#: package/contents/config/ConfigTaskActions.qml
-msgid "Mouse"
-msgstr "Мышь"
 
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "Mouse button clicks on tasks"
@@ -1074,10 +1093,6 @@ msgid "Brings it to the current virtual desktop"
 msgstr "Переносит на текущий рабочий стол"
 
 #: package/contents/config/ConfigTaskActions.qml
-msgid "Closing animation"
-msgstr "Анимация закрытия"
-
-#: package/contents/config/ConfigTaskActions.qml
 msgid "Click feedback"
 msgstr "Отклик на щелчок"
 
@@ -1128,22 +1143,15 @@ msgctxt "Turns a keyboard mode on"
 msgid "Enable"
 msgstr "Включить"
 
-#: package/contents/config/ConfigTaskActions.qml package/contents/ui/main.qml
-msgctxt "Name of the mode: a letter shown on every task switches to it"
-msgid "Letter Jump"
-msgstr "Letter Jump"
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "Shortcut keys shown on tasks"
+msgid "Show hints"
+msgstr "Показывать подсказки"
 
 #: package/contents/config/ConfigTaskActions.qml
-msgid ""
-"A mode for switching to any window from the keyboard.\n"
-"Turned on by pressing the configured shortcut (Meta+J by default).\n"
-"Pressing the matching key (shown in the hints on the task buttons) switches to the window.\n"
-"Left on timeout or with Esc."
-msgstr ""
-"Режим переключения в любое окно с клавиатуры.\n"
-"Включается нажатием настроенного сочетания (по умолчанию, Meta+J).\n"
-"Переключение в нужное окно происходит по нажатию соответствующей клавиши (показываются в подсказках на кнопках задач).\n"
-"Выход из режима по таймауту или по нажатию Esc"
+msgctxt "%1 is the held keys, such as Meta or Ctrl+Alt"
+msgid "While %1 is held, tasks show the keys that switch to them."
+msgstr "Пока зажато %1, на задачах видны клавиши для переключения на них."
 
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "Letter Jump: how long the letters stay without a key pressed"

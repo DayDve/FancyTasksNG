@@ -225,59 +225,106 @@ ConfigPage {
                 }
             }
 
-            ConfigPanel {
-                // --- Keyboard ---
-                Kirigami.Heading {
-                    level: 4
-                    type: Kirigami.Heading.Type.Primary
-                    text: Wrappers.i18n("Keyboard")
+            // --- Mouse and keyboard, side by side and of one height; one
+            // under the other in a narrow window ---
+            GridLayout {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
+                columns: width >= Kirigami.Units.gridUnit * 30 ? 2 : 1
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
+
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18n("Mouse")
+                    }
+                    // The middle button's action is "Closes window or group",
+                    // or else the default, "Opens a new window".
+                    CheckBox {
+                        id: quickMiddleClose
+                        text: Wrappers.i18n("Close a task with a middle click")
+                        checked: quickPage.cfg_middleClickAction === 1
+                        onToggled: quickPage.cfg_middleClickAction = checked ? 1 : quickPage.cfg_middleClickActionDefault
+                    }
+                    // The animations are played in the icons-only mode.
+                    // Under its checkbox, the label over the pictures: the
+                    // panel is half the page wide.
+                    ColumnLayout {
+                        visible: quickMiddleClose.checked && quickPage.cfg_iconOnly === 1
+                        Layout.leftMargin: Kirigami.Units.gridUnit
+                        Label {
+                            text: Wrappers.i18n("Closing animation")
+                        }
+                        AnimationCards {
+                            choices: [
+                                { text: Wrappers.i18nc("No animation", "None"), effect: "" },
+                                { text: Wrappers.i18nc("Animation", "Smoke"), effect: "smoke" },
+                                { text: Wrappers.i18nc("Animation", "Shatter"), effect: "shatter" }
+                            ]
+                            currentIndex: quickPage.cfg_closeAnimation
+                            onActivated: (index) => quickPage.cfg_closeAnimation = index
+                        }
+                    }
+                    Item { Layout.fillHeight: true }
+                    SectionLink {
+                        cfgPage: quickPage
+                        section: "ConfigTaskActions.qml"
+                        tab: 0
+                        icon.name: "input-mouse"
+                        text: Wrappers.i18n("Mouse Actions")
+                    }
                 }
-                // The picture follows the switches; it isn't a choice itself.
-                RowLayout {
-                    spacing: Kirigami.Units.largeSpacing
+
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18n("Keyboard")
+                    }
+                    // The picture follows the switch; it isn't a choice itself.
                     PreviewCard {
                         implicitWidth: Kirigami.Units.gridUnit * 13
                         cfgPage: quickPage
-                        taskNumbers: quickPage.cfg_taskEntryShortcuts && quickPage.cfg_showTaskNumbers
+                        letterHints: quickPage.cfg_keyboardHints && quickPage.cfg_iconOnly === 1
                         hoverEnabled: false
                         focusPolicy: Qt.NoFocus
                         Accessible.ignored: true
                     }
-                    ColumnLayout {
-                        RowLayout {
-                            CheckBox {
-                                id: quickTaskEntryShortcuts
-                                text: Wrappers.i18n("Task activation")
-                                checked: quickPage.cfg_taskEntryShortcuts
-                                onToggled: quickPage.cfg_taskEntryShortcuts = checked
-                            }
+                    RowLayout {
+                        CheckBox {
+                            id: quickLetterJump
+                            enabled: quickPage.cfg_iconOnly === 1
+                            text: Wrappers.i18nc("Name of the mode: a letter shown on every task switches to it", "Letter Jump")
+                            checked: quickPage.cfg_keyboardHints
+                            onToggled: quickPage.cfg_keyboardHints = checked
                         }
-                        RowLayout {
-                            Item { implicitWidth: Kirigami.Units.gridUnit }
-                            CheckBox {
-                                enabled: quickTaskEntryShortcuts.checked
-                                text: Wrappers.i18nc("Shortcut keys shown on tasks", "Show hints")
-                                checked: quickPage.cfg_showTaskNumbers
-                                onToggled: quickPage.cfg_showTaskNumbers = checked
-                            }
-                            ConfigHint {
-                                info: Wrappers.i18nc("%1 is the held keys, such as Meta or Ctrl+Alt", "While %1 is held, tasks show the keys that switch to them.", TaskEntryShortcuts.heldModifiersName)
-                            }
+                        ConfigHint {
+                            target: quickLetterJump
+                            reason: Wrappers.i18n("Only in the icons-only mode.")
+                            info: Wrappers.i18n("A mode for switching to any window from the keyboard.\nTurned on by pressing the configured shortcut (Meta+J by default).\nPressing the matching key (shown in the hints on the task buttons) switches to the window.\nLeft on timeout or with Esc.")
+                        }
+                        Button {
+                            icon.name: "configure-shortcuts"
+                            text: TaskEntryShortcuts.letterJumpKey > 0
+                                ? TaskEntryShortcuts.sequenceName(TaskEntryShortcuts.letterJumpKey)
+                                : Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
+                            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
                         }
                     }
-                }
-                RowLayout {
+                    Item { Layout.fillHeight: true }
                     SectionLink {
                         cfgPage: quickPage
                         section: "ConfigTaskActions.qml"
+                        tab: 1
                         icon.name: "input-keyboard"
-                        text: Wrappers.i18n("Task Actions")
-                    }
-                    // The keys are set there, one shortcut per task.
-                    Button {
-                        icon.name: "configure-shortcuts"
-                        text: Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
-                        onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
+                        text: Wrappers.i18n("Keyboard Actions")
                     }
                 }
             }
@@ -300,7 +347,7 @@ ConfigPage {
                     }
                     RowLayout {
                         CheckBox {
-                            text: Wrappers.i18nc("App signals", "Show")
+                            text: Wrappers.i18nc("App signals: turns them all on", "Enable")
                             checked: quickPage.cfg_showAppSignals
                             onToggled: quickPage.cfg_showAppSignals = checked
                         }

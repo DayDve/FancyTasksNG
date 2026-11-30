@@ -300,7 +300,7 @@ Item {
 
 
     property bool completed: false
-    // The audio mark, the count and progress all hide with "Show app signals".
+    // The audio mark, the count and progress all hide with "Enable app signals" off.
     readonly property bool audioIndicatorsEnabled: task.config.showAppSignals && task.config.indicateAudioStreams
     readonly property bool countEnabled: task.config.showAppSignals && task.config.showBadges
     readonly property bool progressRingVisible: !!(task.model && task.model.IsWindow) && task.taskProgress >= 0
