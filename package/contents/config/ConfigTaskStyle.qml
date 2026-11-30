@@ -17,6 +17,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: stylePage
     fullTitle: Wrappers.i18n("Task Styling")
+    description: Wrappers.i18nc("A settings section's description", "Settings for how the task buttons look.")
 
     readonly property bool iconsOnly: stylePage.cfg_iconOnly === 1
     // 0 = on all buttons, 1 = only on the active and hovered ones, 2 = none.

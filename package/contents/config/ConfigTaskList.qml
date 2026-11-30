@@ -17,6 +17,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: listPage
     fullTitle: Wrappers.i18n("Task List")
+    description: Wrappers.i18nc("A settings section's description", "Settings for filtering, sorting and grouping the tasks.")
 
     ConfigTabbedPage {
         cfg_page: listPage

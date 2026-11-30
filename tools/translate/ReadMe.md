@@ -26,8 +26,8 @@ Everything is managed via `make` from the **root directory of the project**:
 ## Status
 | Locale   | Lines   | % Done |
 |----------|---------|--------|
-| Template | 486     |        |
-| nl       | 52/486  | 10%    |
-| pt_BR    | 55/486  | 11%    |
-| ru       | 486/486 | 100%   |
-| zh_CN    | 52/486  | 10%    |
+| Template | 495     |        |
+| nl       | 52/495  | 10%    |
+| pt_BR    | 55/495  | 11%    |
+| ru       | 495/495 | 100%   |
+| zh_CN    | 52/495  | 10%    |

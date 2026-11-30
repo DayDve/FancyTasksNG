@@ -57,6 +57,7 @@ ColumnLayout {
     onCurrentTabChanged: _syncTabs()
     Component.onCompleted: _syncTabs()
 
+
     LivePreview {
         cfg_page: tabbedPage.cfg_page
         location: tabbedPage.cfg_page.plasmoidLocation
@@ -66,17 +67,31 @@ ColumnLayout {
         visible: tabbedPage.showPreview && tabbedPage.cfg_page.plasmoidLocation !== PlasmaCore.Types.Floating
     }
 
+    // What the section is for, under the Live Preview, as an information message.
+    Kirigami.InlineMessage {
+        Layout.fillWidth: true
+        Layout.leftMargin: Kirigami.Units.gridUnit
+        Layout.rightMargin: Kirigami.Units.gridUnit
+        type: Kirigami.MessageType.Information
+        text: tabbedPage.cfg_page.description ?? ""
+        visible: text !== ""
+    }
+
+    // With a single framed tab, the options of the whole section go on its
+    // panel, first: two panels would split one group of options in two.
+    readonly property bool _headerOnTab: header !== null && tabActions.count === 1 && framed && currentTabFramed
+
     // The options of the whole section, on their own panel.
     ConfigPanel {
         Layout.leftMargin: Kirigami.Units.gridUnit
         Layout.rightMargin: Kirigami.Units.gridUnit
-        visible: tabbedPage.header !== null
+        visible: tabbedPage.header !== null && !tabbedPage._headerOnTab
 
         Loader {
             id: headerLoader
             Layout.preferredWidth: (item as Item)?.implicitWidth ?? 0
             Layout.maximumWidth: parent.width
-            active: tabbedPage.header !== null
+            active: tabbedPage.header !== null && !tabbedPage._headerOnTab
             sourceComponent: tabbedPage.header
         }
     }
@@ -110,7 +125,9 @@ ColumnLayout {
     // nothing to say, so the form under it doesn't jump.
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
-        visible: tabbedPage._hasUnavailableTabs
+        // Not with the section's options on the tab: what greys it out is
+        // right above it.
+        visible: tabbedPage._hasUnavailableTabs && !tabbedPage._headerOnTab
         opacity: !!tabbedPage._currentTabItem && !tabbedPage._currentTabItem.available ? 1 : 0
         spacing: Kirigami.Units.smallSpacing
         Kirigami.Icon {
@@ -134,6 +151,14 @@ ColumnLayout {
             framed: tabbedPage.framed && tabbedPage.currentTabFramed
             width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, maxWidth)
             x: Math.round((parent.width - width) / 2)
+
+            Loader {
+                Layout.preferredWidth: (item as Item)?.implicitWidth ?? 0
+                Layout.maximumWidth: parent.width
+                visible: active
+                active: tabbedPage._headerOnTab
+                sourceComponent: tabbedPage.header
+            }
 
             Item {
                 id: tabColumn

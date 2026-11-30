@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 14:21+0200\n"
+"POT-Creation-Date: 2026-11-30 16:36+0200\n"
 "PO-Revision-Date: 2023-07-13 22:27+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -18,19 +18,20 @@ msgstr ""
 "X-Generator: Poedit 3.3.2\n"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration:"
+msgctxt "A settings section's description"
+msgid "Other settings that fit in no other section."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Export Configuration…"
+msgid "Export Settings…"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Import Configuration…"
+msgid "Import Settings…"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Export Fancy Tasks NG Configuration"
+msgid "Export Fancy Tasks NG Settings"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
@@ -38,7 +39,7 @@ msgid "Fancy Tasks NG settings (*.zip)"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Import Fancy Tasks NG Configuration"
+msgid "Import Fancy Tasks NG Settings"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
@@ -46,19 +47,19 @@ msgid "Fancy Tasks NG settings (*.zip *.json)"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration exported successfully."
+msgid "Settings exported."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Failed to export configuration."
+msgid "Failed to export the settings."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Failed to read the configuration file."
+msgid "Failed to read the file."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "This file is not a valid Fancy Tasks NG configuration."
+msgid "The file has no Fancy Tasks NG settings."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
@@ -134,7 +135,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration imported. Click Apply to save the changes."
+msgid "Settings imported. Click Apply to save them."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/IconReplacementList.qml
@@ -143,6 +144,11 @@ msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigQuickSetup.qml
 msgid "App Signals"
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A settings section's description"
+msgid "Settings for showing notifications, audio playback, operation progress and attention requests on the task buttons."
 msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
@@ -339,6 +345,11 @@ msgid "Context Menu"
 msgstr ""
 
 #: package/contents/config/ConfigContextMenu.qml
+msgctxt "A settings section's description"
+msgid "Settings for the context menus of the tasks and of the widget."
+msgstr ""
+
+#: package/contents/config/ConfigContextMenu.qml
 msgid "Task Menu"
 msgstr ""
 
@@ -496,6 +507,11 @@ msgstr ""
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Task Layout"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgctxt "A settings section's description"
+msgid "Settings for the size and placement of the task buttons and the font of the text on them."
 msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
@@ -737,6 +753,11 @@ msgid "Pinned Applications"
 msgstr ""
 
 #: package/contents/config/ConfigPinnedApps.qml
+msgctxt "A settings section's description"
+msgid "Settings related to pinning applications in the widget."
+msgstr ""
+
+#: package/contents/config/ConfigPinnedApps.qml
 msgid "Default Web Browser"
 msgstr ""
 
@@ -786,10 +807,6 @@ msgid "Default Application"
 msgstr ""
 
 #: package/contents/config/ConfigPinnedApps.qml
-msgid "Add applications to pin to the taskbar. Drag items to reorder them."
-msgstr ""
-
-#: package/contents/config/ConfigPinnedApps.qml
 msgid "Unpin app by dragging its icon off the panel"
 msgstr ""
 
@@ -829,6 +846,11 @@ msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Quick Setup"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgctxt "A settings section's description"
+msgid "The main settings of the widget on one page."
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
@@ -947,6 +969,11 @@ msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "With window thumbnails"
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "A settings section's description"
+msgid "Settings for what the mouse and the keyboard do on the task buttons."
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
@@ -1133,6 +1160,11 @@ msgid "Letter Jump has no shortcut. Set one in System Settings."
 msgstr ""
 
 #: package/contents/config/ConfigTaskList.qml
+msgctxt "A settings section's description"
+msgid "Settings for filtering, sorting and grouping the tasks."
+msgstr ""
+
+#: package/contents/config/ConfigTaskList.qml
 msgid "Filters"
 msgstr ""
 
@@ -1238,6 +1270,11 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskList.qml
 msgid "Only for manual sorting."
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A settings section's description"
+msgid "Settings for how the task buttons look."
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
@@ -1441,6 +1478,11 @@ msgid "Task Tooltips"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
+msgctxt "A settings section's description"
+msgid "Settings for the tooltips of the task buttons."
+msgstr ""
+
+#: package/contents/config/ConfigTooltips.qml
 msgid "Show tooltips when hovering over task buttons"
 msgstr ""
 
@@ -1518,6 +1560,11 @@ msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group."
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "A settings section's description"
+msgid "Settings for the indicators of open windows on the task buttons."
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml

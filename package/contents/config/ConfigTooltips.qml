@@ -19,6 +19,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: tooltipsPage
     fullTitle: Wrappers.i18n("Task Tooltips")
+    description: Wrappers.i18nc("A settings section's description", "Settings for the tooltips of the task buttons.")
 
 
     ConfigTabbedPage {

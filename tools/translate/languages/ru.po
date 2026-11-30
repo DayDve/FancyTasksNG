@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 14:21+0200\n"
+"POT-Creation-Date: 2026-11-30 16:36+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -16,48 +16,49 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration:"
-msgstr "Конфигурация:"
+msgctxt "A settings section's description"
+msgid "Other settings that fit in no other section."
+msgstr "Прочие настройки, не вошедшие в другие разделы."
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Export Configuration…"
-msgstr "Экспортировать конфигурацию…"
+msgid "Export Settings…"
+msgstr "Экспорт настроек…"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Import Configuration…"
-msgstr "Импортировать конфигурацию…"
+msgid "Import Settings…"
+msgstr "Импорт настроек…"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Export Fancy Tasks NG Configuration"
-msgstr "Экспорт конфигурации Fancy Tasks NG"
+msgid "Export Fancy Tasks NG Settings"
+msgstr "Экспорт настроек Fancy Tasks NG"
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Fancy Tasks NG settings (*.zip)"
 msgstr "Настройки Fancy Tasks NG (*.zip)"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Import Fancy Tasks NG Configuration"
-msgstr "Импорт конфигурации Fancy Tasks NG"
+msgid "Import Fancy Tasks NG Settings"
+msgstr "Импорт настроек Fancy Tasks NG"
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Fancy Tasks NG settings (*.zip *.json)"
 msgstr "Настройки Fancy Tasks NG (*.zip *.json)"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration exported successfully."
-msgstr "Конфигурация успешно экспортирована."
+msgid "Settings exported."
+msgstr "Настройки экспортированы."
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Failed to export configuration."
-msgstr "Не удалось экспортировать конфигурацию."
+msgid "Failed to export the settings."
+msgstr "Не удалось экспортировать настройки."
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Failed to read the configuration file."
-msgstr "Не удалось прочитать файл конфигурации."
+msgid "Failed to read the file."
+msgstr "Не удалось прочитать файл."
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "This file is not a valid Fancy Tasks NG configuration."
-msgstr "Этот файл не является корректной конфигурацией Fancy Tasks NG."
+msgid "The file has no Fancy Tasks NG settings."
+msgstr "В файле нет настроек Fancy Tasks NG."
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
 msgctxt "Short section name in the settings sidebar"
@@ -133,8 +134,8 @@ msgstr[1] "%2 (%1 приложения)"
 msgstr[2] "%2 (%1 приложений)"
 
 #: package/contents/config/ConfigAdvanced.qml
-msgid "Configuration imported. Click Apply to save the changes."
-msgstr "Конфигурация импортирована. Нажмите «Применить», чтобы сохранить изменения."
+msgid "Settings imported. Click Apply to save them."
+msgstr "Настройки импортированы. Нажмите «Применить», чтобы сохранить их."
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/IconReplacementList.qml
 msgid "Failed to import the icon replacements."
@@ -143,6 +144,11 @@ msgstr "Не удалось импортировать замены значко
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigQuickSetup.qml
 msgid "App Signals"
 msgstr "Сигналы приложений"
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A settings section's description"
+msgid "Settings for showing notifications, audio playback, operation progress and attention requests on the task buttons."
+msgstr "Настройка отображения уведомлений, воспроизведения звука, прогресса операций и запросов внимания на кнопках задач."
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "App signals are turned off."
@@ -338,6 +344,11 @@ msgid "Context Menu"
 msgstr "Контекстное меню"
 
 #: package/contents/config/ConfigContextMenu.qml
+msgctxt "A settings section's description"
+msgid "Settings for the context menus of the tasks and of the widget."
+msgstr "Настройка контекстного меню задач и виджета."
+
+#: package/contents/config/ConfigContextMenu.qml
 msgid "Task Menu"
 msgstr "Меню задачи"
 
@@ -497,6 +508,11 @@ msgstr "В меню по правому щелчку мимо кнопок за�
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Task Layout"
 msgstr "Расстановка задач"
+
+#: package/contents/config/ConfigLayout.qml
+msgctxt "A settings section's description"
+msgid "Settings for the size and placement of the task buttons and the font of the text on them."
+msgstr "Настройка размера и расположения кнопок задач и шрифта подписей на них."
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Title Font"
@@ -737,6 +753,11 @@ msgid "Pinned Applications"
 msgstr "Закреплённые приложения"
 
 #: package/contents/config/ConfigPinnedApps.qml
+msgctxt "A settings section's description"
+msgid "Settings related to pinning applications in the widget."
+msgstr "Настройки, связанные с закреплением приложений в виджете."
+
+#: package/contents/config/ConfigPinnedApps.qml
 msgid "Default Web Browser"
 msgstr "Браузер по умолчанию"
 
@@ -786,10 +807,6 @@ msgid "Default Application"
 msgstr "Приложение по умолчанию"
 
 #: package/contents/config/ConfigPinnedApps.qml
-msgid "Add applications to pin to the taskbar. Drag items to reorder them."
-msgstr "Добавьте приложения для закрепления. Перетаскивайте элементы для изменения порядка."
-
-#: package/contents/config/ConfigPinnedApps.qml
 msgid "Unpin app by dragging its icon off the panel"
 msgstr "Откреплять, перетащив значок с панели"
 
@@ -831,6 +848,11 @@ msgstr "Поиск приложений..."
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Quick Setup"
 msgstr "Быстрая настройка"
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgctxt "A settings section's description"
+msgid "The main settings of the widget on one page."
+msgstr "Основные настройки виджета на одной странице."
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Display"
@@ -949,6 +971,11 @@ msgstr "Без миниатюр окон"
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "With window thumbnails"
 msgstr "С миниатюрами окон"
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "A settings section's description"
+msgid "Settings for what the mouse and the keyboard do on the task buttons."
+msgstr "Настройка действий мыши и клавиатуры на кнопках задач."
 
 #: package/contents/config/ConfigTaskActions.qml
 msgid "Does nothing"
@@ -1138,6 +1165,11 @@ msgid "Letter Jump has no shortcut. Set one in System Settings."
 msgstr "У Letter Jump нет сочетания клавиш. Задайте его в «Параметрах системы»."
 
 #: package/contents/config/ConfigTaskList.qml
+msgctxt "A settings section's description"
+msgid "Settings for filtering, sorting and grouping the tasks."
+msgstr "Настройка фильтрации, сортировки и группировки задач."
+
+#: package/contents/config/ConfigTaskList.qml
 msgid "Filters"
 msgstr "Фильтры"
 
@@ -1244,6 +1276,11 @@ msgstr "Закреплённые всегда в начале списка"
 #: package/contents/config/ConfigTaskList.qml
 msgid "Only for manual sorting."
 msgstr "Только при ручной сортировке."
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A settings section's description"
+msgid "Settings for how the task buttons look."
+msgstr "Настройка внешнего вида кнопок задач."
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Icons"
@@ -1446,6 +1483,11 @@ msgid "Task Tooltips"
 msgstr "Всплывающие подсказки задач"
 
 #: package/contents/config/ConfigTooltips.qml
+msgctxt "A settings section's description"
+msgid "Settings for the tooltips of the task buttons."
+msgstr "Настройка всплывающих подсказок кнопок задач."
+
+#: package/contents/config/ConfigTooltips.qml
 msgid "Show tooltips when hovering over task buttons"
 msgstr "Показывать всплывающие подсказки при наведении на кнопку задачи"
 
@@ -1524,6 +1566,11 @@ msgstr "Не показывать"
 #: package/contents/config/ConfigTooltips.qml
 msgid "Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group."
 msgstr "Ряд приложений, таких как браузеры, не сообщает, в каком окне воспроизводится звук. Для них управление воспроизведением показывается одно на всю группу."
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "A settings section's description"
+msgid "Settings for the indicators of open windows on the task buttons."
+msgstr "Настройка индикаторов открытых окон на кнопках задач."
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Fancy Tasks NG indicators are turned off."

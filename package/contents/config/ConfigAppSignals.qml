@@ -19,6 +19,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: signalsPage
     fullTitle: Wrappers.i18n("App Signals")
+    description: Wrappers.i18nc("A settings section's description", "Settings for showing notifications, audio playback, operation progress and attention requests on the task buttons.")
 
     readonly property string offReason: Wrappers.i18n("App signals are turned off.")
 

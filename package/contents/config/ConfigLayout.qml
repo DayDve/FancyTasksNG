@@ -19,6 +19,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: layoutPage
     fullTitle: Wrappers.i18n("Task Layout")
+    description: Wrappers.i18nc("A settings section's description", "Settings for the size and placement of the task buttons and the font of the text on them.")
 
     // cfg_labelFont parsed; null for the system font.
     readonly property var labelFont: {

@@ -14,27 +14,24 @@ import "../ui/code/singletones"
 
 ConfigPage {
     id: advancedPage
+    description: Wrappers.i18nc("A settings section's description", "Other settings that fit in no other section.")
     ConfigTabbedPage {
         cfg_page: advancedPage
         // Nothing here changes the task buttons.
         showPreview: false
 
         ConfigTab {
-            Label {
-                text: Wrappers.i18n("Configuration:")
-            }
-
             RowLayout {
                 spacing: Kirigami.Units.smallSpacing
 
                 Button {
-                    text: Wrappers.i18n("Export Configuration…")
+                    text: Wrappers.i18n("Export Settings…")
                     icon.name: "document-export"
                     onClicked: exportFileDialog.open()
                 }
 
                 Button {
-                    text: Wrappers.i18n("Import Configuration…")
+                    text: Wrappers.i18n("Import Settings…")
                     icon.name: "document-import"
                     onClicked: importFileDialog.open()
                 }
@@ -52,7 +49,7 @@ ConfigPage {
 
             FileDialog {
                 id: exportFileDialog
-                title: Wrappers.i18n("Export Fancy Tasks NG Configuration")
+                title: Wrappers.i18n("Export Fancy Tasks NG Settings")
                 fileMode: FileDialog.SaveFile
                 // A zip: the settings and the icons of the icon replacements.
                 nameFilters: [Wrappers.i18n("Fancy Tasks NG settings (*.zip)")]
@@ -62,7 +59,7 @@ ConfigPage {
 
             FileDialog {
                 id: importFileDialog
-                title: Wrappers.i18n("Import Fancy Tasks NG Configuration")
+                title: Wrappers.i18n("Import Fancy Tasks NG Settings")
                 fileMode: FileDialog.OpenFile
                 // .json: exported before the icons came along.
                 nameFilters: [Wrappers.i18n("Fancy Tasks NG settings (*.zip *.json)")]
@@ -103,9 +100,9 @@ ConfigPage {
         configIoStatusLabel.text = "";
         DesktopActionsManager.exportConfig(path, payload, (result) => {
             if (result === "OK") {
-                advancedPage.showConfigIoStatus(Wrappers.i18n("Configuration exported successfully."), false);
+                advancedPage.showConfigIoStatus(Wrappers.i18n("Settings exported."), false);
             } else {
-                advancedPage.showConfigIoStatus(Wrappers.i18n("Failed to export configuration."), true);
+                advancedPage.showConfigIoStatus(Wrappers.i18n("Failed to export the settings."), true);
             }
         });
     }
@@ -115,7 +112,7 @@ ConfigPage {
         configIoStatusLabel.text = "";
         DesktopActionsManager.importConfig(path, (result) => {
             if (result.startsWith("ERROR:")) {
-                advancedPage.showConfigIoStatus(Wrappers.i18n("Failed to read the configuration file."), true);
+                advancedPage.showConfigIoStatus(Wrappers.i18n("Failed to read the file."), true);
                 return;
             }
             let parsed;
@@ -125,7 +122,7 @@ ConfigPage {
                 parsed = null;
             }
             if (!parsed || parsed.app !== advancedPage.configAppId || typeof parsed.settings !== "object") {
-                advancedPage.showConfigIoStatus(Wrappers.i18n("This file is not a valid Fancy Tasks NG configuration."), true);
+                advancedPage.showConfigIoStatus(Wrappers.i18n("The file has no Fancy Tasks NG settings."), true);
                 return;
             }
             DesktopActionsManager.settingsSections(sections => importDialog.ask(path, parsed, sections));
@@ -237,7 +234,7 @@ ConfigPage {
                 advancedPage[propName] = payload.settings[key];
         }
         if (!importDialog.isChecked("iconReplacements")) {
-            advancedPage.showConfigIoStatus(Wrappers.i18n("Configuration imported. Click Apply to save the changes."), false);
+            advancedPage.showConfigIoStatus(Wrappers.i18n("Settings imported. Click Apply to save them."), false);
             return;
         }
         const add = iconImportOptions.addToCurrent;
@@ -257,7 +254,7 @@ ConfigPage {
             }
             const merged = add ? Object.assign(current, map) : map;
             advancedPage.cfg_iconReplacements = Object.keys(merged).length > 0 ? JSON.stringify(merged) : "";
-            advancedPage.showConfigIoStatus(Wrappers.i18n("Configuration imported. Click Apply to save the changes."), false);
+            advancedPage.showConfigIoStatus(Wrappers.i18n("Settings imported. Click Apply to save them."), false);
         });
     }
 }

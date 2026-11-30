@@ -22,6 +22,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: quickPage
     fullTitle: Wrappers.i18n("Quick Setup")
+    description: Wrappers.i18nc("A settings section's description", "The main settings of the widget on one page.")
 
     readonly property bool iconsOnly: quickPage.cfg_iconOnly === 1
     readonly property bool onPanel: quickPage.plasmoidLocation !== PlasmaCore.Types.Floating

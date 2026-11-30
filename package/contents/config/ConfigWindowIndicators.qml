@@ -19,6 +19,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: indicatorsPage
     fullTitle: Wrappers.i18n("Window Indicators")
+    description: Wrappers.i18nc("A settings section's description", "Settings for the indicators of open windows on the task buttons.")
 
     readonly property bool isLineStyle: indicatorsPage.cfg_indicatorStyle === 0
     readonly property string offReason: Wrappers.i18n("Fancy Tasks NG indicators are turned off.")

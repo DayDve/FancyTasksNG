@@ -16,6 +16,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: menuPage
     fullTitle: Wrappers.i18n("Context Menu")
+    description: Wrappers.i18nc("A settings section's description", "Settings for the context menus of the tasks and of the widget.")
 
     ConfigTabbedPage {
         cfg_page: menuPage

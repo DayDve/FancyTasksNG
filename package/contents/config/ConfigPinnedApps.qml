@@ -17,6 +17,7 @@ import "../ui/code/singletones"
 ConfigPage {
     id: cfg_page
     fullTitle: Wrappers.i18n("Pinned Applications")
+    description: Wrappers.i18nc("A settings section's description", "Settings related to pinning applications in the widget.")
 
     property var pinnedLaunchers: cfg_page.cfg_launchers
     onPinnedLaunchersChanged: {
@@ -354,10 +355,12 @@ ConfigPage {
                 anchors.fill: parent
                 spacing: Kirigami.Units.largeSpacing
 
+                // What the section is for, under its title, as on the
+                // other pages (ConfigTabbedPage).
                 Kirigami.InlineMessage {
                     Layout.fillWidth: true
                     type: Kirigami.MessageType.Information
-                    text: Wrappers.i18n("Add applications to pin to the taskbar. Drag items to reorder them.")
+                    text: cfg_page.description
                     visible: true
                 }
 
