@@ -332,7 +332,8 @@ Item {
         (task.contextMenu && task.contextMenu.status === PlasmaExtras.Menu.Open)
 
 
-    readonly property bool isBadgeHovered: badgeLoader.item ? (badgeLoader.item as TaskBadgeOverlay).hovered : false
+    // The cast is null while the loader's item isn't a TaskBadgeOverlay yet.
+    readonly property bool isBadgeHovered: (badgeLoader.item as TaskBadgeOverlay)?.hovered ?? false
     readonly property bool containsMouse: task.interactive && (hoverHandler.hovered || isBadgeHovered)
 
     // Where the cursor was when a click hid the tooltip; null otherwise.
