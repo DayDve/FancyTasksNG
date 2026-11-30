@@ -1015,7 +1015,8 @@ PlasmoidItem {
         letterJumpPopup.visible = true;
         letterJumpPopup.requestActivate();
         letterJumpKeys.forceActiveFocus();
-        hintTimeout.restart();
+        if (tasks.config.letterJumpTimeoutEnabled)
+            hintTimeout.restart();
         letterJumpCountdownAnimation.restart();
     }
     function endHintMode(): void {
@@ -1105,6 +1106,8 @@ PlasmoidItem {
                     // the seconds in it.
                     Item {
                         id: letterJumpCountdown
+                        // No timeout, nothing to count down.
+                        visible: tasks.config.letterJumpTimeoutEnabled
                         implicitWidth: Math.round(Kirigami.Units.gridUnit * 1.05)
                         implicitHeight: implicitWidth
                         property real remaining: 1
@@ -1211,7 +1214,8 @@ PlasmoidItem {
                     tasks.cancelHighlightWindows();
                     // As on hover: thumbnails when they're on.
                     tasks.showTooltip(task, false);
-                    hintTimeout.restart();
+                    if (tasks.config.letterJumpTimeoutEnabled)
+                        hintTimeout.restart();
                     letterJumpCountdownAnimation.restart();
                     return;
                 }

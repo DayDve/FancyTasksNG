@@ -277,6 +277,10 @@
       <label>Whether the widget's own shortcut shows a key on every task button, to switch to it by that key.</label>
       <default>false</default>
     </entry>
+    <entry name="letterJumpTimeoutEnabled" type="Bool">
+      <label>Letter Jump: whether the letters go by themselves after letterJumpTimeout; off, only Esc, the shortcut again or a click elsewhere ends it.</label>
+      <default>true</default>
+    </entry>
     <entry name="letterJumpTimeout" type="Int">
       <label>Letter Jump: seconds before the letters go without a key pressed.</label>
       <default>5</default>

@@ -120,6 +120,8 @@ Kirigami.Page {
     property bool cfg_showTaskNumbersDefault: true
     property bool cfg_keyboardHints: false
     property bool cfg_keyboardHintsDefault: false
+    property bool cfg_letterJumpTimeoutEnabled: true
+    property bool cfg_letterJumpTimeoutEnabledDefault: true
     property int cfg_letterJumpTimeout: 5
     property int cfg_letterJumpTimeoutDefault: 5
     property bool cfg_minimizeActiveTaskOnClick: true
@@ -428,6 +430,8 @@ Kirigami.Page {
     // The sidebar is narrow and wraps long words mid-word, so its entries
     // use short names (config.qml); a page shows its full name as its title.
     property string fullTitle
+    // What the section is for, in a line under its title.
+    property string description
     Component.onCompleted: {
         if (configPage.fullTitle !== "")
             configPage.title = configPage.fullTitle;

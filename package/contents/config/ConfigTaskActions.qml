@@ -34,6 +34,7 @@ ConfigPage {
         onTriggered: TaskEntryShortcuts.readLetterJumpKey()
     }
     fullTitle: Wrappers.i18n("Task Actions")
+    description: Wrappers.i18nc("A settings section's description", "Settings for what the mouse and the keyboard do on the task buttons.")
 
     readonly property bool groupsCombined: actionsPage.cfg_groupingStrategy === 1 && actionsPage.cfg_groupPopups
 
@@ -418,12 +419,18 @@ ConfigPage {
                             onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
                         }
                     }
+                    // Off: only Esc, the shortcut again or a click elsewhere
+                    // ends the mode.
                     RowLayout {
                         enabled: letterJumpCheck.enabled && letterJumpCheck.checked
-                        Label {
+                        CheckBox {
+                            id: letterJumpTimeoutCheck
                             text: Wrappers.i18nc("Letter Jump: how long the letters stay without a key pressed", "Timeout:")
+                            checked: actionsPage.cfg_letterJumpTimeoutEnabled
+                            onToggled: actionsPage.cfg_letterJumpTimeoutEnabled = checked
                         }
                         SpinBox {
+                            enabled: letterJumpTimeoutCheck.checked
                             from: 1
                             to: 30
                             value: actionsPage.cfg_letterJumpTimeout
