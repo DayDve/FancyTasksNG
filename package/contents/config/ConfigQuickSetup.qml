@@ -64,6 +64,7 @@ ConfigPage {
                 // --- Task buttons ---
                 Kirigami.Heading {
                     level: 4
+                    type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Display")
                 }
                 RowLayout {
@@ -148,6 +149,7 @@ ConfigPage {
                 // --- Indicators and signals ---
                 Kirigami.Heading {
                     level: 4
+                    type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Window Indicators")
                 }
                 RowLayout {
@@ -226,6 +228,7 @@ ConfigPage {
                 // --- Keyboard ---
                 Kirigami.Heading {
                     level: 4
+                    type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Keyboard")
                 }
                 // The picture follows the switches; it isn't a choice itself.
@@ -291,6 +294,7 @@ ConfigPage {
                     Layout.preferredWidth: implicitWidth
                     Kirigami.Heading {
                         level: 4
+                        type: Kirigami.Heading.Type.Primary
                         text: Wrappers.i18n("App Signals")
                     }
                     RowLayout {
@@ -319,6 +323,7 @@ ConfigPage {
                     Layout.preferredWidth: implicitWidth
                     Kirigami.Heading {
                         level: 4
+                        type: Kirigami.Heading.Type.Primary
                         text: Wrappers.i18n("Grouping of tasks")
                     }
                     ButtonGroup {
@@ -369,6 +374,7 @@ ConfigPage {
                     Layout.preferredWidth: implicitWidth
                     Kirigami.Heading {
                         level: 4
+                        type: Kirigami.Heading.Type.Primary
                         text: Wrappers.i18nc("Quick Setup group", "Tooltips")
                     }
                     ButtonGroup {

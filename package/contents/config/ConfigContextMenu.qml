@@ -44,6 +44,7 @@ ConfigPage {
                     Layout.preferredWidth: 1
                     Kirigami.Heading {
                         level: 4
+                        type: Kirigami.Heading.Type.Primary
                         text: Wrappers.i18nc("Items of a task's menu", "Main")
                     }
                     RowLayout {

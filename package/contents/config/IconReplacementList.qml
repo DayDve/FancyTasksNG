@@ -359,6 +359,7 @@ ColumnLayout {
         visible: rows.length > 0
         Kirigami.Heading {
             level: 4
+            type: Kirigami.Heading.Type.Primary
             text: group.title
         }
         Repeater {
