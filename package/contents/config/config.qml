@@ -60,13 +60,13 @@ ConfigModel {
         source: "../config/ConfigContextMenu.qml"
     }
     ConfigCategory {
-        name: i18n("Advanced")
-        icon: "preferences-other"
-        source: "../config/ConfigAdvanced.qml"
-    }
-    ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Pinned Applications")
         icon: "window-pin"
         source: "../config/ConfigPinnedApps.qml"
+    }
+    ConfigCategory {
+        name: i18n("Advanced")
+        icon: "preferences-other"
+        source: "../config/ConfigAdvanced.qml"
     }
 }
