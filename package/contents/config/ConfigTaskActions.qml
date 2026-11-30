@@ -106,6 +106,7 @@ ConfigPage {
             ConfigPanel {
                 Kirigami.Heading {
                     level: 4
+                    type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18nc("Mouse button clicks on tasks", "Mouse click")
                 }
                 // Rows: the left button on the active window's button and on
@@ -201,6 +202,7 @@ ConfigPage {
             ConfigPanel {
                 Kirigami.Heading {
                     level: 4
+                    type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Mouse wheel")
                 }
                 // Rows: over a task button, over a group button, off the
@@ -321,62 +323,125 @@ ConfigPage {
         ConfigTab {
             title: Wrappers.i18n("Keyboard")
             iconName: "input-keyboard"
+            framed: false
+            wideMode: true
 
-            ConfigPanel {
-                RowLayout {
-                    CheckBox {
-                        id: taskEntryShortcuts
-                        text: Wrappers.i18n("Task activation")
-                        checked: actionsPage.cfg_taskEntryShortcuts
-                        onToggled: actionsPage.cfg_taskEntryShortcuts = checked
+            // Two panels side by side: Plasma's own mode and Letter Jump,
+            // each with what it does under its heading.
+            // Side by side and of one height; one under the other in a
+            // narrow window.
+            GridLayout {
+                id: keyboardPanels
+                Kirigami.FormData.isSection: true
+                Layout.fillWidth: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
+                columns: width >= Kirigami.Units.gridUnit * 30 ? 2 : 1
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
+
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    RowLayout {
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
+                            text: Wrappers.i18nc("Heading: the keyboard shortcuts that activate a task by its number", "Meta+1…9")
+                        }
+                        ConfigHint {
+                            info: Wrappers.i18n("Activating a task's window by a keyboard shortcut. The standard mechanism of Plasma's task manager. By default, Meta+1..9")
+                        }
                     }
-                    // The keys are set there, one shortcut per task.
-                    Button {
-                        icon.name: "configure-shortcuts"
-                        text: Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
-                        onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
+                    RowLayout {
+                        CheckBox {
+                            id: taskEntryShortcuts
+                            text: Wrappers.i18nc("Turns a keyboard mode on", "Enable")
+                            checked: actionsPage.cfg_taskEntryShortcuts
+                            onToggled: actionsPage.cfg_taskEntryShortcuts = checked
+                        }
+                        // The keys are set there, one shortcut per task.
+                        Button {
+                            icon.name: "configure-shortcuts"
+                            text: Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
+                            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
+                        }
+                    }
+                    RowLayout {
+                        Item { implicitWidth: Kirigami.Units.gridUnit }
+                        CheckBox {
+                            enabled: taskEntryShortcuts.checked
+                            text: Wrappers.i18nc("Shortcut keys shown on tasks", "Show hints")
+                            checked: actionsPage.cfg_showTaskNumbers
+                            onToggled: actionsPage.cfg_showTaskNumbers = checked
+                        }
+                        ConfigHint {
+                            info: Wrappers.i18nc("%1 is the held keys, such as Meta or Ctrl+Alt", "While %1 is held, tasks show the keys that switch to them.", TaskEntryShortcuts.heldModifiersName)
+                        }
                     }
                 }
-                RowLayout {
-                    Item { implicitWidth: Kirigami.Units.gridUnit }
-                    CheckBox {
-                        enabled: taskEntryShortcuts.checked
-                        text: Wrappers.i18nc("Shortcut keys shown on tasks", "Show hints")
-                        checked: actionsPage.cfg_showTaskNumbers
-                        onToggled: actionsPage.cfg_showTaskNumbers = checked
-                    }
-                    ConfigHint {
-                        info: Wrappers.i18nc("%1 is the held keys, such as Meta or Ctrl+Alt", "While %1 is held, tasks show the keys that switch to them.", TaskEntryShortcuts.heldModifiersName)
-                    }
-                }
+
                 // Letter Jump: its own global shortcut, Meta+J by default,
                 // changed in System Settings with the others.
-                RowLayout {
-                    CheckBox {
-                        id: letterJumpCheck
-                        text: Wrappers.i18nc("Name of the mode: a letter shown on every task switches to it", "Letter Jump")
-                        checked: actionsPage.cfg_keyboardHints
-                        onToggled: actionsPage.cfg_keyboardHints = checked
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    RowLayout {
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
+                            text: Wrappers.i18nc("Name of the mode: a letter shown on every task switches to it", "Letter Jump")
+                        }
+                        ConfigHint {
+                            info: Wrappers.i18n("A mode for switching to any window from the keyboard.\nTurned on by pressing the configured shortcut (Meta+J by default).\nPressing the matching key (shown in the hints on the task buttons) switches to the window.\nLeft on timeout or with Esc.")
+                        }
                     }
-                    ConfigHint {
-                        info: Wrappers.i18n("The shortcut shows a letter on every task; pressing that letter activates the task.")
+                    RowLayout {
+                        CheckBox {
+                            id: letterJumpCheck
+                            enabled: actionsPage.cfg_iconOnly === 1
+                            text: Wrappers.i18nc("Turns a keyboard mode on", "Enable")
+                            checked: actionsPage.cfg_keyboardHints
+                            onToggled: actionsPage.cfg_keyboardHints = checked
+                        }
+                        ConfigHint {
+                            target: letterJumpCheck
+                            reason: Wrappers.i18n("Only in the icons-only mode.")
+                        }
+                        Button {
+                            icon.name: "configure-shortcuts"
+                            text: TaskEntryShortcuts.letterJumpKey > 0
+                                ? TaskEntryShortcuts.sequenceName(TaskEntryShortcuts.letterJumpKey)
+                                : Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
+                            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
+                        }
                     }
-                    Button {
-                        icon.name: "configure-shortcuts"
-                        text: TaskEntryShortcuts.letterJumpKey > 0
-                            ? TaskEntryShortcuts.sequenceName(TaskEntryShortcuts.letterJumpKey)
-                            : Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
-                        onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
+                    RowLayout {
+                        enabled: letterJumpCheck.enabled && letterJumpCheck.checked
+                        Label {
+                            text: Wrappers.i18nc("Letter Jump: how long the letters stay without a key pressed", "Timeout:")
+                        }
+                        SpinBox {
+                            from: 1
+                            to: 30
+                            value: actionsPage.cfg_letterJumpTimeout
+                            onValueModified: actionsPage.cfg_letterJumpTimeout = value
+                        }
+                        Label {
+                            text: Wrappers.i18nc("Seconds, after a number", "s")
+                        }
                     }
-                }
-                // Registered without a key: Meta+J was taken.
-                Kirigami.InlineMessage {
-                    Layout.fillWidth: true
-                    visible: letterJumpCheck.checked && Plasmoid.configuration.keyboardHints && TaskEntryShortcuts.letterJumpKey === 0
-                    type: Kirigami.MessageType.Warning
-                    text: TaskEntryShortcuts.letterJumpKeyOwner !== ""
-                        ? Wrappers.i18nc("%1 is what has the key, such as Dolphin", "Meta+J is taken by %1. Set a shortcut for Letter Jump in System Settings.", TaskEntryShortcuts.letterJumpKeyOwner)
-                        : Wrappers.i18n("Letter Jump has no shortcut. Set one in System Settings.")
+                    // Registered without a key: Meta+J was taken.
+                    Kirigami.InlineMessage {
+                        Layout.fillWidth: true
+                        visible: letterJumpCheck.enabled && letterJumpCheck.checked && Plasmoid.configuration.keyboardHints && TaskEntryShortcuts.letterJumpKey === 0
+                        type: Kirigami.MessageType.Warning
+                        text: TaskEntryShortcuts.letterJumpKeyOwner !== ""
+                            ? Wrappers.i18nc("%1 is what has the key, such as Dolphin", "Meta+J is taken by %1. Set a shortcut for Letter Jump in System Settings.", TaskEntryShortcuts.letterJumpKeyOwner)
+                            : Wrappers.i18n("Letter Jump has no shortcut. Set one in System Settings.")
+                    }
                 }
             }
         }

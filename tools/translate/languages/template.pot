@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasksng\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 11:10+0200\n"
+"POT-Creation-Date: 2026-11-30 14:21+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -327,7 +327,8 @@ msgstr ""
 msgid "Animate task icon when a window wants attention"
 msgstr ""
 
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
+#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigTaskStyle.qml
 msgid "Only in the icons-only mode."
 msgstr ""
 
@@ -889,7 +890,7 @@ msgstr ""
 msgid "Keyboard"
 msgstr ""
 
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigQuickSetup.qml
 msgid "Task activation"
 msgstr ""
 
@@ -1087,13 +1088,41 @@ msgctxt "%1 is the Shift key"
 msgid "With %1 ‒ the system volume instead of a window's or group's"
 msgstr ""
 
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "Heading: the keyboard shortcuts that activate a task by its number"
+msgid "Meta+1…9"
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgid "Activating a task's window by a keyboard shortcut. The standard mechanism of Plasma's task manager. By default, Meta+1..9"
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "Turns a keyboard mode on"
+msgid "Enable"
+msgstr ""
+
 #: package/contents/config/ConfigTaskActions.qml package/contents/ui/main.qml
 msgctxt "Name of the mode: a letter shown on every task switches to it"
 msgid "Letter Jump"
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
-msgid "The shortcut shows a letter on every task; pressing that letter activates the task."
+msgid ""
+"A mode for switching to any window from the keyboard.\n"
+"Turned on by pressing the configured shortcut (Meta+J by default).\n"
+"Pressing the matching key (shown in the hints on the task buttons) switches to the window.\n"
+"Left on timeout or with Esc."
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "Letter Jump: how long the letters stay without a key pressed"
+msgid "Timeout:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "Seconds, after a number"
+msgid "s"
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
