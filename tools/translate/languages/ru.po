@@ -92,7 +92,7 @@ msgstr "Действия"
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
 msgctxt "Short section name in the settings sidebar"
 msgid "Task Tooltips"
-msgstr "Подсказки"
+msgstr "Тултипы"
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
 msgctxt "Short section name in the settings sidebar"
@@ -1415,11 +1415,11 @@ msgstr "Всплывающие подсказки задач"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Show tooltips when hovering over task buttons"
-msgstr "Показывать подсказки при наведении на кнопку задачи"
+msgstr "Показывать всплывающие подсказки при наведении на кнопку задачи"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Tooltips are turned off."
-msgstr "Подсказки выключены."
+msgstr "Всплывающие подсказки выключены."
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Not for pinned apps that aren't running"
@@ -1427,7 +1427,7 @@ msgstr "Кроме незапущенных закреплённых прило�
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Hide other windows when hovering over a window in the tooltip"
-msgstr "Скрывать другие окна при наведении на окно в подсказке"
+msgstr "Скрывать другие окна при наведении на окно во всплывающей подсказке"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Window thumbnails:"
@@ -1435,7 +1435,7 @@ msgstr "Миниатюры окон:"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Show window thumbnails in tooltips"
-msgstr "Показывать миниатюры окон в подсказках"
+msgstr "Показывать миниатюры окон во всплывающих подсказках"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Thumbnail aspect ratio:"
@@ -1479,7 +1479,7 @@ msgstr "Под миниатюрами"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "In group tooltips:"
-msgstr "В подсказках групп:"
+msgstr "Во всплывающих подсказках групп:"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "One panel below the windows"
@@ -1987,7 +1987,7 @@ msgstr "Активировать %1"
 #: package/contents/ui/Task.qml
 msgctxt "@info:usagetip %1 task name"
 msgid "Show Task tooltip for %1"
-msgstr "Показать подсказку для %1"
+msgstr "Показать всплывающую подсказку для %1"
 
 #: package/contents/ui/Task.qml
 msgctxt "@info:usagetip %1 task name"
