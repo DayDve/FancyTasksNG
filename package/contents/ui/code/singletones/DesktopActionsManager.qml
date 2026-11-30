@@ -278,4 +278,11 @@ Item {
         _call("RegisterTaskEntryShortcuts", "(s)", [String(component)],
               value => callback(value ? value.toString() : ""));
     }
+    function registerLetterJump(component, callback) {
+        _call("RegisterLetterJump", "(s)", [String(component)],
+              value => callback(value ? value.toString() : ""));
+    }
+    function deactivateLetterJump(component) {
+        _call("DeactivateLetterJump", "(s)", [String(component)], null);
+    }
 }

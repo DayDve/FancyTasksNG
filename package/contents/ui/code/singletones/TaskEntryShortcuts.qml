@@ -39,6 +39,18 @@ Item {
     readonly property string actionPrefix: "activate task manager entry "
     readonly property int entryCount: 10
 
+    // Letter Jump (main.qml): one more action of the same component, Meta+J
+    // by default, registered while an instance has it turned on.
+    readonly property string letterJumpAction: "fancytasksng letter jump"
+    readonly property int letterJumpDefaultKey: Qt.MetaModifier | Qt.Key_J
+    // Its key as kglobalaccel has it: -1 until read, 0 for none (Meta+J was
+    // taken by something else when it was registered).
+    property int letterJumpKey: -1
+    // Without a key: what has Meta+J, for the settings page to say.
+    property string letterJumpKeyOwner: ""
+    // "on" or "off" once registered or freed in this session.
+    property string letterJumpState: ""
+
     // Object path of the component that emits the presses, from kglobalaccel.
     property string componentPath: ""
 
@@ -56,6 +68,22 @@ Item {
         if (entryKeys.length === 0)
             return Qt.MetaModifier | (Qt.Key_1 + index);
         return entryKeys[index] || 0;
+    }
+    // A key combination as "Meta+J".
+    function sequenceName(combined) {
+        if (!combined)
+            return "";
+        const names = [];
+        if (combined & Qt.MetaModifier)
+            names.push("Meta");
+        if (combined & Qt.ControlModifier)
+            names.push("Ctrl");
+        if (combined & Qt.AltModifier)
+            names.push("Alt");
+        if (combined & Qt.ShiftModifier)
+            names.push("Shift");
+        names.push(keyName(combined));
+        return names.join("+");
     }
     function keyName(combined) {
         const key = combined & ~modifierBits & ~Qt.KeypadModifier;
@@ -124,7 +152,62 @@ Item {
             });
         }
     }
-    Component.onCompleted: readKeys()
+    Component.onCompleted: {
+        readKeys();
+        readLetterJumpKey();
+    }
+
+    function readLetterJumpKey() {
+        const reply = DBus.SessionBus.asyncCall({
+            "service": "org.kde.kglobalaccel",
+            "path": "/kglobalaccel",
+            "iface": "org.kde.KGlobalAccel",
+            "member": "shortcutKeys",
+            "arguments": [[componentName, letterJumpAction, "", ""]],
+            "signature": "(as)"
+        });
+        reply.finished.connect(() => {
+            let key = 0;
+            if (!reply.isError) {
+                const first = (reply.value || [])[0];
+                const sequence = first ? (first[0] ?? first) : null;
+                const k = sequence ? sequence[0] : null;
+                key = Number(k && typeof k === "object" ? k.value : k) || 0;
+            }
+            reply.destroy();
+            root.letterJumpKey = key;
+            if (key === 0)
+                root.readLetterJumpKeyOwner();
+            else
+                root.letterJumpKeyOwner = "";
+        });
+    }
+    // What has Meta+J: "Dolphin", or "Maximize Window (KWin)".
+    function readLetterJumpKeyOwner() {
+        const reply = DBus.SessionBus.asyncCall({
+            "service": "org.kde.kglobalaccel",
+            "path": "/kglobalaccel",
+            "iface": "org.kde.KGlobalAccel",
+            "member": "getGlobalShortcutsByKey",
+            "arguments": [letterJumpDefaultKey],
+            "signature": "(i)"
+        });
+        reply.finished.connect(() => {
+            let owner = "";
+            if (!reply.isError) {
+                // a(ssssssaiai): action, its name, component, its name, ...
+                for (const info of (reply.value || [])) {
+                    const fields = Array.from(info, String);
+                    if (fields[0] === root.letterJumpAction)
+                        continue;
+                    owner = fields[1] === fields[3] || !fields[3] ? fields[1] : fields[1] + " (" + fields[3] + ")";
+                    break;
+                }
+            }
+            reply.destroy();
+            root.letterJumpKeyOwner = owner;
+        });
+    }
 
     // Task keys: shown on the instance a press would go to while the
     // modifiers of one of the shortcuts are held, after a short delay so Meta+E and other
@@ -192,8 +275,12 @@ Item {
     // task that shows every screen, then one that shows only its own; with no
     // active task anywhere (to launch a pinned app), one showing every
     // screen, then any.
-    function dispatchTarget() {
-        const candidates = activeTargets();
+    // Instances with Letter Jump turned on.
+    function letterJumpTargets() {
+        return targets.filter(target => target.config.keyboardHints);
+    }
+
+    function dispatchTarget(candidates = activeTargets()) {
         let fallback = null;
         for (const target of candidates) {
             if (!target.hasActiveTask)
@@ -212,6 +299,12 @@ Item {
     }
 
     function handlePress(component, action) {
+        if (component === componentName && action === letterJumpAction) {
+            const target = dispatchTarget(letterJumpTargets());
+            if (target)
+                target.toggleLetterJump();
+            return;
+        }
         if (component !== componentName || !action.startsWith(actionPrefix))
             return;
         const entry = parseInt(action.slice(actionPrefix.length), 10);
@@ -223,13 +316,29 @@ Item {
     }
 
     function registerShortcuts() {
-        if (!shortcutsHandled || activeTargets().length === 0 || !helperWatcher.registered)
+        if (!shortcutsHandled || !helperWatcher.registered)
             return;
-        DesktopActionsManager.registerTaskEntryShortcuts(componentName, path => {
-            if (path)
-                root.componentPath = path;
-            root.readKeys();
-        });
+        if (activeTargets().length > 0) {
+            DesktopActionsManager.registerTaskEntryShortcuts(componentName, path => {
+                if (path)
+                    root.componentPath = path;
+                root.readKeys();
+            });
+        }
+        // Letter Jump holds its key only while an instance has it on.
+        if (letterJumpTargets().length > 0) {
+            if (letterJumpState !== "on") {
+                letterJumpState = "on";
+                DesktopActionsManager.registerLetterJump(componentName, path => {
+                    if (path)
+                        root.componentPath = path;
+                    root.readLetterJumpKey();
+                });
+            }
+        } else if (targets.length > 0 && letterJumpState !== "off") {
+            letterJumpState = "off";
+            DesktopActionsManager.deactivateLetterJump(componentName);
+        }
     }
 
     Timer {
@@ -292,6 +401,8 @@ Item {
             const id = Array.from(actionId, String);
             if (id[0] === root.componentName && String(id[1]).startsWith(root.actionPrefix))
                 readKeysTimer.restart();
+            if (id[0] === root.componentName && String(id[1]) === root.letterJumpAction)
+                root.readLetterJumpKey();
         }
         function dbusyourShortcutGotChanged() {
         }

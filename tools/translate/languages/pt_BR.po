@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-28 00:12+0200\n"
+"POT-Creation-Date: 2026-11-30 11:10+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -1086,7 +1086,7 @@ msgctxt "%1 is the Shift key"
 msgid "With %1 ‒ the system volume instead of a window's or group's"
 msgstr ""
 
-#: package/contents/config/ConfigTaskActions.qml
+#: package/contents/config/ConfigTaskActions.qml package/contents/ui/main.qml
 msgctxt "Name of the mode: a letter shown on every task switches to it"
 msgid "Letter Jump"
 msgstr ""
@@ -1096,8 +1096,12 @@ msgid "The shortcut shows a letter on every task; pressing that letter activates
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
-msgctxt "@action:button opens the widget's own shortcut page"
-msgid "Shortcut…"
+msgctxt "%1 is what has the key, such as Dolphin"
+msgid "Meta+J is taken by %1. Set a shortcut for Letter Jump in System Settings."
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgid "Letter Jump has no shortcut. Set one in System Settings."
 msgstr ""
 
 #: package/contents/config/ConfigTaskList.qml
@@ -2032,4 +2036,9 @@ msgstr ""
 #: package/contents/ui/ToolTipStreamList.qml
 msgctxt "Stream name and its number among streams with the same name"
 msgid "%1 %2"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgctxt "Shown while the Letter Jump hints are on"
+msgid "Esc ‒ cancel"
 msgstr ""

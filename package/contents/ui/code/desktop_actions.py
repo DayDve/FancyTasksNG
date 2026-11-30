@@ -25,6 +25,10 @@ Interface io.github.daydve.fancytasksng.DesktopActions:
   RegisterTaskEntryShortcuts(component) -> the component's object path
       registers the "Activate Task Manager Entry 1-10" global shortcuts
       (Meta+1 to Meta+9) under component; the shell listens to the presses
+  RegisterLetterJump(component) -> the component's object path
+      registers the Letter Jump global shortcut (Meta+J by default)
+  DeactivateLetterJump(component)
+      frees its key while Letter Jump is off; the key set for it is kept
 
 Interface io.github.daydve.fancytasksng.Config:
   ExportConfig(path, content) -> "OK" or "ERROR: ..."
@@ -979,6 +983,8 @@ SERVICE_XML = """
     <method name="StoreIcon"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
     <method name="DesktopFile"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
     <method name="RegisterTaskEntryShortcuts"><arg type="s" direction="in"/><arg type="o" direction="out"/></method>
+    <method name="RegisterLetterJump"><arg type="s" direction="in"/><arg type="o" direction="out"/></method>
+    <method name="DeactivateLetterJump"><arg type="s" direction="in"/></method>
   </interface>
   <interface name="io.github.daydve.fancytasksng.Config">
     <method name="ExportConfig">
@@ -1029,6 +1035,7 @@ class GlobalShortcuts:
     shell listens to the presses itself."""
 
     SET_PRESENT = 2  # keep the keys already on record (System Settings)
+    NO_AUTOLOADING = 4  # set exactly these keys
     IS_DEFAULT = 8
 
     def __init__(self, bus):
@@ -1037,26 +1044,50 @@ class GlobalShortcuts:
             bus, KGLOBALACCEL[0], Gio.BusNameWatcherFlags.NONE, self._on_appeared, None)
 
     def register(self, component, actions):
-        """actions: (action name, friendly name, default key combinations).
-        Returns the component's object path, which emits the presses."""
-        for name, friendly, keys in actions:
-            self.actions[(component, name)] = (friendly, keys)
-            self._register(component, name, friendly, keys)
+        """actions: (action name, friendly name, key combinations[, default
+        key combinations, when they differ]). Returns the component's object
+        path, which emits the presses."""
+        for name, friendly, keys, *default in actions:
+            defaults = default[0] if default else keys
+            self.actions[(component, name)] = (friendly, keys, defaults)
+            self._register(component, name, friendly, keys, defaults)
         return _dbus_call(*KGLOBALACCEL, "getComponent", GLib.Variant("(s)", (component,)), "(o)")[0]
 
-    def _register(self, component, name, friendly, keys):
+    def deactivate(self, component, name):
+        """Frees the action's key; registering it again brings back the key
+        on record (SET_PRESENT)."""
+        self.actions.pop((component, name), None)
+        _dbus_call(*KGLOBALACCEL, "setInactive", GLib.Variant("(as)", ([component, name, "", ""],)))
+
+    def _register(self, component, name, friendly, keys, defaults):
         # An empty component friendly name keeps the one already on record.
         action_id = [component, name, "", friendly]
         _dbus_call(*KGLOBALACCEL, "doRegister", GLib.Variant("(as)", (action_id,)))
-        sequences = [([key],) for key in keys]
-        for flags in (self.SET_PRESENT, self.IS_DEFAULT):
+        for flags, combos in ((self.SET_PRESENT, keys), (self.IS_DEFAULT, defaults)):
+            sequences = [([key],) for key in combos]
             _dbus_call(*KGLOBALACCEL, "setShortcutKeys",
                        GLib.Variant("(asa(ai)u)", (action_id, sequences, flags)), "(a(ai))")
 
+    def key_taken(self, key, component, name):
+        """Whether another action has the key: kglobalaccel itself lets two
+        components have the same one."""
+        owners = _dbus_call(*KGLOBALACCEL, "getGlobalShortcutsByKey", GLib.Variant("(i)", (key,)),
+                            "(a(ssssssaiai))")[0]
+        return any(owner[0] != name or owner[2] != component for owner in owners)
+
+    def keys_of(self, component, name):
+        sequences = _dbus_call(*KGLOBALACCEL, "shortcutKeys",
+                               GLib.Variant("(as)", ([component, name, "", ""],)), "(a(ai))")[0]
+        return [sequence[0][0] for sequence in sequences if sequence and sequence[0]]
+
+    def clear(self, component, name):
+        _dbus_call(*KGLOBALACCEL, "setShortcutKeys",
+                   GLib.Variant("(asa(ai)u)", ([component, name, "", ""], [], self.NO_AUTOLOADING)), "(a(ai))")
+
     def _on_appeared(self, connection, name, owner):
-        for (component, action), (friendly, keys) in self.actions.items():
+        for (component, action), (friendly, keys, defaults) in self.actions.items():
             try:
-                self._register(component, action, friendly, keys)
+                self._register(component, action, friendly, keys, defaults)
             except GLib.Error as e:
                 log.warning(f"could not register {action}: {e}")
 
@@ -1289,6 +1320,26 @@ class DesktopActionsService:
             keys = [meta | (key_0 + entry)] if entry < 10 else []
             actions.append((f"activate task manager entry {entry}", friendly, keys))
         return self.shortcuts.register(component, actions)
+
+    LETTER_JUMP = "fancytasksng letter jump"
+
+    def RegisterLetterJump(self, component):
+        """Letter Jump: shows a letter on every task button. Meta+J by
+        default; when something else has it, the action has no key, and the
+        settings page says so."""
+        meta, key_j = 0x10000000, 0x4a  # Qt::MetaModifier, Qt::Key_J
+        key = meta | key_j
+        friendly = "Fancy Tasks NG: Letter Jump"
+        taken = self.shortcuts.key_taken(key, component, self.LETTER_JUMP)
+        path = self.shortcuts.register(
+            component, [(self.LETTER_JUMP, friendly, [] if taken else [key], [key])])
+        # Given Meta+J before something else took it: not both.
+        if taken and key in self.shortcuts.keys_of(component, self.LETTER_JUMP):
+            self.shortcuts.clear(component, self.LETTER_JUMP)
+        return path
+
+    def DeactivateLetterJump(self, component):
+        self.shortcuts.deactivate(component, self.LETTER_JUMP)
 
     def ListApps(self):
         return json.dumps(list_applications())

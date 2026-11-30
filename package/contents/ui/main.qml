@@ -59,17 +59,14 @@ PlasmoidItem {
     // Keyboard hints: the widget's own shortcut shows a key on every task
     // button; that key switches to the task.
     property bool hintMode: false
-    // The keys, by their place on the keyboard, so a hint works in any
-    // layout: the label is the US letter, the match is the scan code (XKB
-    // keycode: evdev code + 8, on X11 and Wayland alike).
-    readonly property var hintKeys: [
-        ["1", 10], ["2", 11], ["3", 12], ["4", 13], ["5", 14], ["6", 15], ["7", 16], ["8", 17], ["9", 18], ["0", 19],
-        ["A", 38], ["S", 39], ["D", 40], ["F", 41], ["G", 42], ["H", 43], ["J", 44], ["K", 45], ["L", 46],
-        ["Q", 24], ["W", 25], ["E", 26], ["R", 27], ["T", 28], ["Y", 29], ["U", 30], ["I", 31], ["O", 32], ["P", 33],
-        ["Z", 52], ["X", 53], ["C", 54], ["V", 55], ["B", 56], ["N", 57], ["M", 58]
-    ]
+    // The keys while the hints are shown, one per task button in order:
+    // [{ label, code }] (TaskTools.assignHintKeys).
+    property var hintAssignment: []
     function hintLabel(index: int): string {
-        return index >= 0 && index < hintKeys.length ? hintKeys[index][0] : "";
+        return index >= 0 && index < hintAssignment.length ? hintAssignment[index].label : "";
+    }
+    function assignHints(): void {
+        tasks.hintAssignment = TaskTools.assignHintKeys(internalTaskRepeater.count);
     }
     // Shift held, for the task menu's Force Quit (ShiftKeyState.qml).
     readonly property bool shiftHeld: _shiftKeyState ? _shiftKeyState.pressed === true : false
@@ -265,6 +262,9 @@ PlasmoidItem {
         target: tasks.config
         // Turned on later, the shortcuts may still have to be registered.
         function onTaskEntryShortcutsChanged() {
+            TaskEntryShortcuts.refresh();
+        }
+        function onKeyboardHintsChanged() {
             TaskEntryShortcuts.refresh();
         }
         function onShowOnlyCurrentDesktopChanged() {
@@ -976,83 +976,187 @@ PlasmoidItem {
         });
     }
 
-    // The widget's own shortcut ("Keyboard Shortcuts" in its settings).
-    // The panel takes the keyboard only while the widget asks for input
-    // (AcceptingInputStatus, see PanelView::refreshStatus), and gives it back
-    // to the window that had it on PassiveStatus.
-    Connections {
-        target: Plasmoid
-        function onActivated(): void {
-            if (!tasks.config.keyboardHints || internalTaskRepeater.count === 0)
-                return;
-            if (tasks.hintMode) {
-                tasks.endHintMode();
-                return;
-            }
-            tasks.hintMode = true;
-            tasks.hintReturnTask = tasks.persistentActiveTask();
-            Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
-            // After the panel has put its focus on its first item.
-            Qt.callLater(() => hintKeyReceiver.forceActiveFocus());
-            hintTimeout.restart();
+    // Letter Jump: its global shortcut (TaskEntryShortcuts, Meta+J by
+    // default) shows the hints, or hides them again. The keys go to a small
+    // popup that takes the keyboard while the hints are shown; when it
+    // closes, KWin gives the keyboard back to the window that had it. (The
+    // panel itself takes the keyboard only through its containment's status,
+    // which every widget on it shares.)
+    function toggleLetterJump(): void {
+        if (tasks.hintMode) {
+            tasks.endHintMode();
+            return;
         }
+        if (!tasks.config.keyboardHints || internalTaskRepeater.count === 0)
+            return;
+        tasks.assignHints();
+        tasks.hintMode = true;
+        letterJumpPopup.visible = true;
+        letterJumpPopup.requestActivate();
+        letterJumpKeys.forceActiveFocus();
+        hintTimeout.restart();
+        letterJumpCountdownAnimation.restart();
     }
-    // The window that had the keyboard before the hints, given it back when
-    // they're cancelled. The panel only does that itself while none of its
-    // widgets is active (a player, a monitor): the panel's status is the
-    // highest of its widgets', and from ActiveStatus it gives the keyboard
-    // to no one (PanelView::refreshStatus).
-    property var hintReturnTask: null
-    function persistentActiveTask(): var {
-        const active = tasks.tasksModel.activeTask;
-        if (!active || !active.valid)
-            return null;
-        const parent = tasks.tasksModel.parent(active);
-        return parent && parent.valid
-            ? tasks.tasksModel.makePersistentModelIndex(parent.row, active.row)
-            : tasks.tasksModel.makePersistentModelIndex(active.row);
-    }
-    // giveBack: false when the keyboard has already gone elsewhere (a click
-    // on another window).
-    function endHintMode(giveBack = true): void {
+    function endHintMode(): void {
         if (!tasks.hintMode)
             return;
         tasks.hintMode = false;
         hintTimeout.stop();
-        Plasmoid.status = PlasmaCore.Types.PassiveStatus;
-        const back = tasks.hintReturnTask;
-        tasks.hintReturnTask = null;
-        if (giveBack && back && back.valid)
-            tasks.tasksModel.requestActivate(back);
+        letterJumpPopup.visible = false;
+    }
+    Timer {
+        id: letterJumpClose
+        interval: 500
+        onTriggered: letterJumpPopup.visible = false
     }
     Timer {
         id: hintTimeout
         interval: 5000
         onTriggered: tasks.endHintMode()
     }
-    Item {
-        id: hintKeyReceiver
-        // A click on another window takes the keyboard away.
-        onActiveFocusChanged: if (!activeFocus) tasks.endHintMode(false)
-        Keys.onPressed: (event) => {
-            event.accepted = true;
-            const code = event.nativeScanCode;
-            const index = tasks.hintKeys.findIndex(key => key[1] === code);
-            const task = index >= 0 ? internalTaskRepeater.itemAt(index) as Task : null;
-            if (!task) {
-                // Esc, or a key with no task: nothing is switched.
-                tasks.endHintMode();
-                return;
+    PlasmaCore.Dialog {
+        id: letterJumpPopup
+        // Over the task buttons, not the whole widget (it can fill the panel).
+        visualParent: taskListView
+        location: tasks.effectiveLocation
+        // A popup, so it takes the keyboard; it closes on a click elsewhere.
+        type: PlasmaCore.Dialog.PopupMenu
+        backgroundHints: PlasmaCore.Types.NoBackground
+        hideOnWindowDeactivate: true
+        onVisibleChanged: if (!visible) tasks.endHintMode()
+
+        mainItem: Item {
+            id: letterJumpKeys
+            readonly property int shadowPadding: Kirigami.Units.largeSpacing
+            implicitWidth: letterJumpFrame.width + 2 * shadowPadding
+            implicitHeight: letterJumpFrame.height + 2 * shadowPadding
+            focus: true
+
+            // As the window tooltips, a little see-through.
+            Kirigami.ShadowedRectangle {
+                id: letterJumpFrame
+                Kirigami.Theme.colorSet: Kirigami.Theme.Tooltip
+                Kirigami.Theme.inherit: false
+                x: letterJumpKeys.shadowPadding
+                y: letterJumpKeys.shadowPadding
+                width: letterJumpRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
+                height: letterJumpRow.implicitHeight + 2 * Kirigami.Units.smallSpacing
+                color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.85)
+                radius: Kirigami.Units.cornerRadius
+                border.width: 1
+                border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.2)
+                shadow.size: Kirigami.Units.largeSpacing
+                shadow.color: Qt.rgba(0, 0, 0, 0.3)
+                RowLayout {
+                    id: letterJumpRow
+                    anchors.centerIn: parent
+                    spacing: Kirigami.Units.largeSpacing
+                    PlasmaComponents3.Label {
+                        text: Wrappers.i18nc("Name of the mode: a letter shown on every task switches to it", "Letter Jump")
+                        font.bold: true
+                    }
+                    PlasmaComponents3.Label {
+                        text: Wrappers.i18nc("Shown while the Letter Jump hints are on", "Esc ‒ cancel")
+                        opacity: 0.7
+                    }
+                    // The time left before the hints go: a ring that empties,
+                    // the seconds in it.
+                    Item {
+                        id: letterJumpCountdown
+                        implicitWidth: Math.round(Kirigami.Units.gridUnit * 1.05)
+                        implicitHeight: implicitWidth
+                        property real remaining: 1
+                        readonly property real lineWidth: Math.max(1.5, width / 16)
+                        Shape {
+                            anchors.fill: parent
+                            preferredRendererType: Shape.CurveRenderer
+                            ShapePath {
+                                fillColor: "transparent"
+                                strokeColor: Qt.alpha(Kirigami.Theme.textColor, 0.2)
+                                strokeWidth: letterJumpCountdown.lineWidth
+                                PathAngleArc {
+                                    centerX: letterJumpCountdown.width / 2
+                                    centerY: letterJumpCountdown.height / 2
+                                    radiusX: (letterJumpCountdown.width - letterJumpCountdown.lineWidth) / 2
+                                    radiusY: radiusX
+                                    startAngle: 0
+                                    sweepAngle: 360
+                                }
+                            }
+                            ShapePath {
+                                fillColor: "transparent"
+                                strokeColor: Kirigami.Theme.highlightColor
+                                strokeWidth: letterJumpCountdown.lineWidth
+                                capStyle: ShapePath.RoundCap
+                                PathAngleArc {
+                                    centerX: letterJumpCountdown.width / 2
+                                    centerY: letterJumpCountdown.height / 2
+                                    radiusX: (letterJumpCountdown.width - letterJumpCountdown.lineWidth) / 2
+                                    radiusY: radiusX
+                                    startAngle: -90
+                                    sweepAngle: 360 * letterJumpCountdown.remaining
+                                }
+                            }
+                        }
+                        // Centered by its digit's own box: a label's line
+                        // height leaves room above and below it.
+                        PlasmaComponents3.Label {
+                            id: letterJumpSeconds
+                            text: Math.ceil(letterJumpCountdown.remaining * hintTimeout.interval / 1000)
+                            font.pixelSize: Math.round(letterJumpCountdown.height * 0.58)
+                            padding: 0
+                            opacity: 0.8
+                            readonly property rect digit: secondsMetrics.tightBoundingRect
+                            x: Math.round((letterJumpCountdown.width - digit.width) / 2 - digit.x)
+                            y: Math.round((letterJumpCountdown.height - digit.height) / 2 - digit.y - baselineOffset)
+                            TextMetrics {
+                                id: secondsMetrics
+                                font: letterJumpSeconds.font
+                                text: letterJumpSeconds.text
+                            }
+                        }
+                        NumberAnimation {
+                            id: letterJumpCountdownAnimation
+                            target: letterJumpCountdown
+                            property: "remaining"
+                            from: 1
+                            to: 0
+                            duration: hintTimeout.interval
+                        }
+                    }
+                }
             }
-            // ActiveStatus first: the panel then forgets the window it would
-            // give the keyboard back to, and the task's window stays active.
-            tasks.hintMode = false;
-            tasks.hintReturnTask = null;
-            hintTimeout.stop();
-            Plasmoid.status = PlasmaCore.Types.ActiveStatus;
-            task.showPress();
-            TaskTools.activateTask(task.modelIndex(), task.model, null, task, Plasmoid, tasks, windowViewEffectWatcher.registered);
-            Plasmoid.status = PlasmaCore.Types.PassiveStatus;
+
+            Keys.onPressed: (event) => {
+                // Switched already, the popup waiting to close.
+                if (!tasks.hintMode)
+                    return;
+                event.accepted = true;
+                // The modifiers of the shortcut pressed again: it ends the
+                // hints itself (onActivated).
+                if (event.key === Qt.Key_Control || event.key === Qt.Key_Alt || event.key === Qt.Key_Shift
+                        || event.key === Qt.Key_Meta || event.key === Qt.Key_Super_L || event.key === Qt.Key_Super_R
+                        || event.key === Qt.Key_AltGr)
+                    return;
+                const code = event.nativeScanCode;
+                const index = tasks.hintAssignment.findIndex(hint => hint.code === code);
+                const task = index >= 0 ? internalTaskRepeater.itemAt(index) as Task : null;
+                // Esc, or a key with no task: nothing is switched.
+                if (!task) {
+                    tasks.endHintMode();
+                    return;
+                }
+                // The popup isn't closed here: closed, KWin gives the keyboard
+                // back to the previous window, and that can come after the
+                // task's activation and win. It closes once the task's window
+                // has taken the keyboard from it (hideOnWindowDeactivate), or
+                // in a moment if nothing does (a launcher still starting).
+                task.showPress();
+                tasks.hintMode = false;
+                hintTimeout.stop();
+                TaskTools.activateTask(task.modelIndex(), task.model, null, task, Plasmoid, tasks, windowViewEffectWatcher.registered);
+                letterJumpClose.restart();
+            }
         }
     }
 

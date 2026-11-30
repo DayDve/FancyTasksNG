@@ -465,3 +465,22 @@ function iconReplacementKey(model) {
     return appId ? "wmclass:" + appId : "";
 }
 
+
+// Letter Jump: a key for every task button by its place, the home row
+// first, as in Vimium; a pinned app keeps its place, so its letter too.
+// Keys are matched by their place on the keyboard (XKB keycodes, evdev + 8),
+// so the hints work in any layout. Returns [{ label, code }] for `count`
+// buttons; buttons past the last key get none.
+const hintKeys = [
+    ["A", 38], ["S", 39], ["D", 40], ["F", 41], ["J", 44], ["K", 45], ["L", 46], ["G", 42], ["H", 43],
+    ["Q", 24], ["W", 25], ["E", 26], ["R", 27], ["T", 28], ["Y", 29], ["U", 30], ["I", 31], ["O", 32], ["P", 33],
+    ["Z", 52], ["X", 53], ["C", 54], ["V", 55], ["B", 56], ["N", 57], ["M", 58],
+    ["1", 10], ["2", 11], ["3", 12], ["4", 13], ["5", 14], ["6", 15], ["7", 16], ["8", 17], ["9", 18], ["0", 19]
+];
+
+function assignHintKeys(count) {
+    const result = [];
+    for (let i = 0; i < count; ++i)
+        result.push(i < hintKeys.length ? { label: hintKeys[i][0], code: hintKeys[i][1] } : { label: "", code: -1 });
+    return result;
+}

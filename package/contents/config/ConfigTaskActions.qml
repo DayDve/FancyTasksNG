@@ -19,12 +19,19 @@ import "../ui/code/tools.js" as TaskTools
 ConfigPage {
     id: actionsPage
 
-    // The widget's own shortcut, set on the dialog's Keyboard Shortcuts page.
-    readonly property string widgetShortcut: String(Plasmoid.globalShortcut)
-    // Turned on, but no shortcut was set after all: off again.
-    Component.onCompleted: {
-        if (Plasmoid.configuration.keyboardHints && widgetShortcut === "")
-            Plasmoid.configuration.keyboardHints = false;
+    // Letter Jump's key, read again once the widget has (re)registered it
+    // after Apply.
+    Connections {
+        target: Plasmoid.configuration
+        function onValueChanged(key: string, value: var): void {
+            if (key === "keyboardHints")
+                letterJumpKeyRead.restart();
+        }
+    }
+    Timer {
+        id: letterJumpKeyRead
+        interval: 1000
+        onTriggered: TaskEntryShortcuts.readLetterJumpKey()
     }
     fullTitle: Wrappers.i18n("Task Actions")
 
@@ -342,35 +349,34 @@ ConfigPage {
                         info: Wrappers.i18nc("%1 is the held keys, such as Meta or Ctrl+Alt", "While %1 is held, tasks show the keys that switch to them.", TaskEntryShortcuts.heldModifiersName)
                     }
                 }
-                // Letter Jump, on the widget's own shortcut. It's set in one
-                // place, the dialog's Keyboard Shortcuts page: turned on with
-                // no shortcut, the option opens that page, and it shows as off
-                // until there's a shortcut.
+                // Letter Jump: its own global shortcut, Meta+J by default,
+                // changed in System Settings with the others.
                 RowLayout {
                     CheckBox {
+                        id: letterJumpCheck
                         text: Wrappers.i18nc("Name of the mode: a letter shown on every task switches to it", "Letter Jump")
-                        checked: actionsPage.cfg_keyboardHints && actionsPage.widgetShortcut !== ""
-                        onToggled: {
-                            if (checked && actionsPage.widgetShortcut === "") {
-                                // Written right away: with a change pending,
-                                // the dialog wouldn't switch pages.
-                                Plasmoid.configuration.keyboardHints = true;
-                                actionsPage.openSection("ConfigurationShortcuts.qml");
-                            } else {
-                                actionsPage.cfg_keyboardHints = checked;
-                            }
-                        }
+                        checked: actionsPage.cfg_keyboardHints
+                        onToggled: actionsPage.cfg_keyboardHints = checked
                     }
                     ConfigHint {
                         info: Wrappers.i18n("The shortcut shows a letter on every task; pressing that letter activates the task.")
                     }
                     Button {
-                        visible: actionsPage.canOpenSection("ConfigurationShortcuts.qml")
                         icon.name: "configure-shortcuts"
-                        text: actionsPage.widgetShortcut !== "" ? actionsPage.widgetShortcut
-                            : Wrappers.i18nc("@action:button opens the widget's own shortcut page", "Shortcut…")
-                        onClicked: actionsPage.openSection("ConfigurationShortcuts.qml")
+                        text: TaskEntryShortcuts.letterJumpKey > 0
+                            ? TaskEntryShortcuts.sequenceName(TaskEntryShortcuts.letterJumpKey)
+                            : Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
+                        onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
                     }
+                }
+                // Registered without a key: Meta+J was taken.
+                Kirigami.InlineMessage {
+                    Layout.fillWidth: true
+                    visible: letterJumpCheck.checked && Plasmoid.configuration.keyboardHints && TaskEntryShortcuts.letterJumpKey === 0
+                    type: Kirigami.MessageType.Warning
+                    text: TaskEntryShortcuts.letterJumpKeyOwner !== ""
+                        ? Wrappers.i18nc("%1 is what has the key, such as Dolphin", "Meta+J is taken by %1. Set a shortcut for Letter Jump in System Settings.", TaskEntryShortcuts.letterJumpKeyOwner)
+                        : Wrappers.i18n("Letter Jump has no shortcut. Set one in System Settings.")
                 }
             }
         }
