@@ -275,7 +275,8 @@ Item {
         parent: previewScene
 
         readonly property var targetTask: dummyPanel.currentHoveredTask
-        visible: targetTask !== null
+        // Tooltips turned off: none here either.
+        visible: targetTask !== null && previewRoot.cfg_page.cfg_enableToolTips
 
         Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
         Kirigami.Theme.inherit: false
