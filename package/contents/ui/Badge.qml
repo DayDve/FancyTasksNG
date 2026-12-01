@@ -54,10 +54,6 @@ Rectangle {
 
     // Text centers its line box, ascent and descent included, so digits sit
     // high; center the drawn glyphs instead.
-    FontMetrics {
-        id: fontMetrics
-        font: label.font
-    }
     TextMetrics {
         id: textMetrics
         font: label.font
@@ -66,11 +62,20 @@ Rectangle {
 
     Text {
         id: label
-        anchors.centerIn: parent
-        anchors.horizontalCenterOffset: textMetrics.advanceWidth / 2
-                                        - (textMetrics.tightBoundingRect.x + textMetrics.tightBoundingRect.width / 2)
-        anchors.verticalCenterOffset: label.contentHeight / 2
-                                      - (fontMetrics.ascent + textMetrics.tightBoundingRect.y + textMetrics.tightBoundingRect.height / 2)
+        readonly property rect glyphs: textMetrics.tightBoundingRect
+        // At a fractional scale a logical pixel isn't a device one: a glyph
+        // put between device pixels is drawn a pixel off one way or the
+        // other. So it's snapped to the window's device pixels, from where
+        // the badge is (taken once laid out; if the badge moves later, it's
+        // at worst as off as without the snap).
+        readonly property real dpr: Screen.devicePixelRatio
+        property point origin: Qt.point(0, 0)
+        function snap(value: real, offset: real): real {
+            return Math.round((offset + value) * dpr) / dpr - offset;
+        }
+        x: snap((badgeRect.width - glyphs.width) / 2 - glyphs.x, origin.x)
+        y: snap((badgeRect.height - glyphs.height) / 2 - glyphs.y - baselineOffset, origin.y)
+        Component.onCompleted: Qt.callLater(() => label.origin = badgeRect.mapToItem(null, 0, 0))
         visible: badgeRect.showNumber
         font.pixelSize: Math.max(1, Math.round(parent.height * 0.7))
         renderType: Text.QtRendering

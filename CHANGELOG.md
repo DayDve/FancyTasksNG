@@ -64,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Tooltip After a Click:** A click on a task button hides its tooltip, as before; it now comes back as soon as the cursor moves on over the button, instead of only after leaving the button and pointing at it again.
 
 ### Fixed
+- **Badge Text at a Fractional Scale:** At a display scale like 125% or 130%, the number or letter in a badge (notification counts, Meta+number and Letter Jump hints) sits in the middle of its circle instead of a pixel off.
 - **Default Mail Client Launcher:** A "Default Mail Client" pinned from the settings didn't find the mail client set in System Settings. Pin it again to fix one pinned before.
 - **Tooltips of Pinned Apps:** The tooltip of a pinned app that isn't running has padding around its text again, and a description that wraps no longer leaves wide margins at its sides.
 - **Pinned Apps on a Classic Panel:** The icon of a pinned app that isn't running sits in the middle of its button instead of leaving a wider gap on its right.
