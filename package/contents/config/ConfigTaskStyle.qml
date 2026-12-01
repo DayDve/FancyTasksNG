@@ -9,6 +9,7 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import QtQuick.Controls
 import QtQuick.Layouts
+import Qt.labs.platform as Platform
 
 import "../ui/code/singletones"
 
@@ -23,123 +24,253 @@ ConfigPage {
     // 0 = on all buttons, 1 = only on the active and hovered ones, 2 = none.
     readonly property int backgroundMode: stylePage.cfg_disableButtonSvg ? 2 : (stylePage.cfg_disableButtonInactiveSvg ? 1 : 0)
 
+    // cfg_labelFont parsed; null for the system font.
+    readonly property var labelFont: {
+        try {
+            const f = JSON.parse(stylePage.cfg_labelFont || "null");
+            return f && f.family ? f : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // The platform (KDE) dialog, as in the stock digital clock.
+    Platform.FontDialog {
+        id: fontDialog
+        title: Wrappers.i18n("Title Font")
+        modality: Qt.WindowModal
+        parentWindow: stylePage.Window.window
+        onAccepted: stylePage.cfg_labelFont = JSON.stringify({
+            family: font.family,
+            pointSize: font.pointSize,
+            weight: font.weight,
+            italic: font.italic,
+            styleName: font.styleName
+        })
+    }
 
     ConfigTabbedPage {
         cfg_page: stylePage
 
         ConfigTab {
             id: iconTab
-            title: Wrappers.i18n("Icons")
+            // The look of a button: its icon's shape, and on a classic panel
+            // its title.
+            title: Wrappers.i18nc("Task Styling tab: the main look of a task button: its icon, title and background", "Main")
             iconName: "preferences-desktop-icons"
-
-            Label {
-                text: Wrappers.i18n("Icon Shape:")
-            }
-            CheckBox {
-                id: clipIconToShape
-                text: Wrappers.i18n("Clip icons to a custom shape")
-                checked: stylePage.cfg_clipIconToShape
-                onToggled: stylePage.cfg_clipIconToShape = checked
-            }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                RowLayout {
-                    id: iconClipRadius
-                    enabled: clipIconToShape.checked
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Icon corner radius:")
-                    }
-                    Slider {
-                        id: iconClipRadiusSlider
-                        Layout.fillWidth: true
-                        from: 0
-                        to: 100
-                        // No stepSize: with it the style draws a tick per step.
-                        value: stylePage.cfg_iconClipRadius
-                        onMoved: stylePage.cfg_iconClipRadius = Math.round(value)
-                    }
-                    SpinBox {
-                        from: 0
-                        to: 100
-                        editable: true
-                        value: iconClipRadiusSlider.value
-                        onValueModified: stylePage.cfg_iconClipRadius = value
-                        textFromValue: (value, locale) => value + "%"
-                        valueFromText: (text, locale) => parseInt(text)
-                    }
-                }
-            }
-            RowLayout {
-                CheckBox {
-                    id: clipIconBackgroundEnabled
-                    enabled: clipIconToShape.checked
-                    text: Wrappers.i18n("Show background under clipped icons")
-                    checked: stylePage.cfg_clipIconBackgroundEnabled
-                    onToggled: stylePage.cfg_clipIconBackgroundEnabled = checked
-                }
-            }
+            framed: false
+            wideMode: true
 
             // Why the background options below are greyed out.
             readonly property bool clipBackgroundOn: clipIconBackgroundEnabled.enabled && clipIconBackgroundEnabled.checked
 
-            RowLayout {
-                Label {
-                    id: clipBackgroundColorLabel
-                    enabled: iconTab.clipBackgroundOn
-                    text: Wrappers.i18n("Background color source:")
-                }
-            }
-            RowLayout {
-                enabled: iconTab.clipBackgroundOn
-                spacing: Kirigami.Units.smallSpacing
+            // Two panels side by side: the icon (both modes) and the title
+            // text (classic panel only); one under the other when narrow.
+            GridLayout {
+                id: buttonPanels
+                Kirigami.FormData.isSection: true
                 Layout.fillWidth: true
-                ComboBox {
-                    id: clipIconBackgroundColorMode
-                    Layout.fillWidth: true
-                    model: [
-                        Wrappers.i18n("Custom color"),
-                        Wrappers.i18n("Dominant icon color"),
-                        Wrappers.i18n("Average icon color"),
-                        Wrappers.i18n("Plasma accent color")
-                    ]
-                    currentIndex: stylePage.cfg_clipIconBackgroundColorMode
-                    onActivated: (index) => stylePage.cfg_clipIconBackgroundColorMode = index
-                }
-                ConfigColorButton {
-                    enabled: stylePage.cfg_clipIconBackgroundColorMode === 0
-                    Layout.maximumHeight: clipIconBackgroundColorMode.height
-                    value: stylePage.cfg_clipIconBackgroundColor
-                    onEdited: (picked) => stylePage.cfg_clipIconBackgroundColor = picked
-                }
-            }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                RowLayout {
-                    id: clipBackgroundOpacity
-                    enabled: iconTab.clipBackgroundOn
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Background opacity:")
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
+                columns: width >= Kirigami.Units.gridUnit * 30 ? 2 : 1
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
+
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    // As tall as the Text heading's row with its (i), so the
+                    // two headings are level.
+                    RowLayout {
+                        Layout.preferredHeight: textHeadingRow.implicitHeight
+                        Layout.fillHeight: false
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
+                            text: Wrappers.i18nc("Task button: its icon", "Icon")
+                        }
                     }
-                    Slider {
-                        id: clipIconBackgroundOpacitySlider
+                    CheckBox {
+                        id: clipIconToShape
+                        text: Wrappers.i18n("Clip icons to a custom shape")
+                        checked: stylePage.cfg_clipIconToShape
+                        onToggled: stylePage.cfg_clipIconToShape = checked
+                    }
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        RowLayout {
+                            id: iconClipRadius
+                            enabled: clipIconToShape.checked
+                            spacing: Kirigami.Units.smallSpacing
+                            Label {
+                                text: Wrappers.i18n("Icon corner radius:")
+                            }
+                            Slider {
+                                id: iconClipRadiusSlider
+                                Layout.fillWidth: true
+                                from: 0
+                                to: 100
+                                // No stepSize: with it the style draws a tick per step.
+                                value: stylePage.cfg_iconClipRadius
+                                onMoved: stylePage.cfg_iconClipRadius = Math.round(value)
+                            }
+                            SpinBox {
+                                from: 0
+                                to: 100
+                                editable: true
+                                value: iconClipRadiusSlider.value
+                                onValueModified: stylePage.cfg_iconClipRadius = value
+                                textFromValue: (value, locale) => value + "%"
+                                valueFromText: (text, locale) => parseInt(text)
+                            }
+                        }
+                    }
+                    RowLayout {
+                        CheckBox {
+                            id: clipIconBackgroundEnabled
+                            enabled: clipIconToShape.checked
+                            text: Wrappers.i18n("Show background under clipped icons")
+                            checked: stylePage.cfg_clipIconBackgroundEnabled
+                            onToggled: stylePage.cfg_clipIconBackgroundEnabled = checked
+                        }
+                    }
+
+                    RowLayout {
+                        Label {
+                            id: clipBackgroundColorLabel
+                            enabled: iconTab.clipBackgroundOn
+                            text: Wrappers.i18n("Background color source:")
+                        }
+                    }
+                    RowLayout {
+                        enabled: iconTab.clipBackgroundOn
+                        spacing: Kirigami.Units.smallSpacing
                         Layout.fillWidth: true
-                        from: 0
-                        to: 100
-                        stepSize: 5
-                        value: stylePage.cfg_clipIconBackgroundOpacity
-                        onMoved: stylePage.cfg_clipIconBackgroundOpacity = value
+                        ComboBox {
+                            id: clipIconBackgroundColorMode
+                            Layout.fillWidth: true
+                            model: [
+                                Wrappers.i18n("Custom color"),
+                                Wrappers.i18n("Dominant icon color"),
+                                Wrappers.i18n("Average icon color"),
+                                Wrappers.i18n("Plasma accent color")
+                            ]
+                            currentIndex: stylePage.cfg_clipIconBackgroundColorMode
+                            onActivated: (index) => stylePage.cfg_clipIconBackgroundColorMode = index
+                        }
+                        ConfigColorButton {
+                            enabled: stylePage.cfg_clipIconBackgroundColorMode === 0
+                            Layout.maximumHeight: clipIconBackgroundColorMode.height
+                            value: stylePage.cfg_clipIconBackgroundColor
+                            onEdited: (picked) => stylePage.cfg_clipIconBackgroundColor = picked
+                        }
                     }
-                    SpinBox {
-                        from: 0
-                        to: 100
-                        editable: true
-                        value: clipIconBackgroundOpacitySlider.value
-                        onValueModified: stylePage.cfg_clipIconBackgroundOpacity = value
-                        textFromValue: (value, locale) => value + "%"
-                        valueFromText: (text, locale) => parseInt(text)
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        RowLayout {
+                            id: clipBackgroundOpacity
+                            enabled: iconTab.clipBackgroundOn
+                            spacing: Kirigami.Units.smallSpacing
+                            Label {
+                                text: Wrappers.i18n("Background opacity:")
+                            }
+                            Slider {
+                                id: clipIconBackgroundOpacitySlider
+                                Layout.fillWidth: true
+                                from: 0
+                                to: 100
+                                stepSize: 5
+                                value: stylePage.cfg_clipIconBackgroundOpacity
+                                onMoved: stylePage.cfg_clipIconBackgroundOpacity = value
+                            }
+                            SpinBox {
+                                from: 0
+                                to: 100
+                                editable: true
+                                value: clipIconBackgroundOpacitySlider.value
+                                onValueModified: stylePage.cfg_clipIconBackgroundOpacity = value
+                                textFromValue: (value, locale) => value + "%"
+                                valueFromText: (text, locale) => parseInt(text)
+                            }
+                        }
                     }
+                }
+
+                ConfigPanel {
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 1
+                    // A layout fills its column by default: in the stretched
+                    // panel it would grow and push its heading down.
+                    RowLayout {
+                        id: textHeadingRow
+                        Layout.fillHeight: false
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
+                            text: Wrappers.i18nc("Task button: its title text", "Text")
+                        }
+                        ConfigHint {
+                            target: titleOptions
+                            reason: Wrappers.i18n("Only in the classic panel mode.")
+                        }
+                    }
+                    // Icons-only buttons have no titles.
+                    ColumnLayout {
+                        id: titleOptions
+                        Layout.fillHeight: false
+                        enabled: !stylePage.iconsOnly
+                        spacing: Kirigami.Units.smallSpacing
+                        RowLayout {
+                            Label {
+                                id: maxTextLinesLabel
+                                text: Wrappers.i18nc("Under the Text heading: how many lines a task's title takes", "Number of lines:")
+                            }
+                        }
+                        SpinBox {
+                            from: 0
+                            to: 10
+                            value: stylePage.cfg_maxTextLines
+                            onValueModified: stylePage.cfg_maxTextLines = value
+                            textFromValue: (value, locale) => value === 0 ? Wrappers.i18n("As many as fit") : Number(value).toLocaleString(locale, "f", 0)
+                            valueFromText: (text, locale) => text === Wrappers.i18n("As many as fit") ? 0 : Number.fromLocaleString(locale, text)
+                        }
+
+                        RowLayout {
+                            Label {
+                                id: labelFontLabel
+                                text: Wrappers.i18nc("Under the Text heading: the font of a task's title", "Font:")
+                            }
+                        }
+                        RowLayout {
+                            Button {
+                                icon.name: "preferences-desktop-font"
+                                text: stylePage.labelFont
+                                    ? Wrappers.i18nc("Font size and family", "%1 pt %2", stylePage.labelFont.pointSize, stylePage.labelFont.family)
+                                    : Wrappers.i18n("System font")
+                                onClicked: {
+                                    const f = stylePage.labelFont;
+                                    // After open(): the dialog behind it is created
+                                    // there, and a font set before that is lost.
+                                    fontDialog.open();
+                                    fontDialog.currentFont = f ? Qt.font(f) : Kirigami.Theme.defaultFont;
+                                }
+                            }
+                            ToolButton {
+                                visible: !!stylePage.labelFont
+                                icon.name: "edit-reset"
+                                display: AbstractButton.IconOnly
+                                text: Wrappers.i18n("Use the system font")
+                                ToolTip.text: text
+                                ToolTip.visible: hovered
+                                ToolTip.delay: Kirigami.Units.toolTipDelay
+                                onClicked: stylePage.cfg_labelFont = ""
+                            }
+                        }
+                    }
+                    // Takes the room the taller Icon panel leaves.
+                    Item { Layout.fillHeight: true }
                 }
             }
         }

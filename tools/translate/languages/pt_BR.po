@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 17:23+0200\n"
+"POT-Creation-Date: 2026-12-01 13:15+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -511,14 +511,10 @@ msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
 msgctxt "A settings section's description"
-msgid "Settings for the size and placement of the task buttons and the font of the text on them."
+msgid "Settings for the size and placement of the task buttons."
 msgstr ""
 
-#: package/contents/config/ConfigLayout.qml
-msgid "Title Font"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Only in the classic panel mode."
 msgstr ""
 
@@ -558,31 +554,6 @@ msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Fit to the title"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Lines of title text:"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "As many as fit"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Title font:"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgctxt "Font size and family"
-msgid "%1 pt %2"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "System font"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Use the system font"
 msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
@@ -1286,11 +1257,17 @@ msgid "Settings for how the task buttons look."
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Icons"
+msgid "Title Font"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Icon Shape:"
+msgctxt "Task Styling tab: the main look of a task button: its icon, title and background"
+msgid "Main"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its icon"
+msgid "Icon"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
@@ -1323,6 +1300,38 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Background opacity:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its title text"
+msgid "Text"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Under the Text heading: how many lines a task's title takes"
+msgid "Number of lines:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "As many as fit"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Under the Text heading: the font of a task's title"
+msgid "Font:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Font size and family"
+msgid "%1 pt %2"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "System font"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Use the system font"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml

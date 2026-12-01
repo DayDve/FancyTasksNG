@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-11-30 17:23+0200\n"
+"POT-Creation-Date: 2026-12-01 13:15+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -148,7 +148,7 @@ msgstr "Сигналы приложений"
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "A settings section's description"
 msgid "Settings for showing notifications, audio playback, operation progress and attention requests on the task buttons."
-msgstr "Настройка отображения уведомлений, воспроизведения звука, прогресса операций и запросов внимания на кнопках задач."
+msgstr "Настройки отображения уведомлений, воспроизведения звука, прогресса операций и запросов внимания на кнопках задач."
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "App signals are turned off."
@@ -346,7 +346,7 @@ msgstr "Контекстное меню"
 #: package/contents/config/ConfigContextMenu.qml
 msgctxt "A settings section's description"
 msgid "Settings for the context menus of the tasks and of the widget."
-msgstr "Настройка контекстного меню задач и виджета."
+msgstr "Настройки контекстного меню задач и виджета."
 
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Task Menu"
@@ -511,14 +511,10 @@ msgstr "Расстановка задач"
 
 #: package/contents/config/ConfigLayout.qml
 msgctxt "A settings section's description"
-msgid "Settings for the size and placement of the task buttons and the font of the text on them."
-msgstr "Настройка размера и расположения кнопок задач и шрифта подписей на них."
+msgid "Settings for the size and placement of the task buttons."
+msgstr "Настройки размера и расположения кнопок задач."
 
-#: package/contents/config/ConfigLayout.qml
-msgid "Title Font"
-msgstr "Шрифт названия"
-
-#: package/contents/config/ConfigLayout.qml
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Only in the classic panel mode."
 msgstr "Только в режиме классической панели."
 
@@ -559,31 +555,6 @@ msgstr "минимальная:"
 #: package/contents/config/ConfigLayout.qml
 msgid "Fit to the title"
 msgstr "Подгонять под название"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Lines of title text:"
-msgstr "Строк в названии:"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "As many as fit"
-msgstr "Сколько поместится"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Title font:"
-msgstr "Шрифт названия:"
-
-#: package/contents/config/ConfigLayout.qml
-msgctxt "Font size and family"
-msgid "%1 pt %2"
-msgstr "%1 пт %2"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "System font"
-msgstr "Системный шрифт"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Use the system font"
-msgstr "Использовать системный шрифт"
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Margins:"
@@ -998,7 +969,7 @@ msgstr "Действия с задачами"
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "A settings section's description"
 msgid "Settings for what the mouse and the keyboard do on the task buttons."
-msgstr "Настройка действий мыши и клавиатуры на кнопках задач."
+msgstr "Настройки действий мыши и клавиатуры на кнопках задач."
 
 #: package/contents/config/ConfigTaskActions.qml
 msgid "Does nothing"
@@ -1175,7 +1146,7 @@ msgstr "У Letter Jump нет сочетания клавиш. Задайте е
 #: package/contents/config/ConfigTaskList.qml
 msgctxt "A settings section's description"
 msgid "Settings for filtering, sorting and grouping the tasks."
-msgstr "Настройка фильтрации, сортировки и группировки задач."
+msgstr "Настройки фильтрации, сортировки и группировки задач."
 
 #: package/contents/config/ConfigTaskList.qml
 msgid "Filters"
@@ -1288,15 +1259,21 @@ msgstr "Только при ручной сортировке."
 #: package/contents/config/ConfigTaskStyle.qml
 msgctxt "A settings section's description"
 msgid "Settings for how the task buttons look."
-msgstr "Настройка внешнего вида кнопок задач."
+msgstr "Настройки внешнего вида кнопок задач."
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Icons"
-msgstr "Значки"
+msgid "Title Font"
+msgstr "Шрифт названия"
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Icon Shape:"
-msgstr "Форма значков:"
+msgctxt "Task Styling tab: the main look of a task button: its icon, title and background"
+msgid "Main"
+msgstr "Основные"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its icon"
+msgid "Icon"
+msgstr "Значок"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Clip icons to a custom shape"
@@ -1329,6 +1306,38 @@ msgstr "Акцентный цвет Plasma"
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Background opacity:"
 msgstr "Непрозрачность подложки:"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its title text"
+msgid "Text"
+msgstr "Текст"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Under the Text heading: how many lines a task's title takes"
+msgid "Number of lines:"
+msgstr "Число строк:"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "As many as fit"
+msgstr "Сколько поместится"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Under the Text heading: the font of a task's title"
+msgid "Font:"
+msgstr "Шрифт:"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Font size and family"
+msgid "%1 pt %2"
+msgstr "%1 пт %2"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "System font"
+msgstr "Системный шрифт"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Use the system font"
+msgstr "Использовать системный шрифт"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Stylization"
@@ -1493,7 +1502,7 @@ msgstr "Всплывающие подсказки задач"
 #: package/contents/config/ConfigTooltips.qml
 msgctxt "A settings section's description"
 msgid "Settings for the tooltips of the task buttons."
-msgstr "Настройка всплывающих подсказок кнопок задач."
+msgstr "Настройки всплывающих подсказок кнопок задач."
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Show tooltips when hovering over task buttons"
@@ -1578,7 +1587,7 @@ msgstr "Ряд приложений, таких как браузеры, не с
 #: package/contents/config/ConfigWindowIndicators.qml
 msgctxt "A settings section's description"
 msgid "Settings for the indicators of open windows on the task buttons."
-msgstr "Настройка индикаторов открытых окон на кнопках задач."
+msgstr "Настройки индикаторов открытых окон на кнопках задач."
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Fancy Tasks NG indicators are turned off."
