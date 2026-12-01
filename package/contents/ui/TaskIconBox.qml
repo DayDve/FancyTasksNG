@@ -101,7 +101,17 @@ Item {
     readonly property bool activeInColor: iconBox.stylized && iconBox.config.iconActiveInColor
         && iconBox._taskHasModel && !!iconBox.taskItem.model.IsActive
     readonly property bool plainWhileStylized: iconBox.activeInColor && iconBox.config.iconStylization === 3
-    readonly property real iconOpacity: !iconBox._iconsOnly && iconBox._taskHasModel && iconBox.taskItem.model.IsMinimized ? 0.5 : 1
+    // Task Styling › Main: an inactive or minimized task's icon dimmed, in both
+    // modes; the button under the cursor shows it as it is.
+    readonly property real iconOpacity: {
+        if (!iconBox._taskHasModel || iconBox.taskItem.highlighted)
+            return 1;
+        const model = iconBox.taskItem.model;
+        if (model.IsLauncher || model.IsActive || model.IsDemandingAttention || model.IsStartup)
+            return 1;
+        const dimmed = model.IsMinimized ? iconBox.config.iconMinimized === 1 : iconBox.config.iconInactive === 1;
+        return dimmed ? 0.5 : 1;
+    }
 
     readonly property bool isParabolicTracking: iconBox.config.taskHoverEffectStyle === 1 && iconBox.tasksRoot && iconBox.tasksRoot.instantHoveredIndex !== -1 && iconBox.myIndex !== -1 && !(iconBox._taskHasModel && iconBox.taskItem.model.IsStartup)
 

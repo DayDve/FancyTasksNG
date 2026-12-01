@@ -471,6 +471,26 @@
       <label>Disables the decoration SVG for inactive windows</label>
       <default>false</default>
     </entry>
+    <entry name="iconInactive" type="Int">
+      <label>An inactive task's icon: 0 = as it is, 1 = dimmed.</label>
+      <default>0</default>
+      <min>0</min>
+      <max>1</max>
+    </entry>
+    <entry name="iconMinimized" type="Int">
+      <label>A minimized task's icon: 0 = as it is, 1 = dimmed.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>1</max>
+    </entry>
+    <entry name="titleActiveBold" type="Bool">
+      <label>Classic panel: the active task's title is bold.</label>
+      <default>true</default>
+    </entry>
+    <entry name="titleMinimizedDimmed" type="Bool">
+      <label>Classic panel: a minimized task's title is dimmed.</label>
+      <default>true</default>
+    </entry>
     <entry name="clipIconToShape" type="Bool">
       <label>Enable clipping of icons to a custom shape</label>
       <default>false</default>

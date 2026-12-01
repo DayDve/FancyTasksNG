@@ -1308,6 +1308,14 @@ msgid "Background opacity:"
 msgstr "Непрозрачность подложки:"
 
 #: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the icon of an inactive task"
+msgstr "Приглушать значок неактивной задачи"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the icon of a minimized task"
+msgstr "Приглушать значок свёрнутой задачи"
+
+#: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Task button: its title text"
 msgid "Text"
 msgstr "Текст"
@@ -1338,6 +1346,14 @@ msgstr "Системный шрифт"
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Use the system font"
 msgstr "Использовать системный шрифт"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Bold title of the active task"
+msgstr "Жирный текст активной задачи"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the title of a minimized task"
+msgstr "Приглушать текст свёрнутой задачи"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Stylization"

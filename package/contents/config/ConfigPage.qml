@@ -187,6 +187,14 @@ Kirigami.Page {
     property bool cfg_disableButtonSvgDefault: false
     property bool cfg_disableButtonInactiveSvg: false
     property bool cfg_disableButtonInactiveSvgDefault: false
+    property int cfg_iconInactive: 0
+    property int cfg_iconInactiveDefault: 0
+    property int cfg_iconMinimized: 1
+    property int cfg_iconMinimizedDefault: 1
+    property bool cfg_titleActiveBold: true
+    property bool cfg_titleActiveBoldDefault: true
+    property bool cfg_titleMinimizedDimmed: true
+    property bool cfg_titleMinimizedDimmedDefault: true
 
     property bool cfg_clipIconToShape: false
     property bool cfg_clipIconToShapeDefault: false

@@ -1305,6 +1305,14 @@ msgid "Background opacity:"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the icon of an inactive task"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the icon of a minimized task"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Task button: its title text"
 msgid "Text"
 msgstr ""
@@ -1334,6 +1342,14 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Use the system font"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Bold title of the active task"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Dim the title of a minimized task"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml

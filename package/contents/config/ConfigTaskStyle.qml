@@ -196,6 +196,20 @@ ConfigPage {
                             }
                         }
                     }
+
+                    Item { implicitHeight: Kirigami.Units.smallSpacing }
+                    // Dimmed: half opaque; the button under the cursor shows
+                    // it as it is.
+                    CheckBox {
+                        text: Wrappers.i18n("Dim the icon of an inactive task")
+                        checked: stylePage.cfg_iconInactive === 1
+                        onToggled: stylePage.cfg_iconInactive = checked ? 1 : 0
+                    }
+                    CheckBox {
+                        text: Wrappers.i18n("Dim the icon of a minimized task")
+                        checked: stylePage.cfg_iconMinimized === 1
+                        onToggled: stylePage.cfg_iconMinimized = checked ? 1 : 0
+                    }
                 }
 
                 ConfigPanel {
@@ -267,6 +281,16 @@ ConfigPage {
                                 ToolTip.delay: Kirigami.Units.toolTipDelay
                                 onClicked: stylePage.cfg_labelFont = ""
                             }
+                        }
+                        CheckBox {
+                            text: Wrappers.i18n("Bold title of the active task")
+                            checked: stylePage.cfg_titleActiveBold
+                            onToggled: stylePage.cfg_titleActiveBold = checked
+                        }
+                        CheckBox {
+                            text: Wrappers.i18n("Dim the title of a minimized task")
+                            checked: stylePage.cfg_titleMinimizedDimmed
+                            onToggled: stylePage.cfg_titleMinimizedDimmed = checked
                         }
                     }
                     // Takes the room the taller Icon panel leaves.

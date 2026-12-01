@@ -1105,10 +1105,10 @@ Item {
         font.family: task.labelFont.family
         font.pointSize: task.labelFont.pointSize
         font.italic: task.labelFont.italic
-        // As on classic taskbars: the active window's title is bold, a
-        // minimized window's is dimmed.
-        font.weight: task.model.IsActive ? Font.Bold : task.labelFont.weight
-        color: task.model.IsMinimized ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
+        // Task Styling › Main: the active window's title bold, a minimized
+        // window's dimmed.
+        font.weight: task.model.IsActive && task.config.titleActiveBold ? Font.Bold : task.labelFont.weight
+        color: task.model.IsMinimized && task.config.titleMinimizedDimmed ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
 
         Accessible.ignored: true
 
