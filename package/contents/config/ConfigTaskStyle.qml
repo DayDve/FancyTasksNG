@@ -596,6 +596,8 @@ ConfigPage {
             // has its own color.
             readonly property bool ownColors: (stylePage.cfg_iconStylization === 1 || stylePage.cfg_iconStylization === 2)
                 && stylePage.cfg_iconColorization >= 3
+            // Greyed out with no (i): what turns it off, Colorization, is
+            // right above it.
             RowLayout {
                 CheckBox {
                     id: activeInColor
@@ -603,10 +605,6 @@ ConfigPage {
                     text: Wrappers.i18n("Active task in color")
                     checked: stylePage.cfg_iconActiveInColor
                     onToggled: stylePage.cfg_iconActiveInColor = checked
-                }
-                ConfigHint {
-                    target: activeInColor
-                    reason: stylizationTab.ownColors ? Wrappers.i18n("Icons are already in their own colors.") : ""
                 }
             }
         }
