@@ -931,11 +931,6 @@ msgid ""
 "Left on timeout or with Esc."
 msgstr ""
 
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-msgctxt "@action:button opens the global shortcuts in System Settings"
-msgid "Shortcuts…"
-msgstr ""
-
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Keyboard Actions"
 msgstr ""
@@ -1128,6 +1123,11 @@ msgstr ""
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "Turns a keyboard mode on"
 msgid "Enable"
+msgstr ""
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "@action:button opens the global shortcuts in System Settings"
+msgid "Shortcuts…"
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml

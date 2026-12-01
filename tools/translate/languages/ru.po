@@ -940,11 +940,6 @@ msgstr ""
 "Переключение в нужное окно происходит по нажатию соответствующей клавиши (показываются в подсказках на кнопках задач).\n"
 "Выход из режима по таймауту или по нажатию Esc"
 
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-msgctxt "@action:button opens the global shortcuts in System Settings"
-msgid "Shortcuts…"
-msgstr "Сочетания клавиш…"
-
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Keyboard Actions"
 msgstr "Действия клавиатуры"
@@ -1138,6 +1133,11 @@ msgstr "Активация окна задачи по сочетанию кла�
 msgctxt "Turns a keyboard mode on"
 msgid "Enable"
 msgstr "Включить"
+
+#: package/contents/config/ConfigTaskActions.qml
+msgctxt "@action:button opens the global shortcuts in System Settings"
+msgid "Shortcuts…"
+msgstr "Сочетания клавиш…"
 
 #: package/contents/config/ConfigTaskActions.qml
 msgctxt "Shortcut keys shown on tasks"

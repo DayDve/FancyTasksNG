@@ -10,7 +10,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.kcmutils as KCM
 import org.kde.plasma.core as PlasmaCore
 
 import "../ui/code/singletones"
@@ -245,11 +244,30 @@ ConfigPage {
                     }
                     // The middle button's action is "Closes window or group",
                     // or else the default, "Opens a new window".
-                    CheckBox {
-                        id: quickMiddleClose
-                        text: Wrappers.i18n("Close a task with a middle click")
-                        checked: quickPage.cfg_middleClickAction === 1
-                        onToggled: quickPage.cfg_middleClickAction = checked ? 1 : quickPage.cfg_middleClickActionDefault
+                    // The text wraps: the panel is half the page wide. A
+                    // checkbox's own text doesn't, so it's a label beside it
+                    // that toggles it too.
+                    RowLayout {
+                        Layout.fillWidth: true
+                        CheckBox {
+                            id: quickMiddleClose
+                            Layout.alignment: Qt.AlignTop
+                            checked: quickPage.cfg_middleClickAction === 1
+                            onToggled: quickPage.cfg_middleClickAction = checked ? 1 : quickPage.cfg_middleClickActionDefault
+                            Accessible.name: quickMiddleCloseLabel.text
+                        }
+                        Label {
+                            id: quickMiddleCloseLabel
+                            Layout.fillWidth: true
+                            wrapMode: Text.Wrap
+                            text: Wrappers.i18n("Close a task with a middle click")
+                            TapHandler {
+                                onTapped: {
+                                    quickMiddleClose.toggle();
+                                    quickMiddleClose.toggled();
+                                }
+                            }
+                        }
                     }
                     // The animations are played in the icons-only mode.
                     // Under its checkbox, the label over the pictures: the
@@ -309,13 +327,6 @@ ConfigPage {
                             target: quickLetterJump
                             reason: Wrappers.i18n("Only in the icons-only mode.")
                             info: Wrappers.i18n("A mode for switching to any window from the keyboard.\nTurned on by pressing the configured shortcut (Meta+J by default).\nPressing the matching key (shown in the hints on the task buttons) switches to the window.\nLeft on timeout or with Esc.")
-                        }
-                        Button {
-                            icon.name: "configure-shortcuts"
-                            text: TaskEntryShortcuts.letterJumpKey > 0
-                                ? TaskEntryShortcuts.sequenceName(TaskEntryShortcuts.letterJumpKey)
-                                : Wrappers.i18nc("@action:button opens the global shortcuts in System Settings", "Shortcuts…")
-                            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_keys", TaskEntryShortcuts.componentName)
                         }
                     }
                     Item { Layout.fillHeight: true }
