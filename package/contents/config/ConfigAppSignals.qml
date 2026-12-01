@@ -73,6 +73,11 @@ ConfigPage {
                         value: signalsPage.cfg_badgeDotThreshold
                         onValueModified: signalsPage.cfg_badgeDotThreshold = value
                     }
+                    ResetButton {
+                        page: signalsPage
+                        key: "badgeDotThreshold"
+                        suffix: " px"
+                    }
                 }
             }
         }
@@ -169,6 +174,11 @@ ConfigPage {
                 }
                 Label {
                     text: Wrappers.i18nc("Percent", "%1%", audioSize.value)
+                }
+                ResetButton {
+                    page: signalsPage
+                    key: "audioBadgeSize"
+                    suffix: "%"
                 }
                 ConfigHint {
                     info: Wrappers.i18n("Relative to the notification count.")
@@ -268,6 +278,11 @@ ConfigPage {
                         value: signalsPage.cfg_indicatorProgressThickness
                         onMoved: signalsPage.cfg_indicatorProgressThickness = value
                     }
+                    ResetButton {
+                        page: signalsPage
+                        key: "indicatorProgressThickness"
+                        valueShown: false
+                    }
                 }
                 ConfigHint {
                     target: progressThickness
@@ -289,6 +304,11 @@ ConfigPage {
                         stepSize: 5
                         value: signalsPage.cfg_indicatorProgressOpacity
                         onMoved: signalsPage.cfg_indicatorProgressOpacity = value
+                    }
+                    ResetButton {
+                        page: signalsPage
+                        key: "indicatorProgressOpacity"
+                        valueShown: false
                     }
                 }
             }

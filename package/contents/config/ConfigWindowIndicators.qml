@@ -120,6 +120,11 @@ ConfigPage {
                     value: indicatorsPage.cfg_indicatorEdgeOffset
                     onValueModified: indicatorsPage.cfg_indicatorEdgeOffset = value
                 }
+                ResetButton {
+                    page: indicatorsPage
+                    key: "indicatorEdgeOffset"
+                    suffix: " px"
+                }
             }
 
             RowLayout {
@@ -136,6 +141,11 @@ ConfigPage {
                 Label {
                     text: "%"
                 }
+                ResetButton {
+                    page: indicatorsPage
+                    key: "indicatorRadius"
+                    suffix: "%"
+                }
             }
 
             Item { height: Kirigami.Units.largeSpacing }
@@ -150,6 +160,10 @@ ConfigPage {
                     to: 99
                     value: indicatorsPage.cfg_indicatorMaxLimit
                     onValueModified: indicatorsPage.cfg_indicatorMaxLimit = value
+                }
+                ResetButton {
+                    page: indicatorsPage
+                    key: "indicatorMaxLimit"
                 }
             }
             CheckBox {
@@ -177,6 +191,11 @@ ConfigPage {
                     value: indicatorsPage.cfg_indicatorSize
                     onValueModified: indicatorsPage.cfg_indicatorSize = value
                 }
+                ResetButton {
+                    page: indicatorsPage
+                    key: "indicatorSize"
+                    suffix: " px"
+                }
                 Item { implicitWidth: Kirigami.Units.largeSpacing }
                 Label {
                     text: Wrappers.i18n("Segment length:")
@@ -186,6 +205,11 @@ ConfigPage {
                     to: 500
                     value: indicatorsPage.cfg_indicatorLength
                     onValueModified: indicatorsPage.cfg_indicatorLength = value
+                }
+                ResetButton {
+                    page: indicatorsPage
+                    key: "indicatorLength"
+                    suffix: " px"
                 }
             }
 
@@ -203,6 +227,11 @@ ConfigPage {
                         to: 200
                         value: indicatorsPage.cfg_indicatorShrink
                         onValueModified: indicatorsPage.cfg_indicatorShrink = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorShrink"
+                        suffix: " px"
                     }
                 }
                 ConfigHint {
@@ -237,6 +266,11 @@ ConfigPage {
                         value: indicatorsPage.cfg_indicatorActiveSize
                         onValueModified: indicatorsPage.cfg_indicatorActiveSize = value
                     }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorActiveSize"
+                        suffix: " px"
+                    }
                     Item { implicitWidth: Kirigami.Units.largeSpacing }
                     Label {
                         text: Wrappers.i18n("Length:")
@@ -246,6 +280,11 @@ ConfigPage {
                         to: 500
                         value: indicatorsPage.cfg_indicatorActiveLength
                         onValueModified: indicatorsPage.cfg_indicatorActiveLength = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorActiveLength"
+                        suffix: " px"
                     }
                 }
             }
@@ -301,6 +340,11 @@ ConfigPage {
                         value: indicatorsPage.cfg_indicatorHoverSize
                         onValueModified: indicatorsPage.cfg_indicatorHoverSize = value
                     }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorHoverSize"
+                        suffix: " px"
+                    }
                     Item { implicitWidth: Kirigami.Units.largeSpacing }
                     Label {
                         text: Wrappers.i18n("Length:")
@@ -310,6 +354,11 @@ ConfigPage {
                         to: 500
                         value: indicatorsPage.cfg_indicatorHoverLength
                         onValueModified: indicatorsPage.cfg_indicatorHoverLength = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorHoverLength"
+                        suffix: " px"
                     }
                 }
             }
@@ -340,6 +389,11 @@ ConfigPage {
                         value: indicatorsPage.cfg_indicatorGroupSize
                         onValueModified: indicatorsPage.cfg_indicatorGroupSize = value
                     }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorGroupSize"
+                        suffix: " px"
+                    }
                     Item { implicitWidth: Kirigami.Units.largeSpacing }
                     Label {
                         text: Wrappers.i18n("Length:")
@@ -349,6 +403,11 @@ ConfigPage {
                         to: 500
                         value: indicatorsPage.cfg_indicatorGroupLength
                         onValueModified: indicatorsPage.cfg_indicatorGroupLength = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorGroupLength"
+                        suffix: " px"
                     }
                 }
             }
@@ -422,6 +481,11 @@ ConfigPage {
                     }
                     Label {
                         text: "%"
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorInactiveOpacity"
+                        suffix: "%"
                     }
                 }
             }

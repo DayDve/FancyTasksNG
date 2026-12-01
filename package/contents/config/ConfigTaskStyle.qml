@@ -127,6 +127,11 @@ ConfigPage {
                                 textFromValue: (value, locale) => value + "%"
                                 valueFromText: (text, locale) => parseInt(text)
                             }
+                            ResetButton {
+                                page: stylePage
+                                key: "iconClipRadius"
+                                suffix: "%"
+                            }
                         }
                     }
                     RowLayout {
@@ -196,6 +201,11 @@ ConfigPage {
                                 textFromValue: (value, locale) => value + "%"
                                 valueFromText: (text, locale) => parseInt(text)
                             }
+                            ResetButton {
+                                page: stylePage
+                                key: "clipIconBackgroundOpacity"
+                                suffix: "%"
+                            }
                         }
                     }
 
@@ -258,13 +268,20 @@ ConfigPage {
                                 text: Wrappers.i18nc("Under the Text heading: how many lines a task's title takes", "Number of lines:")
                             }
                         }
-                        SpinBox {
-                            from: 0
-                            to: 10
-                            value: stylePage.cfg_maxTextLines
-                            onValueModified: stylePage.cfg_maxTextLines = value
-                            textFromValue: (value, locale) => value === 0 ? Wrappers.i18n("As many as fit") : Number(value).toLocaleString(locale, "f", 0)
-                            valueFromText: (text, locale) => text === Wrappers.i18n("As many as fit") ? 0 : Number.fromLocaleString(locale, text)
+                        RowLayout {
+                            SpinBox {
+                                from: 0
+                                to: 10
+                                value: stylePage.cfg_maxTextLines
+                                onValueModified: stylePage.cfg_maxTextLines = value
+                                textFromValue: (value, locale) => value === 0 ? Wrappers.i18n("As many as fit") : Number(value).toLocaleString(locale, "f", 0)
+                                valueFromText: (text, locale) => text === Wrappers.i18n("As many as fit") ? 0 : Number.fromLocaleString(locale, text)
+                            }
+                            ResetButton {
+                                page: stylePage
+                                key: "maxTextLines"
+                                textFromValue: (value) => value === 0 ? Wrappers.i18n("As many as fit") : Number(value).toLocaleString(Qt.locale(), "f", 0)
+                            }
                         }
 
                         RowLayout {
@@ -479,15 +496,11 @@ ConfigPage {
                     value: stylePage.cfg_iconOutlineSensitivity
                     onMoved: stylePage.cfg_iconOutlineSensitivity = Math.round(value)
                 }
-                Button {
+                ResetButton {
                     id: sensitivityReset
-                    icon.name: "edit-reset"
-                    flat: true
-                    enabled: stylePage.cfg_iconOutlineSensitivity !== stylePage.cfg_iconOutlineSensitivityDefault
-                    onClicked: stylePage.cfg_iconOutlineSensitivity = stylePage.cfg_iconOutlineSensitivityDefault
-                    ToolTip.text: Wrappers.i18n("Reset to default")
-                    ToolTip.visible: hovered
-                    ToolTip.delay: 1000
+                    page: stylePage
+                    key: "iconOutlineSensitivity"
+                    valueShown: false
                 }
             }
             RowLayout {
@@ -505,14 +518,10 @@ ConfigPage {
                     value: stylePage.cfg_iconLinesThickness
                     onMoved: stylePage.cfg_iconLinesThickness = Math.round(value)
                 }
-                Button {
-                    icon.name: "edit-reset"
-                    flat: true
-                    enabled: stylePage.cfg_iconLinesThickness !== stylePage.cfg_iconLinesThicknessDefault
-                    onClicked: stylePage.cfg_iconLinesThickness = stylePage.cfg_iconLinesThicknessDefault
-                    ToolTip.text: Wrappers.i18n("Reset to default")
-                    ToolTip.visible: hovered
-                    ToolTip.delay: 1000
+                ResetButton {
+                    page: stylePage
+                    key: "iconLinesThickness"
+                    valueShown: false
                 }
             }
             RowLayout {
@@ -530,14 +539,10 @@ ConfigPage {
                     value: stylePage.cfg_iconMonochromeContrast
                     onMoved: stylePage.cfg_iconMonochromeContrast = Math.round(value)
                 }
-                Button {
-                    icon.name: "edit-reset"
-                    flat: true
-                    enabled: stylePage.cfg_iconMonochromeContrast !== stylePage.cfg_iconMonochromeContrastDefault
-                    onClicked: stylePage.cfg_iconMonochromeContrast = stylePage.cfg_iconMonochromeContrastDefault
-                    ToolTip.text: Wrappers.i18n("Reset to default")
-                    ToolTip.visible: hovered
-                    ToolTip.delay: 1000
+                ResetButton {
+                    page: stylePage
+                    key: "iconMonochromeContrast"
+                    valueShown: false
                 }
             }
             RowLayout {
@@ -684,6 +689,11 @@ ConfigPage {
                     Label {
                         text: Wrappers.i18nc("Pixels, after a number", "px")
                     }
+                    ResetButton {
+                        page: stylePage
+                        key: "iconZoomFactor"
+                        suffix: " px"
+                    }
                 }
                 ConfigHint {
                     target: iconZoomFactor
@@ -705,6 +715,10 @@ ConfigPage {
                         stepSize: 50
                         value: stylePage.cfg_iconZoomDuration
                         onValueModified: stylePage.cfg_iconZoomDuration = value
+                    }
+                    ResetButton {
+                        page: stylePage
+                        key: "iconZoomDuration"
                     }
                 }
                 ConfigHint {

@@ -440,6 +440,11 @@ ConfigPage {
                         Label {
                             text: Wrappers.i18nc("Seconds, after a number", "s")
                         }
+                        ResetButton {
+                            page: actionsPage
+                            key: "letterJumpTimeout"
+                            suffix: " " + Wrappers.i18nc("Seconds, after a number", "s")
+                        }
                     }
                     // Registered without a key: Meta+J was taken.
                     Kirigami.InlineMessage {

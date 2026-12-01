@@ -97,6 +97,11 @@ ConfigPage {
                     Label {
                         text: "%"
                     }
+                    ResetButton {
+                        page: tooltipsPage
+                        key: "tooltipThumbnailScale"
+                        suffix: "%"
+                    }
                 }
             }
 

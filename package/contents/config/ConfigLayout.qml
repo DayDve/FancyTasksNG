@@ -70,6 +70,10 @@ ConfigPage {
                     value: layoutPage.cfg_maxButtonLength
                     onValueModified: layoutPage.cfg_maxButtonLength = value
                 }
+                ResetButton {
+                    page: layoutPage
+                    key: "maxButtonLength"
+                }
                 Item { implicitWidth: Kirigami.Units.largeSpacing }
                 Label {
                     enabled: fitButtonToText.checked
@@ -81,6 +85,10 @@ ConfigPage {
                     to: 1000
                     value: layoutPage.cfg_minFitButtonLength
                     onValueModified: layoutPage.cfg_minFitButtonLength = value
+                }
+                ResetButton {
+                    page: layoutPage
+                    key: "minFitButtonLength"
                 }
             }
             CheckBox {
@@ -106,6 +114,10 @@ ConfigPage {
                     to: 99
                     value: layoutPage.cfg_taskSpacingSize
                     onValueModified: layoutPage.cfg_taskSpacingSize = value
+                }
+                ResetButton {
+                    page: layoutPage
+                    key: "taskSpacingSize"
                 }
                 Item { implicitWidth: Kirigami.Units.largeSpacing }
                 Label {
@@ -140,7 +152,6 @@ ConfigPage {
             IconSizeControl {
                 Layout.fillWidth: true
                 page: layoutPage
-                showReset: true
             }
 
             RowLayout {
@@ -170,6 +181,10 @@ ConfigPage {
                         stepSize: 1
                         value: layoutPage.cfg_iconEdgeOffset
                         onValueModified: layoutPage.cfg_iconEdgeOffset = value
+                    }
+                    ResetButton {
+                        page: layoutPage
+                        key: "iconEdgeOffset"
                     }
                 }
             }
@@ -266,6 +281,10 @@ ConfigPage {
                     from: 2
                     value: Math.max(2, layoutPage.cfg_maxStripes)
                     onValueModified: layoutPage.cfg_maxStripes = value
+                }
+                ResetButton {
+                    page: layoutPage
+                    key: "maxStripes"
                 }
                 ConfigHint {
                     info: layoutPage.plasmoidVertical

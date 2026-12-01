@@ -20,7 +20,6 @@ RowLayout {
     required property ConfigPage page
     // The slider's width; it fills the row when not set.
     property real sliderWidth: -1
-    property bool showReset: false
 
     readonly property bool absolute: page.cfg_iconSizeOverride
 
@@ -59,13 +58,9 @@ RowLayout {
             text: "px"
         }
     }
-    Button {
-        visible: control.showReset
-        icon.name: "edit-reset"
-        flat: true
-        onClicked: control.setSize(control.absolute ? control.page.cfg_iconSizePxDefault : control.page.cfg_iconScaleDefault)
-        ToolTip.text: Wrappers.i18n("Reset to default")
-        ToolTip.visible: hovered
-        ToolTip.delay: 1000
+    ResetButton {
+        page: control.page
+        key: control.absolute ? "iconSizePx" : "iconScale"
+        suffix: control.absolute ? " px" : "%"
     }
 }

@@ -105,6 +105,10 @@ ConfigPage {
                                 value: menuPage.cfg_browserHistoryLimit
                                 onValueModified: menuPage.cfg_browserHistoryLimit = value
                             }
+                            ResetButton {
+                                page: menuPage
+                                key: "browserHistoryLimit"
+                            }
                         }
                     }
                     RowLayout {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 15:08+0200\n"
+"POT-Creation-Date: 2026-12-01 18:12+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -1496,10 +1496,6 @@ msgstr ""
 msgid "Sensitivity:"
 msgstr ""
 
-#: package/contents/config/ConfigTaskStyle.qml package/contents/config/IconSizeControl.qml
-msgid "Reset to default"
-msgstr ""
-
 #: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Line thickness"
 msgid "Thickness:"
@@ -1940,6 +1936,16 @@ msgstr ""
 
 #: package/contents/config/PinnedAppCard.qml
 msgid "Remove"
+msgstr ""
+
+#: package/contents/config/ResetButton.qml
+msgctxt "A reset button's tooltip; %1 is the default value with its unit"
+msgid "Reset to the default value (%1)"
+msgstr ""
+
+#: package/contents/config/ResetButton.qml
+msgctxt "A reset button's tooltip"
+msgid "Reset to the default value"
 msgstr ""
 
 #: package/contents/config/config.qml
