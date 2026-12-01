@@ -863,14 +863,17 @@ Item {
             return task.model.IsMinimized ? "Minimized" : "Inactive";
         }
         readonly property int backgroundMode: stateKey === "" ? 1 : task.config["background" + stateKey]
-        visible: backgroundMode > 0
+        // The border (Use Plasma borders) is not the background: with no
+        // background it stays, around a see-through button.
+        readonly property bool borderOnly: backgroundMode === 0 && task.config.useBorders
+        visible: backgroundMode > 0 || borderOnly
 
         // Tinted: the theme's look of the state (its opacity) stays, so a
         // tinted inactive button is as faint as the theme draws one.
         function colorized(): bool {
             return backgroundFrame.backgroundMode >= 2;
         }
-        layer.enabled: colorized()
+        layer.enabled: colorized() || borderOnly
 
         // A click on a classic panel: the button darkens for a moment.
         Rectangle {
@@ -884,10 +887,39 @@ Item {
         }
 
         layer.effect: MultiEffect {
-            brightness: 1.0
-            colorization: 1.0
+            brightness: backgroundFrame.colorized() ? 1.0 : 0.0
+            colorization: backgroundFrame.colorized() ? 1.0 : 0.0
             colorizationColor: backgroundFrame.backgroundMode === 2 ? backgroundFrame.indicatorColor
                 : backgroundFrame.stateKey !== "" ? task.config["background" + backgroundFrame.stateKey + "Color"] : "transparent"
+            // Border only: the theme's frame without its middle part.
+            maskEnabled: backgroundFrame.borderOnly
+            maskSource: borderMask
+        }
+
+        // The frame's border pieces, opaque; the middle left out.
+        Item {
+            id: borderMask
+            anchors.fill: parent
+            visible: false
+            layer.enabled: backgroundFrame.borderOnly
+            Rectangle {
+                width: parent.width
+                height: backgroundFrame.fixedMargins.top
+            }
+            Rectangle {
+                y: parent.height - height
+                width: parent.width
+                height: backgroundFrame.fixedMargins.bottom
+            }
+            Rectangle {
+                width: backgroundFrame.fixedMargins.left
+                height: parent.height
+            }
+            Rectangle {
+                x: parent.width - width
+                width: backgroundFrame.fixedMargins.right
+                height: parent.height
+            }
         }
 
         // Avoid repositioning delegate item after dragFinished

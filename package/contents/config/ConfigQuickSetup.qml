@@ -190,7 +190,6 @@ ConfigPage {
                     RowLayout {
                         CheckBox {
                             id: useBorders
-                            enabled: quickPage.anyTaskBackground
                             text: Wrappers.i18n("Use Plasma borders")
                             checked: quickPage.cfg_useBorders
                             onToggled: quickPage.cfg_useBorders = checked
@@ -198,7 +197,6 @@ ConfigPage {
                         ConfigHint {
                             target: useBorders
                             info: Wrappers.i18n("Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different.")
-                            reason: Wrappers.i18n("No task state has a background (Task Styling › Main).")
                         }
                     }
                     RowLayout {

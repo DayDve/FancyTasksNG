@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 13:16+0200\n"
+"POT-Creation-Date: 2026-12-01 15:08+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -886,10 +886,6 @@ msgstr "Использовать рамки Plasma"
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
 msgid "Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different."
 msgstr "Кнопки задач рисуются с рамкой из темы Plasma. В Breeze это полоска у края панели, в других темах рамка может выглядеть иначе."
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "No task state has a background (Task Styling › Main)."
-msgstr "Ни у одного состояния задачи нет фона («Оформление» › «Основные»)."
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
 msgid "Group overlay from the Plasma theme"

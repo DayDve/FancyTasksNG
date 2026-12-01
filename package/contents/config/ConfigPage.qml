@@ -460,9 +460,6 @@ Kirigami.Page {
     // The sidebar is narrow and wraps long words mid-word, so its entries
     // use short names (config.qml); a page shows its full name as its title.
     property string fullTitle
-    // Some task state has a background (the States tab under Task Styling).
-    readonly property bool anyTaskBackground: cfg_backgroundActive > 0 || cfg_backgroundInactive > 0 || cfg_backgroundMinimized > 0
-        || cfg_backgroundHovered > 0 || cfg_backgroundAttention > 0
     // What the section is for, in a line under its title.
     property string description
     Component.onCompleted: {
