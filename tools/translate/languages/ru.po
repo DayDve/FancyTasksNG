@@ -360,14 +360,6 @@ msgstr "Показывать панель, если окно требует вн
 msgid "Only when the widget is on a panel."
 msgstr "Только когда виджет находится на панели."
 
-#: package/contents/config/ConfigAppSignals.qml
-msgid "Animate task icon when a window wants attention"
-msgstr "Анимировать значок окна, требующего внимания"
-
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
-msgid "Only in the icons-only mode."
-msgstr "Только в режиме «Только значки»."
-
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Context Menu"
 msgstr "Контекстное меню"
@@ -686,6 +678,10 @@ msgstr "По краю"
 #: package/contents/config/ConfigLayout.qml
 msgid "Center"
 msgstr "По центру"
+
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
+msgid "Only in the icons-only mode."
+msgstr "Только в режиме «Только значки»."
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Buttons in several columns:"
@@ -1343,6 +1339,10 @@ msgstr "Приглушать значок неактивной задачи"
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Dim the icon of a minimized task"
 msgstr "Приглушать значок свёрнутой задачи"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Animate task icon when a window wants attention"
+msgstr "Анимировать значок окна, требующего внимания"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Task button: its title text"

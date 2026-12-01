@@ -313,21 +313,9 @@ ConfigPage {
                     reason: Wrappers.i18n("Only when the widget is on a panel.")
                 }
             }
-            RowLayout {
-                CheckBox {
-                    id: animateAttentionStatus
-                    enabled: signalsPage.cfg_iconOnly === 1
-                    text: Wrappers.i18n("Animate task icon when a window wants attention")
-                    checked: signalsPage.cfg_animateAttentionStatus
-                    onToggled: signalsPage.cfg_animateAttentionStatus = checked
-                }
-                ConfigHint {
-                    target: animateAttentionStatus
-                    reason: Wrappers.i18n("Only in the icons-only mode.")
-                }
-            }
-            // The button's background and its color are under Task Styling
-            // › Main › Background, with the other task states.
+            // The button's look (its background and color, the icon's
+            // animation) is under Task Styling › Main › Background, with the
+            // other task states.
         }
     }
 }

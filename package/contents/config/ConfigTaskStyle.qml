@@ -211,6 +211,20 @@ ConfigPage {
                         checked: stylePage.cfg_iconMinimized === 1
                         onToggled: stylePage.cfg_iconMinimized = checked ? 1 : 0
                     }
+                    // Moved here from App Signals › Attention request.
+                    RowLayout {
+                        CheckBox {
+                            id: animateAttentionStatus
+                            enabled: stylePage.iconsOnly
+                            text: Wrappers.i18n("Animate task icon when a window wants attention")
+                            checked: stylePage.cfg_animateAttentionStatus
+                            onToggled: stylePage.cfg_animateAttentionStatus = checked
+                        }
+                        ConfigHint {
+                            target: animateAttentionStatus
+                            reason: Wrappers.i18n("Only in the icons-only mode.")
+                        }
+                    }
                 }
 
                 ConfigPanel {

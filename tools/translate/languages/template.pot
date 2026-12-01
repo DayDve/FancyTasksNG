@@ -358,15 +358,6 @@ msgstr ""
 msgid "Only when the widget is on a panel."
 msgstr ""
 
-#: package/contents/config/ConfigAppSignals.qml
-msgid "Animate task icon when a window wants attention"
-msgstr ""
-
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Only in the icons-only mode."
-msgstr ""
-
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Context Menu"
 msgstr ""
@@ -683,6 +674,10 @@ msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Center"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
+msgid "Only in the icons-only mode."
 msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
@@ -1335,6 +1330,10 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Dim the icon of a minimized task"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Animate task icon when a window wants attention"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
