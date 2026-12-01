@@ -1585,6 +1585,8 @@ PlasmoidItem {
             Plasmoid.configuration.unpinAnimation = 1;
             Plasmoid.configuration.unpinByDragExplosion = false;
         }
+        // The background settings became per-state ones (the States tab).
+        TaskTools.migrateTaskStates(Plasmoid.configuration);
         TaskTools.taskManagerInstanceCount += 1;
         requestLayout.connect(iconGeometryTimer.restart);
         TaskEntryShortcuts.addTarget(tasks);

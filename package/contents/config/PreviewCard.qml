@@ -43,8 +43,10 @@ AbstractButton {
                 return Math.min(value, card.classicButtonLength);
             if (key === "cfg_fitButtonToText")
                 return false;
-            if (key === "cfg_disableButtonSvg" && !card.buttonBackground)
-                return true;
+            // No background in any state.
+            if (!card.buttonBackground && (key === "cfg_backgroundActive" || key === "cfg_backgroundInactive"
+                    || key === "cfg_backgroundMinimized" || key === "cfg_backgroundHovered" || key === "cfg_backgroundAttention"))
+                return 0;
             return value;
         }
     })

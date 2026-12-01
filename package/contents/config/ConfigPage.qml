@@ -187,6 +187,28 @@ Kirigami.Page {
     property bool cfg_disableButtonSvgDefault: false
     property bool cfg_disableButtonInactiveSvg: false
     property bool cfg_disableButtonInactiveSvgDefault: false
+    property bool cfg_backgroundsMigrated: false
+    property bool cfg_backgroundsMigratedDefault: false
+    property int cfg_backgroundActive: 1
+    property int cfg_backgroundActiveDefault: 1
+    property string cfg_backgroundActiveColor: "#9b59b6"
+    property string cfg_backgroundActiveColorDefault: "#9b59b6"
+    property int cfg_backgroundInactive: 1
+    property int cfg_backgroundInactiveDefault: 1
+    property string cfg_backgroundInactiveColor: "#9b59b6"
+    property string cfg_backgroundInactiveColorDefault: "#9b59b6"
+    property int cfg_backgroundMinimized: 1
+    property int cfg_backgroundMinimizedDefault: 1
+    property string cfg_backgroundMinimizedColor: "#9b59b6"
+    property string cfg_backgroundMinimizedColorDefault: "#9b59b6"
+    property int cfg_backgroundHovered: 1
+    property int cfg_backgroundHoveredDefault: 1
+    property string cfg_backgroundHoveredColor: "#9b59b6"
+    property string cfg_backgroundHoveredColorDefault: "#9b59b6"
+    property int cfg_backgroundAttention: 1
+    property int cfg_backgroundAttentionDefault: 1
+    property string cfg_backgroundAttentionColor: "#ff9800"
+    property string cfg_backgroundAttentionColorDefault: "#ff9800"
     property int cfg_iconInactive: 0
     property int cfg_iconInactiveDefault: 0
     property int cfg_iconMinimized: 1
@@ -438,6 +460,9 @@ Kirigami.Page {
     // The sidebar is narrow and wraps long words mid-word, so its entries
     // use short names (config.qml); a page shows its full name as its title.
     property string fullTitle
+    // Some task state has a background (the States tab under Task Styling).
+    readonly property bool anyTaskBackground: cfg_backgroundActive > 0 || cfg_backgroundInactive > 0 || cfg_backgroundMinimized > 0
+        || cfg_backgroundHovered > 0 || cfg_backgroundAttention > 0
     // What the section is for, in a line under its title.
     property string description
     Component.onCompleted: {

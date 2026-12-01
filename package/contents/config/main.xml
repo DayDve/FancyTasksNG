@@ -471,6 +471,63 @@
       <label>Disables the decoration SVG for inactive windows</label>
       <default>false</default>
     </entry>
+    <!-- How a task button shows its task's state (the States tab). The
+         buttonColorize*, disableButton*Svg entries above are only read once,
+         to set these up (backgroundsMigrated). -->
+    <entry name="backgroundsMigrated" type="Bool">
+      <label>Whether the old background settings were turned into the per-state ones.</label>
+      <default>false</default>
+    </entry>
+    <entry name="backgroundActive" type="Int">
+      <label>The active task's button background: 0 = none, 1 = the Plasma style's, 2 = the icon's dominant color, 3 = backgroundActiveColor.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="backgroundActiveColor" type="Color">
+      <label>The active task's button background in a custom color.</label>
+      <default>#9b59b6</default>
+    </entry>
+    <entry name="backgroundInactive" type="Int">
+      <label>An inactive task's button background: 0 = none, 1 = the Plasma style's, 2 = the icon's dominant color, 3 = backgroundInactiveColor.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="backgroundInactiveColor" type="Color">
+      <label>An inactive task's button background in a custom color.</label>
+      <default>#9b59b6</default>
+    </entry>
+    <entry name="backgroundMinimized" type="Int">
+      <label>A minimized task's button background: 0 = none, 1 = the Plasma style's, 2 = the icon's dominant color, 3 = backgroundMinimizedColor.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="backgroundMinimizedColor" type="Color">
+      <label>A minimized task's button background in a custom color.</label>
+      <default>#9b59b6</default>
+    </entry>
+    <entry name="backgroundHovered" type="Int">
+      <label>The hovered task's button background: 0 = none, 1 = the Plasma style's, 2 = the icon's dominant color, 3 = backgroundHoveredColor.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="backgroundHoveredColor" type="Color">
+      <label>The hovered task's button background in a custom color.</label>
+      <default>#9b59b6</default>
+    </entry>
+    <entry name="backgroundAttention" type="Int">
+      <label>A task demanding attention's button background: 0 = none, 1 = the Plasma style's, 2 = the icon's dominant color, 3 = backgroundAttentionColor.</label>
+      <default>1</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="backgroundAttentionColor" type="Color">
+      <label>A task demanding attention's button background in a custom color.</label>
+      <default>#ff9800</default>
+    </entry>
     <entry name="iconInactive" type="Int">
       <label>An inactive task's icon: 0 = as it is, 1 = dimmed.</label>
       <default>0</default>

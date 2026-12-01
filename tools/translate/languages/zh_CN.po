@@ -17,6 +17,35 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: package/contents/config/BackgroundSamples.qml
+msgctxt "Task state, under a sample button"
+msgid "Active"
+msgstr ""
+
+#: package/contents/config/BackgroundSamples.qml
+msgctxt "Task state, under a sample button"
+msgid "Inactive"
+msgstr ""
+
+#: package/contents/config/BackgroundSamples.qml
+msgctxt "Task state, under a sample button"
+msgid "Minimized"
+msgstr ""
+
+#: package/contents/config/BackgroundSamples.qml
+msgctxt "Task state, under a sample button; two short lines"
+msgid ""
+"Under\n"
+"the cursor"
+msgstr ""
+
+#: package/contents/config/BackgroundSamples.qml
+msgctxt "Task state, under a sample button; two short lines"
+msgid ""
+"Demands\n"
+"attention"
+msgstr ""
+
 #: package/contents/config/ConfigAdvanced.qml
 msgctxt "A settings section's description"
 msgid "Other settings that fit in no other section."
@@ -251,7 +280,7 @@ msgstr ""
 msgid "Color:"
 msgstr ""
 
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigTaskStyle.qml
+#: package/contents/config/ConfigAppSignals.qml
 msgid "Background"
 msgstr ""
 
@@ -334,10 +363,6 @@ msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Only in the icons-only mode."
-msgstr ""
-
-#: package/contents/config/ConfigAppSignals.qml
-msgid "Colorize the task button when a window wants attention"
 msgstr ""
 
 #: package/contents/config/ConfigContextMenu.qml
@@ -862,7 +887,7 @@ msgid "Task buttons are drawn with the borders from the Plasma theme. In Breeze 
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Buttons have no background (Task Styling › Background)."
+msgid "No task state has a background (Task Styling › Main)."
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
@@ -1351,6 +1376,103 @@ msgid "Dim the title of a minimized task"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its background"
+msgid "Background"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "The brightness of the background in each state comes from the Plasma theme."
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A ready-made set of the button backgrounds"
+msgid "Scheme:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Background scheme"
+msgid "Standard"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Background scheme: each button's background in its own icon's color"
+msgid "Adaptive"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Background scheme: a background only where it tells something (the active window, the hovered button, attention)"
+msgid "Accent"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Background scheme: a background only on the hovered button and on attention"
+msgid "Minimal"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Background scheme"
+msgid "Custom"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid ""
+"A scheme is a ready-made set of background settings of a task button for its states.\n"
+"Standard ‒ as in Plasma's task manager.\n"
+"Adaptive ‒ the button's background based on the main color of the icon.\n"
+"Accent ‒ only active, hovered and demanding attention.\n"
+"Minimal ‒ only hovered and demanding attention."
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Background color of the task button:"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task state"
+msgid "Active"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task state"
+msgid "Inactive"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task state"
+msgid "Minimized"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task state"
+msgid "Hovered"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task state"
+msgid "Demands attention"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A button's background"
+msgid "None"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A button's background"
+msgid "Standard"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A button's background"
+msgid "In the icon's color"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "A button's background"
+msgid "Own color"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
 msgid "Stylization"
 msgstr ""
 
@@ -1418,50 +1540,6 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Icons are already in their own colors."
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Button background:"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "On all buttons"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Only on the active and hovered buttons"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "None"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Button Colors:"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Buttons have no background."
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Using Plasma Style/Accent"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Use dominant icon color"
-msgstr "使用图标主体色"
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Colorize inactive buttons"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Only when all buttons have a background."
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
-msgid "Choose a button color other than the Plasma style first."
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
@@ -1703,6 +1781,10 @@ msgstr ""
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Use plasma accent color"
 msgstr "使用plasma预设"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "Use dominant icon color"
+msgstr "使用图标主体色"
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Highlight active window in group"

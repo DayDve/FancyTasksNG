@@ -830,7 +830,7 @@ Item {
             rightMargin: _hMargin
         }
 
-        imagePath: task.config.disableButtonSvg ? "" : "widgets/tasks"
+        imagePath: "widgets/tasks"
         enabledBorders: task.config.useBorders ? 1 | 2 | 4 | 8 : 0
         // Hover effects are an icons-only feature; a classic panel always
         // shows the theme's hover state, as Plasma's own task manager does.
@@ -845,29 +845,30 @@ Item {
         prefix: isHovered ?
             TaskTools.taskPrefixHovered(basePrefix, task.location) : TaskTools.taskPrefix(basePrefix, task.location)
 
-        visible: (!task.model || task.model.IsLauncher || task.model.IsDemandingAttention || task.model.IsActive || backgroundFrame.isHovered) ?
-            true : !task.config.disableButtonInactiveSvg
+        // This state's background (Task Button › Background): 0 none, 1 the
+        // Plasma style's, 2 the icon's dominant color, 3 its own color.
+        // Hovered goes first: it's the feedback on the button under the
+        // cursor. A launcher has none but on hover (its prefix is empty).
+        readonly property string stateKey: {
+            if (!task.model)
+                return "";
+            if (backgroundFrame.isHovered)
+                return "Hovered";
+            if (task.model.IsLauncher)
+                return "";
+            if (task.model.IsDemandingAttention)
+                return "Attention";
+            if (task.model.IsActive)
+                return "Active";
+            return task.model.IsMinimized ? "Minimized" : "Inactive";
+        }
+        readonly property int backgroundMode: stateKey === "" ? 1 : task.config["background" + stateKey]
+        visible: backgroundMode > 0
 
-        // Whether the button background is tinted: always for attention with
-        // its own color; otherwise only with "colorize" on, for the active or
-        // hovered button, and for inactive ones if that's enabled too.
+        // Tinted: the theme's look of the state (its opacity) stays, so a
+        // tinted inactive button is as faint as the theme draws one.
         function colorized(): bool {
-            if (!task.model || task.model.IsLauncher) {
-                return false;
-            }
-            if (task.model.IsDemandingAttention && task.config.attentionCustomColorEnabled) {
-                return true;
-            }
-            if (!task.config.buttonColorize) {
-                return false;
-            }
-            if (task.model.IsDemandingAttention) {
-                return backgroundFrame.isHovered;
-            }
-            if (task.model.IsActive || backgroundFrame.isHovered) {
-                return true;
-            }
-            return !task.config.disableButtonInactiveSvg && task.config.buttonColorizeInactive;
+            return backgroundFrame.backgroundMode >= 2;
         }
         layer.enabled: colorized()
 
@@ -885,9 +886,8 @@ Item {
         layer.effect: MultiEffect {
             brightness: 1.0
             colorization: 1.0
-            colorizationColor: (task.model.IsDemandingAttention && task.config.attentionCustomColorEnabled) ?
-                task.config.attentionCustomColor :
-                (task.config.buttonColorizeDominant ? backgroundFrame.indicatorColor : task.config.buttonColorizeCustom)
+            colorizationColor: backgroundFrame.backgroundMode === 2 ? backgroundFrame.indicatorColor
+                : backgroundFrame.stateKey !== "" ? task.config["background" + backgroundFrame.stateKey + "Color"] : "transparent"
         }
 
         // Avoid repositioning delegate item after dragFinished

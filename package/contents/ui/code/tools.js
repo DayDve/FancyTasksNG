@@ -484,3 +484,59 @@ function assignHintKeys(count) {
         result.push(i < hintKeys.length ? { label: hintKeys[i][0], code: hintKeys[i][1] } : { label: "", code: -1 });
     return result;
 }
+
+// The background schemes (the Background panel under Task Styling › Task
+// Button). A scheme gives each state's background: 0 none, 1 the Plasma
+// style's, 2 the icon's dominant color, 3 a custom color. The scheme shown
+// is the one the states match, "custom" when none.
+const taskStateKeys = ["backgroundActive", "backgroundInactive", "backgroundMinimized", "backgroundHovered", "backgroundAttention"];
+
+function taskStatesPreset(index) {
+    switch (index) {
+    case 0: // Standard: the theme's look for every state, as Plasma's task manager.
+        return { backgroundActive: 1, backgroundInactive: 1, backgroundMinimized: 1, backgroundHovered: 1, backgroundAttention: 1 };
+    case 1: // Adaptive: every window in its icon's color.
+        return { backgroundActive: 2, backgroundInactive: 2, backgroundMinimized: 2, backgroundHovered: 2, backgroundAttention: 1 };
+    case 2: // Accent: only where it tells something: the active window, the
+            // hovered button (feedback), a window demanding attention.
+        return { backgroundActive: 1, backgroundInactive: 0, backgroundMinimized: 0, backgroundHovered: 1, backgroundAttention: 1 };
+    case 3: // Minimal: only the feedback: the hovered button and attention.
+        return { backgroundActive: 0, backgroundInactive: 0, backgroundMinimized: 0, backgroundHovered: 1, backgroundAttention: 1 };
+    }
+    return null;
+}
+
+// The scheme the given values make, or 4 (custom).
+function matchTaskStatesPreset(values) {
+    for (let i = 0; i < 4; ++i) {
+        const preset = taskStatesPreset(i);
+        if (taskStateKeys.every(key => preset[key] === values[key]))
+            return i;
+    }
+    return 4;
+}
+
+// The per-state settings from the old background ones (Button background:
+// all / active and hovered / none; Colorize, its color, Colorize inactive;
+// the attention color), written once.
+function migrateTaskStates(config) {
+    if (config.backgroundsMigrated)
+        return;
+    const none = !!config.disableButtonSvg;
+    const inactiveToo = !none && !config.disableButtonInactiveSvg;
+    const colored = config.buttonColorize ? (config.buttonColorizeDominant ? 2 : 3) : 1;
+    const inactive = inactiveToo ? (config.buttonColorize && config.buttonColorizeInactive ? colored : 1) : 0;
+    const values = {
+        backgroundActive: none ? 0 : colored,
+        backgroundInactive: inactive,
+        backgroundMinimized: inactive,
+        backgroundHovered: none ? 0 : colored,
+        backgroundAttention: none ? 0 : (config.attentionCustomColorEnabled ? 3 : 1)
+    };
+    for (const key of taskStateKeys)
+        config[key] = values[key];
+    for (const key of ["backgroundActiveColor", "backgroundInactiveColor", "backgroundMinimizedColor", "backgroundHoveredColor"])
+        config[key] = config.buttonColorizeCustom;
+    config.backgroundAttentionColor = config.attentionCustomColor;
+    config.backgroundsMigrated = true;
+}

@@ -326,21 +326,8 @@ ConfigPage {
                     reason: Wrappers.i18n("Only in the icons-only mode.")
                 }
             }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                CheckBox {
-                    id: attentionCustomColorEnabled
-                    text: Wrappers.i18n("Colorize the task button when a window wants attention")
-                    checked: signalsPage.cfg_attentionCustomColorEnabled
-                    onToggled: signalsPage.cfg_attentionCustomColorEnabled = checked
-                }
-                ConfigColorButton {
-                    enabled: attentionCustomColorEnabled.checked
-                    Layout.maximumHeight: attentionCustomColorEnabled.height
-                    value: signalsPage.cfg_attentionCustomColor
-                    onEdited: (picked) => signalsPage.cfg_attentionCustomColor = picked
-                }
-            }
+            // The button's background and its color are under Task Styling
+            // › Main › Background, with the other task states.
         }
     }
 }

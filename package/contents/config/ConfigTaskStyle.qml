@@ -5,6 +5,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import org.kde.kirigami as Kirigami
 import QtQuick.Controls
@@ -12,6 +14,7 @@ import QtQuick.Layouts
 import Qt.labs.platform as Platform
 
 import "../ui/code/singletones"
+import "../ui/code/tools.js" as TaskTools
 
 // Task styling: how the icon and the button look, and what happens under
 // the cursor. Where the icon sits and how big it is is under Task Layout.
@@ -21,8 +24,6 @@ ConfigPage {
     description: Wrappers.i18nc("A settings section's description", "Settings for how the task buttons look.")
 
     readonly property bool iconsOnly: stylePage.cfg_iconOnly === 1
-    // 0 = on all buttons, 1 = only on the active and hovered ones, 2 = none.
-    readonly property int backgroundMode: stylePage.cfg_disableButtonSvg ? 2 : (stylePage.cfg_disableButtonInactiveSvg ? 1 : 0)
 
     // cfg_labelFont parsed; null for the system font.
     readonly property var labelFont: {
@@ -296,6 +297,124 @@ ConfigPage {
                     // Takes the room the taller Icon panel leaves.
                     Item { Layout.fillHeight: true }
                 }
+
+                // The background of a button in each state of its task, under the
+                // other two: a scheme sets them all; a change that matches no
+                // scheme makes it "Custom". The samples show each state.
+                ConfigPanel {
+                    id: backgroundPanel
+                    Layout.columnSpan: buttonPanels.columns
+                    Layout.preferredWidth: 1
+
+                    function currentValues(): var {
+                        const values = {};
+                        for (const key of TaskTools.taskStateKeys)
+                            values[key] = stylePage["cfg_" + key];
+                        return values;
+                    }
+                    // The scheme the states make, "Custom" when none.
+                    readonly property int scheme: TaskTools.matchTaskStatesPreset(backgroundPanel.currentValues())
+                    function setMode(key: string, mode: int): void {
+                        stylePage["cfg_" + key] = mode;
+                    }
+                    function applyPreset(index: int): void {
+                        const preset = TaskTools.taskStatesPreset(index);
+                        if (preset) {
+                            for (const key of TaskTools.taskStateKeys)
+                                stylePage["cfg_" + key] = preset[key];
+                        }
+                    }
+
+                    RowLayout {
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
+                            text: Wrappers.i18nc("Task button: its background", "Background")
+                        }
+                        ConfigHint {
+                            info: Wrappers.i18n("The brightness of the background in each state comes from the Plasma theme.")
+                        }
+                    }
+                    RowLayout {
+                        spacing: Kirigami.Units.largeSpacing
+                        // Level with the middle of the sample panel, not of
+                        // the panel and the names under it.
+                        RowLayout {
+                            Layout.alignment: Qt.AlignTop
+                            Layout.topMargin: Math.max(0, Math.round((backgroundSamples.panelHeight - implicitHeight) / 2))
+                            Label {
+                                text: Wrappers.i18nc("A ready-made set of the button backgrounds", "Scheme:")
+                            }
+                            ComboBox {
+                                Layout.minimumWidth: Kirigami.Units.gridUnit * 12
+                                model: [
+                                    Wrappers.i18nc("Background scheme", "Standard"),
+                                    Wrappers.i18nc("Background scheme: each button's background in its own icon's color", "Adaptive"),
+                                    Wrappers.i18nc("Background scheme: a background only where it tells something (the active window, the hovered button, attention)", "Accent"),
+                                    Wrappers.i18nc("Background scheme: a background only on the hovered button and on attention", "Minimal"),
+                                    Wrappers.i18nc("Background scheme", "Custom")
+                                ]
+                                currentIndex: backgroundPanel.scheme
+                                onActivated: (index) => backgroundPanel.applyPreset(index)
+                            }
+                            ConfigHint {
+                                info: Wrappers.i18n("A scheme is a ready-made set of background settings of a task button for its states.\nStandard ‒ as in Plasma's task manager.\nAdaptive ‒ the button's background based on the main color of the icon.\nAccent ‒ only active, hovered and demanding attention.\nMinimal ‒ only hovered and demanding attention.")
+                            }
+                        }
+                        BackgroundSamples {
+                            id: backgroundSamples
+                            cfgPage: stylePage
+                        }
+                    }
+
+                    Item { implicitHeight: Kirigami.Units.smallSpacing }
+
+                    Label {
+                        text: Wrappers.i18n("Background color of the task button:")
+                    }
+                    // A row per state: what its button's background is. The
+                    // own color only with "Own color".
+                    Repeater {
+                        model: [
+                            { key: "backgroundActive", text: Wrappers.i18nc("Task state", "Active") },
+                            { key: "backgroundInactive", text: Wrappers.i18nc("Task state", "Inactive") },
+                            { key: "backgroundMinimized", text: Wrappers.i18nc("Task state", "Minimized") },
+                            { key: "backgroundHovered", text: Wrappers.i18nc("Task state", "Hovered") },
+                            { key: "backgroundAttention", text: Wrappers.i18nc("Task state", "Demands attention"), noIconColor: true }
+                        ]
+                        RowLayout {
+                            id: stateRow
+                            required property var modelData
+                            // The values of the choices, without "In the icon's
+                            // color" for attention (it has its own color).
+                            readonly property var modes: stateRow.modelData.noIconColor ? [0, 1, 3] : [0, 1, 2, 3]
+                            readonly property int mode: stylePage["cfg_" + stateRow.modelData.key]
+                            spacing: Kirigami.Units.largeSpacing
+                            Label {
+                                Layout.preferredWidth: Kirigami.Units.gridUnit * 9
+                                text: stateRow.modelData.text
+                                elide: Text.ElideRight
+                            }
+                            ComboBox {
+                                Layout.minimumWidth: Kirigami.Units.gridUnit * 10
+                                model: stateRow.modes.map(m => [
+                                    Wrappers.i18nc("A button's background", "None"),
+                                    Wrappers.i18nc("A button's background", "Standard"),
+                                    Wrappers.i18nc("A button's background", "In the icon's color"),
+                                    Wrappers.i18nc("A button's background", "Own color")
+                                ][m])
+                                currentIndex: Math.max(0, stateRow.modes.indexOf(stateRow.mode))
+                                onActivated: (index) => backgroundPanel.setMode(stateRow.modelData.key, stateRow.modes[index])
+                            }
+                            ConfigColorButton {
+                                visible: stateRow.mode === 3
+                                value: stylePage["cfg_" + stateRow.modelData.key + "Color"]
+                                onEdited: (picked) => stylePage["cfg_" + stateRow.modelData.key + "Color"] = picked
+                            }
+                        }
+                    }
+
+                }
             }
         }
 
@@ -492,87 +611,6 @@ ConfigPage {
                 Layout.fillWidth: true
                 // Across the whole form, not in its field column.
                 Kirigami.FormData.isSection: true
-            }
-        }
-
-        ConfigTab {
-            title: Wrappers.i18n("Background")
-            iconName: "fill-color"
-
-            Label {
-                text: Wrappers.i18n("Button background:")
-            }
-            ComboBox {
-                Layout.fillWidth: true
-                Layout.minimumWidth: Kirigami.Units.gridUnit * 14
-                model: [
-                    Wrappers.i18n("On all buttons"),
-                    Wrappers.i18n("Only on the active and hovered buttons"),
-                    Wrappers.i18n("None")
-                ]
-                currentIndex: stylePage.backgroundMode
-                onActivated: (index) => {
-                    stylePage.cfg_disableButtonSvg = index === 2;
-                    stylePage.cfg_disableButtonInactiveSvg = index === 1;
-                }
-            }
-
-            Item { height: Kirigami.Units.largeSpacing }
-
-            RowLayout {
-                Label {
-                    id: buttonColorsLabel
-                    enabled: stylePage.backgroundMode !== 2
-                    text: Wrappers.i18n("Button Colors:")
-                }
-                ConfigHint {
-                    target: buttonColorsLabel
-                    reason: Wrappers.i18n("Buttons have no background.")
-                }
-            }
-            RowLayout {
-                enabled: stylePage.backgroundMode !== 2
-                spacing: Kirigami.Units.smallSpacing
-                Layout.fillWidth: true
-
-                ComboBox {
-                    id: buttonColorCombo
-                    Layout.fillWidth: true
-                    model: [
-                        Wrappers.i18n("Using Plasma Style/Accent"),
-                        Wrappers.i18n("Use dominant icon color"),
-                        Wrappers.i18n("Custom color")
-                    ]
-                    currentIndex: {
-                        if (!stylePage.cfg_buttonColorize)
-                            return 0;
-                        return stylePage.cfg_buttonColorizeDominant ? 1 : 2;
-                    }
-                    onActivated: (index) => {
-                        stylePage.cfg_buttonColorize = index !== 0;
-                        stylePage.cfg_buttonColorizeDominant = index === 1;
-                    }
-                }
-                ConfigColorButton {
-                    enabled: stylePage.cfg_buttonColorize && !stylePage.cfg_buttonColorizeDominant
-                    Layout.maximumHeight: buttonColorCombo.height
-                    value: stylePage.cfg_buttonColorizeCustom
-                    onEdited: (picked) => stylePage.cfg_buttonColorizeCustom = picked
-                }
-            }
-            RowLayout {
-                CheckBox {
-                    id: buttonColorizeInactive
-                    enabled: stylePage.backgroundMode === 0 && stylePage.cfg_buttonColorize
-                    text: Wrappers.i18n("Colorize inactive buttons")
-                    checked: stylePage.cfg_buttonColorizeInactive
-                    onToggled: stylePage.cfg_buttonColorizeInactive = checked
-                }
-                ConfigHint {
-                    target: buttonColorizeInactive
-                    reason: stylePage.backgroundMode !== 0 ? Wrappers.i18n("Only when all buttons have a background.")
-                        : Wrappers.i18n("Choose a button color other than the Plasma style first.")
-                }
             }
         }
 
