@@ -17,34 +17,68 @@ ConfigPage {
     description: Wrappers.i18nc("A settings section's description", "Other settings that fit in no other section.")
     ConfigTabbedPage {
         cfg_page: advancedPage
-        // Nothing here changes the task buttons.
-        showPreview: false
 
         ConfigTab {
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
+            framed: false
+            wideMode: true
 
-                Button {
-                    text: Wrappers.i18n("Export Settings…")
-                    icon.name: "document-export"
-                    onClicked: exportFileDialog.open()
+            // A file with the settings of this widget, to keep or to move
+            // to another widget.
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18n("Export and Import Settings")
                 }
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Button {
+                        text: Wrappers.i18n("Export Settings…")
+                        icon.name: "document-export"
+                        onClicked: exportFileDialog.open()
+                    }
+                    Button {
+                        text: Wrappers.i18n("Import Settings…")
+                        icon.name: "document-import"
+                        onClicked: importFileDialog.open()
+                    }
+                }
+                Label {
+                    id: configIoStatusLabel
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    visible: text.length > 0
+                    color: configIoIsError ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor
 
-                Button {
-                    text: Wrappers.i18n("Import Settings…")
-                    icon.name: "document-import"
-                    onClicked: importFileDialog.open()
+                    property bool configIoIsError: false
                 }
             }
 
-            Label {
-                id: configIoStatusLabel
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                visible: text.length > 0
-                color: configIoIsError ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor
-
-                property bool configIoIsError: false
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18n("Reset Settings")
+                }
+                Button {
+                    text: Wrappers.i18n("Reset All Settings…")
+                    icon.name: "edit-reset"
+                    onClicked: resetDialog.open()
+                }
+                // In red, as the section descriptions are in blue: Apply
+                // makes it final.
+                Kirigami.InlineMessage {
+                    id: resetStatusLabel
+                    Layout.fillWidth: true
+                    type: Kirigami.MessageType.Error
+                    visible: text.length > 0
+                }
             }
 
             FileDialog {
@@ -222,6 +256,63 @@ ConfigPage {
                 Layout.leftMargin: Kirigami.Units.gridUnit
             }
         }
+    }
+
+    // Every setting back to its default; the pinned apps and the icon
+    // replacements only when asked, they're the user's own lists. Saved on
+    // Apply, as an import is.
+    Kirigami.PromptDialog {
+        id: resetDialog
+        readonly property bool hasOwnLaunchers: JSON.stringify(advancedPage.cfg_launchers) !== JSON.stringify(advancedPage.cfg_launchersDefault)
+        readonly property bool hasReplacements: advancedPage.cfg_iconReplacements !== ""
+
+        title: Wrappers.i18n("Reset All Settings")
+        padding: Kirigami.Units.largeSpacing
+        subtitle: Wrappers.i18n("All settings of this widget go back to their default values.")
+        standardButtons: Kirigami.Dialog.Cancel
+        customFooterActions: [
+            Kirigami.Action {
+                text: Wrappers.i18nc("Reset all settings", "Reset")
+                icon.name: "edit-reset"
+                onTriggered: {
+                    advancedPage.resetAll(resetLaunchers.visible && resetLaunchers.checked,
+                                          resetReplacements.visible && resetReplacements.checked);
+                    resetDialog.close();
+                }
+            }
+        ]
+        onOpened: {
+            resetLaunchers.checked = false;
+            resetReplacements.checked = false;
+        }
+
+        ColumnLayout {
+            spacing: Kirigami.Units.smallSpacing
+            CheckBox {
+                id: resetLaunchers
+                visible: resetDialog.hasOwnLaunchers
+                text: Wrappers.i18n("Also reset the pinned apps to the default ones")
+            }
+            CheckBox {
+                id: resetReplacements
+                visible: resetDialog.hasReplacements
+                text: Wrappers.i18n("Also remove all icon replacements")
+            }
+        }
+    }
+
+    function resetAll(launchers: bool, replacements: bool): void {
+        for (const key of advancedPage.plasmoidConfiguration.keys()) {
+            // Plasma's own, and the note that old settings were carried over.
+            if (key === "expanding" || key === "length" || key === "backgroundsMigrated")
+                continue;
+            if ((key === "launchers" && !launchers) || (key === "iconReplacements" && !replacements))
+                continue;
+            const defaultName = "cfg_" + key + "Default";
+            if (defaultName in advancedPage)
+                advancedPage["cfg_" + key] = advancedPage[defaultName];
+        }
+        resetStatusLabel.text = Wrappers.i18n("Settings reset. After you click Apply, the previous settings can't be restored.");
     }
 
     function applyImport() {

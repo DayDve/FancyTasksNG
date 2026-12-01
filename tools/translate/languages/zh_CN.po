@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 18:12+0200\n"
+"POT-Creation-Date: 2026-12-01 18:37+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,11 +52,23 @@ msgid "Other settings that fit in no other section."
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
+msgid "Export and Import Settings"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
 msgid "Export Settings…"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Import Settings…"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset Settings"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset All Settings…"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
@@ -162,6 +174,31 @@ msgid "%2 (%1 app)"
 msgid_plural "%2 (%1 apps)"
 msgstr[0] ""
 msgstr[1] ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset All Settings"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "All settings of this widget go back to their default values."
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgctxt "Reset all settings"
+msgid "Reset"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Also reset the pinned apps to the default ones"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Also remove all icon replacements"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Settings reset. After you click Apply, the previous settings can't be restored."
+msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Settings imported. Click Apply to save them."

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 18:12+0200\n"
+"POT-Creation-Date: 2026-12-01 18:37+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -54,12 +54,24 @@ msgid "Other settings that fit in no other section."
 msgstr "Прочие настройки, не вошедшие в другие разделы."
 
 #: package/contents/config/ConfigAdvanced.qml
+msgid "Export and Import Settings"
+msgstr "Экспорт и импорт настроек"
+
+#: package/contents/config/ConfigAdvanced.qml
 msgid "Export Settings…"
 msgstr "Экспорт настроек…"
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Import Settings…"
 msgstr "Импорт настроек…"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset Settings"
+msgstr "Сброс настроек"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset All Settings…"
+msgstr "Сбросить все настройки…"
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Export Fancy Tasks NG Settings"
@@ -165,6 +177,31 @@ msgid_plural "%2 (%1 apps)"
 msgstr[0] "%2 (%1 приложение)"
 msgstr[1] "%2 (%1 приложения)"
 msgstr[2] "%2 (%1 приложений)"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Reset All Settings"
+msgstr "Сбросить все настройки"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "All settings of this widget go back to their default values."
+msgstr "Все настройки этого виджета вернутся к значениям по умолчанию."
+
+#: package/contents/config/ConfigAdvanced.qml
+msgctxt "Reset all settings"
+msgid "Reset"
+msgstr "Сбросить"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Also reset the pinned apps to the default ones"
+msgstr "Также сбросить закреплённые приложения на приложения по умолчанию"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Also remove all icon replacements"
+msgstr "Также удалить все замены значков"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Settings reset. After you click Apply, the previous settings can't be restored."
+msgstr "Настройки сброшены. После нажатия «Применить» прежние настройки не восстановить."
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Settings imported. Click Apply to save them."
