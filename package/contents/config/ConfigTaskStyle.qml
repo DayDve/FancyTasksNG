@@ -75,7 +75,8 @@ ConfigPage {
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 40
                 Layout.alignment: Qt.AlignHCenter
-                columns: width >= Kirigami.Units.gridUnit * 30 ? 2 : 1
+                // Side by side only when both fit at their own width.
+                columns: children.length > 1 && width >= children[0].implicitWidth + children[1].implicitWidth + columnSpacing ? 2 : 1
                 columnSpacing: Kirigami.Units.largeSpacing
                 rowSpacing: Kirigami.Units.largeSpacing
 

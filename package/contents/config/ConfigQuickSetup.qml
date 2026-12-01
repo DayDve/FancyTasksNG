@@ -230,7 +230,8 @@ ConfigPage {
                 Layout.fillWidth: true
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 40
                 Layout.alignment: Qt.AlignHCenter
-                columns: width >= Kirigami.Units.gridUnit * 30 ? 2 : 1
+                // Side by side only when both fit at their own width.
+                columns: children.length > 1 && width >= children[0].implicitWidth + children[1].implicitWidth + columnSpacing ? 2 : 1
                 columnSpacing: Kirigami.Units.largeSpacing
                 rowSpacing: Kirigami.Units.largeSpacing
 
@@ -259,6 +260,10 @@ ConfigPage {
                         Label {
                             id: quickMiddleCloseLabel
                             Layout.fillWidth: true
+                            // Its width when it wraps, not of the one line:
+                            // the panels decide from it whether they fit
+                            // side by side.
+                            Layout.preferredWidth: Math.min(implicitWidth, Kirigami.Units.gridUnit * 12)
                             wrapMode: Text.Wrap
                             text: Wrappers.i18n("Close a task with a middle click")
                             TapHandler {
