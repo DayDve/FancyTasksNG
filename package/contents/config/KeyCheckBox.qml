@@ -17,6 +17,9 @@ import org.kde.kirigami as Kirigami
 // when the box has no text.
 RowLayout {
     id: keyCheckBox
+    // As wide as it needs, narrower in a narrow window (its text wraps).
+    Layout.fillWidth: true
+    Layout.maximumWidth: Math.ceil(implicitWidth)
 
     property string key
     property var keys: [key]
@@ -42,6 +45,10 @@ RowLayout {
         return result;
     }
 
+    // The text after the last key, apart: it wraps in a narrow window.
+    readonly property bool hasTail: parts.length > 1 && !parts[parts.length - 1].key
+    readonly property var headParts: hasTail ? parts.slice(0, -1) : parts
+
     spacing: Kirigami.Units.smallSpacing
 
     CheckBox {
@@ -52,7 +59,7 @@ RowLayout {
     RowLayout {
         spacing: 1
         Repeater {
-            model: keyCheckBox.parts
+            model: keyCheckBox.headParts
             delegate: Loader {
                 id: part
                 required property var modelData
@@ -67,6 +74,16 @@ RowLayout {
                 }
             }
         }
+    }
+
+    Label {
+        Layout.fillWidth: true
+        Layout.maximumWidth: Math.ceil(implicitWidth)
+        // Right after the last key, as the parts above are.
+        Layout.leftMargin: 1 - keyCheckBox.spacing
+        visible: keyCheckBox.hasTail
+        text: keyCheckBox.hasTail ? keyCheckBox.parts[keyCheckBox.parts.length - 1].text : ""
+        wrapMode: Text.Wrap
     }
 
     // Clicking the key or the label toggles the box, as with a plain

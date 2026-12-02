@@ -114,6 +114,18 @@ ConfigPage {
                 // a group button, then the middle button. Cells are placed by
                 // hand: a grid skips hidden items and would shift the rest.
                 GridLayout {
+                    id: clickGrid
+                    Layout.fillWidth: true
+                    // Too narrow for the places and the lists side by side:
+                    // each place on a line of its own, its lists under it.
+                    readonly property bool narrow: {
+                        let labels = 0;
+                        for (const cell of clickGrid.children) {
+                            if (cell instanceof Text)
+                                labels = Math.max(labels, cell.implicitWidth);
+                        }
+                        return clickGrid.parent.width < labels + Kirigami.Units.gridUnit * 14 + Kirigami.Units.gridUnit * 2;
+                    }
                     columnSpacing: Kirigami.Units.smallSpacing
                     rowSpacing: Kirigami.Units.smallSpacing
 
@@ -124,8 +136,8 @@ ConfigPage {
                     }
                     // Turned off, a click activates the window again: nothing happens.
                     ComboBox {
-                        Layout.row: 0
-                        Layout.column: 1
+                        Layout.row: clickGrid.narrow ? 1 : 0
+                        Layout.column: clickGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 14
                         model: [Wrappers.i18n("Minimizes the window"), Wrappers.i18n("Does nothing")]
@@ -134,13 +146,13 @@ ConfigPage {
                     }
 
                     Label {
-                        Layout.row: 1
+                        Layout.row: clickGrid.narrow ? 2 : 1
                         Layout.column: 0
                         text: Wrappers.i18nc("A click, under the Mouse click heading", "On a group button")
                     }
                     ComboBox {
-                        Layout.row: 1
-                        Layout.column: 1
+                        Layout.row: clickGrid.narrow ? 3 : 1
+                        Layout.column: clickGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 14
                         model: [Wrappers.i18n("Cycles through tasks"), Wrappers.i18n("Shows small window previews"), Wrappers.i18n("Shows large window previews"), Wrappers.i18n("Shows textual list")]
@@ -149,14 +161,14 @@ ConfigPage {
                     }
 
                     Label {
-                        Layout.row: 2
+                        Layout.row: clickGrid.narrow ? 4 : 2
                         Layout.column: 0
                         text: Wrappers.i18nc("A click, under the Mouse click heading", "With the middle button")
                     }
                     ComboBox {
                         id: middleClickAction
-                        Layout.row: 2
-                        Layout.column: 1
+                        Layout.row: clickGrid.narrow ? 5 : 2
+                        Layout.column: clickGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 14
                         model: [Wrappers.i18n("Does nothing"), Wrappers.i18n("Closes window or group"), Wrappers.i18n("Opens a new window"), Wrappers.i18n("Minimizes/Restores window or group"), Wrappers.i18n("Toggles grouping"), Wrappers.i18n("Brings it to the current virtual desktop")]
@@ -167,7 +179,7 @@ ConfigPage {
                     // Only for "Closes window or group": nothing else closes
                     // with it. The animations are played in the icons-only mode.
                     Label {
-                        Layout.row: 3
+                        Layout.row: clickGrid.narrow ? 6 : 3
                         Layout.column: 0
                         Layout.leftMargin: Kirigami.Units.gridUnit
                         visible: closeAnimation.visible
@@ -175,8 +187,8 @@ ConfigPage {
                     }
                     AnimationCards {
                         id: closeAnimation
-                        Layout.row: 3
-                        Layout.column: 1
+                        Layout.row: clickGrid.narrow ? 7 : 3
+                        Layout.column: clickGrid.narrow ? 0 : 1
                         visible: middleClickAction.currentIndex === 1 && actionsPage.cfg_iconOnly === 1
                         choices: [
                             { text: Wrappers.i18nc("No animation", "None"), effect: "" },
@@ -188,7 +200,10 @@ ConfigPage {
                     }
                 }
                 RowLayout {
+                    Layout.fillWidth: true
                     CheckBox {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Click feedback")
                         checked: actionsPage.cfg_clickFeedback
                         onToggled: actionsPage.cfg_clickFeedback = checked
@@ -211,13 +226,25 @@ ConfigPage {
                 // Columns: plain wheel, Ctrl+wheel. Cells are placed by hand: a
                 // grid skips hidden items and would shift the rest.
                 GridLayout {
+                    id: wheelGrid
+                    Layout.fillWidth: true
+                    // Too narrow for the places and the lists side by side:
+                    // each place on a line of its own, its lists under it.
+                    readonly property bool narrow: {
+                        let labels = 0;
+                        for (const cell of wheelGrid.children) {
+                            if (cell instanceof Text)
+                                labels = Math.max(labels, cell.implicitWidth);
+                        }
+                        return wheelGrid.parent.width < labels + Kirigami.Units.gridUnit * 22 + Kirigami.Units.gridUnit * 2;
+                    }
                     columnSpacing: Kirigami.Units.smallSpacing
                     rowSpacing: Kirigami.Units.smallSpacing
 
                     KeyCheckBox {
                         id: wheelCtrlActionEnabled
                         Layout.row: 0
-                        Layout.column: 2
+                        Layout.column: wheelGrid.narrow ? 1 : 2
                         keys: ["Ctrl"]
                         text: Wrappers.i18nc("Mouse wheel with a key held, %1 is the Ctrl key", "With %1")
                         checked: actionsPage.cfg_wheelCtrlActionEnabled
@@ -227,22 +254,27 @@ ConfigPage {
                     Label {
                         Layout.row: 1
                         Layout.column: 0
+                        Layout.columnSpan: wheelGrid.narrow ? 2 : 1
                         text: Wrappers.i18nc("Mouse wheel", "Over a task button")
                     }
                     ComboBox {
-                        Layout.row: 1
-                        Layout.column: 1
+                        Layout.row: wheelGrid.narrow ? 2 : 1
+                        Layout.column: wheelGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         model: actionsPage.elsewhereWheelModel
                         currentIndex: actionsPage.elsewhereWheelValues.indexOf(TaskTools.wheelElsewhereAction(actionsPage.cfg_wheelAction))
                         onActivated: (index) => actionsPage.setElsewhereWheel(false, index)
                     }
                     ComboBox {
-                        Layout.row: 1
-                        Layout.column: 2
+                        Layout.row: wheelGrid.narrow ? 2 : 1
+                        Layout.column: wheelGrid.narrow ? 1 : 2
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         enabled: wheelCtrlActionEnabled.checked
                         model: actionsPage.elsewhereWheelModel
                         currentIndex: actionsPage.elsewhereWheelValues.indexOf(TaskTools.wheelElsewhereAction(actionsPage.cfg_wheelCtrlAction))
@@ -251,57 +283,67 @@ ConfigPage {
 
                     Label {
                         id: groupWheelLabel
-                        Layout.row: 2
+                        Layout.row: wheelGrid.narrow ? 3 : 2
                         Layout.column: 0
+                        Layout.columnSpan: wheelGrid.narrow ? 2 : 1
                         enabled: actionsPage.groupsCombined
                         text: Wrappers.i18nc("Mouse wheel", "Over a group button")
                     }
                     ComboBox {
-                        Layout.row: 2
-                        Layout.column: 1
+                        Layout.row: wheelGrid.narrow ? 4 : 2
+                        Layout.column: wheelGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         enabled: actionsPage.groupsCombined
                         model: actionsPage.groupWheelModel
                         currentIndex: actionsPage.groupWheelValues.indexOf(TaskTools.wheelGroupResolved(actionsPage.cfg_wheelGroupAction, actionsPage.cfg_wheelAction))
                         onActivated: (index) => actionsPage.setGroupWheel(false, index)
                     }
                     ComboBox {
-                        Layout.row: 2
-                        Layout.column: 2
+                        Layout.row: wheelGrid.narrow ? 4 : 2
+                        Layout.column: wheelGrid.narrow ? 1 : 2
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         enabled: actionsPage.groupsCombined && wheelCtrlActionEnabled.checked
                         model: actionsPage.groupWheelModel
                         currentIndex: actionsPage.groupWheelValues.indexOf(TaskTools.wheelGroupResolved(actionsPage.cfg_wheelCtrlGroupAction, actionsPage.cfg_wheelCtrlAction))
                         onActivated: (index) => actionsPage.setGroupWheel(true, index)
                     }
                     ConfigHint {
-                        Layout.row: 2
-                        Layout.column: 3
+                        Layout.row: wheelGrid.narrow ? 3 : 2
+                        Layout.column: wheelGrid.narrow ? 2 : 3
                         target: groupWheelLabel
                         reason: Wrappers.i18n("Only when the windows of an application are combined into one button.")
                     }
 
                     Label {
-                        Layout.row: 3
+                        Layout.row: wheelGrid.narrow ? 5 : 3
                         Layout.column: 0
+                        Layout.columnSpan: wheelGrid.narrow ? 2 : 1
                         text: Wrappers.i18nc("Mouse wheel", "Off the buttons")
                     }
                     ComboBox {
-                        Layout.row: 3
-                        Layout.column: 1
+                        Layout.row: wheelGrid.narrow ? 6 : 3
+                        Layout.column: wheelGrid.narrow ? 0 : 1
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         model: actionsPage.emptyWheelModel
                         currentIndex: actionsPage.emptyWheelValues.indexOf(TaskTools.wheelEmptyResolved(actionsPage.cfg_wheelEmptyAction, actionsPage.cfg_wheelAction))
                         onActivated: (index) => actionsPage.cfg_wheelEmptyAction = actionsPage.emptyWheelValues[index]
                     }
                     ComboBox {
-                        Layout.row: 3
-                        Layout.column: 2
+                        Layout.row: wheelGrid.narrow ? 6 : 3
+                        Layout.column: wheelGrid.narrow ? 1 : 2
                         Layout.fillWidth: true
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                        // Narrower in a narrow window; the open list shows the full text.
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 4
                         enabled: wheelCtrlActionEnabled.checked
                         model: actionsPage.emptyWheelModel
                         currentIndex: actionsPage.emptyWheelValues.indexOf(TaskTools.wheelEmptyResolved(actionsPage.cfg_wheelCtrlEmptyAction, actionsPage.cfg_wheelCtrlAction))
@@ -358,8 +400,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: taskEntryShortcuts
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18nc("Turns a keyboard mode on", "Enable")
                             checked: actionsPage.cfg_taskEntryShortcuts
                             onToggled: actionsPage.cfg_taskEntryShortcuts = checked
@@ -372,8 +417,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: taskEntryShortcuts.checked
                             text: Wrappers.i18nc("Shortcut keys shown on tasks", "Show hints")
                             checked: actionsPage.cfg_showTaskNumbers
@@ -401,8 +449,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: letterJumpCheck
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: actionsPage.cfg_iconOnly === 1
                             text: Wrappers.i18nc("Turns a keyboard mode on", "Enable")
                             checked: actionsPage.cfg_keyboardHints
@@ -423,9 +474,12 @@ ConfigPage {
                     // Off: only Esc, the shortcut again or a click elsewhere
                     // ends the mode.
                     RowLayout {
+                        Layout.fillWidth: true
                         enabled: letterJumpCheck.enabled && letterJumpCheck.checked
                         CheckBox {
                             id: letterJumpTimeoutCheck
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18nc("Letter Jump: how long the letters stay without a key pressed", "Timeout:")
                             checked: actionsPage.cfg_letterJumpTimeoutEnabled
                             onToggled: actionsPage.cfg_letterJumpTimeoutEnabled = checked
