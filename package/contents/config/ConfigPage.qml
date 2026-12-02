@@ -8,6 +8,8 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 
+import "../ui/code/singletones"
+
 Kirigami.Page {
     id: configPage
 
@@ -456,6 +458,88 @@ Kirigami.Page {
         entry.activated();
         return true;
     }
+
+    // The links menu in the header of every section, by the title (as Panel
+    // Colorizer has it): the project's pages, bug reports, support for me
+    // and my other projects.
+    readonly property string _repo: "https://github.com/daydve/FancyTasksNG"
+    actions: [
+        Kirigami.Action {
+            icon.name: "application-menu"
+            text: Wrappers.i18n("Links")
+            displayHint: Kirigami.DisplayHint.IconOnly
+            tooltip: Wrappers.i18n("Links: the project on GitHub, bug reports, support for me")
+
+            Kirigami.Action {
+                icon.source: Qt.resolvedUrl("../icons/github.svg")
+                icon.color: Kirigami.Theme.textColor
+                text: Wrappers.i18n("The Project on GitHub")
+                onTriggered: Qt.openUrlExternally(configPage._repo)
+            }
+            Kirigami.Action {
+                icon.name: "get-hot-new-stuff"
+                text: Wrappers.i18n("KDE Store Page")
+                onTriggered: Qt.openUrlExternally("https://store.kde.org/p/2350434")
+            }
+            Kirigami.Action {
+                icon.name: "view-calendar-list"
+                text: Wrappers.i18n("List of Changes")
+                onTriggered: Qt.openUrlExternally(configPage._repo + "/blob/master/CHANGELOG.md")
+            }
+            Kirigami.Action {
+                separator: true
+            }
+            Kirigami.Action {
+                icon.name: "tools-report-bug"
+                text: Wrappers.i18n("Report a Bug")
+                onTriggered: Qt.openUrlExternally(configPage._repo + "/issues/new?template=bug_report.yml")
+            }
+            Kirigami.Action {
+                icon.name: "help-hint"
+                text: Wrappers.i18n("Suggest an Improvement")
+                onTriggered: Qt.openUrlExternally(configPage._repo + "/issues/new?template=feature_request.yml")
+            }
+            Kirigami.Action {
+                separator: true
+            }
+            Kirigami.Action {
+                icon.name: "help-donate"
+                text: Wrappers.i18n("Support Me")
+                Kirigami.Action {
+                    icon.source: Qt.resolvedUrl("../icons/kofi.svg")
+                    icon.color: Kirigami.Theme.textColor
+                    text: "Ko-fi"
+                    onTriggered: Qt.openUrlExternally("https://ko-fi.com/daydve")
+                }
+                Kirigami.Action {
+                    icon.source: Qt.resolvedUrl("../icons/paypal.svg")
+                    icon.color: Kirigami.Theme.textColor
+                    text: "PayPal"
+                    onTriggered: Qt.openUrlExternally("https://paypal.me/DayDveMoney")
+                }
+            }
+            Kirigami.Action {
+                icon.name: "starred"
+                text: Wrappers.i18n("My Other Projects")
+                Kirigami.Action {
+                    text: Wrappers.i18nc("A project and what it is", "MyFox ‒ installs Firefox with interface tweaks and keeps them up to date")
+                    onTriggered: Qt.openUrlExternally("https://myfox.in")
+                }
+                Kirigami.Action {
+                    text: Wrappers.i18nc("A project and what it is", "ntrcn ‒ fixes text typed in the wrong keyboard layout")
+                    onTriggered: Qt.openUrlExternally("https://github.com/DayDve/ntrcn")
+                }
+                Kirigami.Action {
+                    text: Wrappers.i18nc("A project and what it is", "apt-repo ‒ an apt repository with software missing from the standard ones")
+                    onTriggered: Qt.openUrlExternally("https://github.com/DayDve/apt-repo")
+                }
+                Kirigami.Action {
+                    text: Wrappers.i18nc("A project and what it is", "prokrastinate ‒ deferred file operations in Dolphin")
+                    onTriggered: Qt.openUrlExternally("https://github.com/DayDve/prokrastinate")
+                }
+            }
+        }
+    ]
 
     // The sidebar is narrow and wraps long words mid-word, so its entries
     // use short names (config.qml); a page shows its full name as its title.

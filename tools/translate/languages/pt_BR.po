@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 12:58+0200\n"
+"POT-Creation-Date: 2026-12-02 13:39+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -818,6 +818,62 @@ msgstr "Direita"
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Only when the widget is on the desktop, not on a panel."
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "Links"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "Links: the project on GitHub, bug reports, support for me"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "The Project on GitHub"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "KDE Store Page"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "List of Changes"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "Report a Bug"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "Suggest an Improvement"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "Support Me"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgid "My Other Projects"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgctxt "A project and what it is"
+msgid "MyFox ‒ installs Firefox with interface tweaks and keeps them up to date"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgctxt "A project and what it is"
+msgid "ntrcn ‒ fixes text typed in the wrong keyboard layout"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgctxt "A project and what it is"
+msgid "apt-repo ‒ an apt repository with software missing from the standard ones"
+msgstr ""
+
+#: package/contents/config/ConfigPage.qml
+msgctxt "A project and what it is"
+msgid "prokrastinate ‒ deferred file operations in Dolphin"
 msgstr ""
 
 #: package/contents/config/ConfigPinnedApps.qml
