@@ -113,28 +113,9 @@ ConfigPage {
                             Label {
                                 text: Wrappers.i18n("Icon corner radius:")
                             }
-                            Slider {
-                                id: iconClipRadiusSlider
-                                Layout.fillWidth: true
-                                from: 0
-                                to: 100
-                                // No stepSize: with it the style draws a tick per step.
-                                value: stylePage.cfg_iconClipRadius
-                                onMoved: stylePage.cfg_iconClipRadius = Math.round(value)
-                            }
-                            SpinBox {
-                                from: 0
-                                to: 100
-                                editable: true
-                                value: iconClipRadiusSlider.value
-                                onValueModified: stylePage.cfg_iconClipRadius = value
-                                textFromValue: (value, locale) => value + "%"
-                                valueFromText: (text, locale) => parseInt(text)
-                            }
-                            ResetButton {
+                            PercentControl {
                                 page: stylePage
                                 key: "iconClipRadius"
-                                suffix: "%"
                             }
                         }
                     }
@@ -192,28 +173,10 @@ ConfigPage {
                             Label {
                                 text: Wrappers.i18n("Background opacity:")
                             }
-                            Slider {
-                                id: clipIconBackgroundOpacitySlider
-                                Layout.fillWidth: true
-                                from: 0
-                                to: 100
-                                stepSize: 5
-                                value: stylePage.cfg_clipIconBackgroundOpacity
-                                onMoved: stylePage.cfg_clipIconBackgroundOpacity = value
-                            }
-                            SpinBox {
-                                from: 0
-                                to: 100
-                                editable: true
-                                value: clipIconBackgroundOpacitySlider.value
-                                onValueModified: stylePage.cfg_clipIconBackgroundOpacity = value
-                                textFromValue: (value, locale) => value + "%"
-                                valueFromText: (text, locale) => parseInt(text)
-                            }
-                            ResetButton {
+                            PercentControl {
                                 page: stylePage
                                 key: "clipIconBackgroundOpacity"
-                                suffix: "%"
+                                stepSize: 5
                             }
                         }
                     }
