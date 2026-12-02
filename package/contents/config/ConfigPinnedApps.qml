@@ -453,8 +453,11 @@ ConfigPage {
                     spacing: Kirigami.Units.smallSpacing
 
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: unpinByDragCheck
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Unpin app by dragging its icon off the panel")
                             checked: cfg_page.cfg_unpinByDrag
                             onToggled: cfg_page.cfg_unpinByDrag = checked

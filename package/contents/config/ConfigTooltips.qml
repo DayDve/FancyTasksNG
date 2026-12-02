@@ -27,6 +27,8 @@ ConfigPage {
 
         header: Kirigami.FormLayout {
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Show tooltips when hovering over task buttons")
                 checked: tooltipsPage.cfg_enableToolTips
                 onToggled: tooltipsPage.cfg_enableToolTips = checked
@@ -38,11 +40,15 @@ ConfigPage {
             unavailableReason: Wrappers.i18n("Tooltips are turned off.")
 
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Not for pinned apps that aren't running")
                 checked: tooltipsPage.cfg_hideLauncherToolTips
                 onToggled: tooltipsPage.cfg_hideLauncherToolTips = checked
             }
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Hide other windows when hovering over a window in the tooltip")
                 checked: tooltipsPage.cfg_highlightWindows
                 onToggled: tooltipsPage.cfg_highlightWindows = checked
@@ -55,23 +61,24 @@ ConfigPage {
             }
             CheckBox {
                 id: showToolTips
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Show window thumbnails in tooltips")
                 checked: tooltipsPage.cfg_showToolTips
                 onToggled: tooltipsPage.cfg_showToolTips = checked
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: aspectRatio
                     enabled: showToolTips.checked
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Thumbnail aspect ratio:")
                     }
                     ComboBox {
                         Layout.fillWidth: true
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 12
                         model: [Wrappers.i18n("Match screen aspect ratio"), Wrappers.i18n("Match window aspect ratio")]
                         currentIndex: tooltipsPage.cfg_tooltipMatchWindowAspectRatio ? 1 : 0
                         onActivated: (index) => tooltipsPage.cfg_tooltipMatchWindowAspectRatio = index === 1
@@ -112,16 +119,21 @@ ConfigPage {
             }
             CheckBox {
                 id: showMediaControls
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Show media controls")
                 checked: tooltipsPage.cfg_showMediaControls
                 onToggled: tooltipsPage.cfg_showMediaControls = checked
             }
             RowLayout {
+                Layout.fillWidth: true
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 // -1 follows the audio indicator on buttons, which these were
                 // tied to before.
                 CheckBox {
                     id: volumeControls
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: showMediaControls.checked
                     text: Wrappers.i18n("Show volume controls")
                     checked: tooltipsPage.cfg_tooltipVolumeControls < 0 ? tooltipsPage.cfg_indicateAudioStreams : tooltipsPage.cfg_tooltipVolumeControls === 1
@@ -129,18 +141,17 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: mediaControlsLocation
                     enabled: showMediaControls.checked && showToolTips.checked
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Media controls location:")
                     }
                     ComboBox {
                         Layout.fillWidth: true
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 12
                         model: [Wrappers.i18n("On thumbnails (Overlay)"), Wrappers.i18n("Under thumbnails")]
                         currentIndex: tooltipsPage.cfg_mediaControlsLocation
                         onActivated: (index) => tooltipsPage.cfg_mediaControlsLocation = index
@@ -148,26 +159,25 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: groupMediaControls
                     enabled: showMediaControls.checked
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("In group tooltips:")
                     }
                     ComboBox {
                         Layout.fillWidth: true
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 12
                         model: [Wrappers.i18n("One panel below the windows"), Wrappers.i18n("Hidden")]
                         currentIndex: tooltipsPage.cfg_groupMediaControls
                         onActivated: (index) => tooltipsPage.cfg_groupMediaControls = index
                     }
-                }
-                ConfigHint {
-                    target: groupMediaControls
-                    info: Wrappers.i18n("Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group.")
+                    ConfigHint {
+                        target: groupMediaControls
+                        info: Wrappers.i18n("Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group.")
+                    }
                 }
             }
         }

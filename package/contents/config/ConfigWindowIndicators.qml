@@ -30,13 +30,18 @@ ConfigPage {
 
         header: Kirigami.FormLayout {
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Fancy Tasks NG indicators")
                 checked: indicatorsPage.cfg_indicatorsEnabled
                 onToggled: indicatorsPage.cfg_indicatorsEnabled = checked
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: useBorders
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     text: Wrappers.i18n("Use Plasma borders")
                     checked: indicatorsPage.cfg_useBorders
                     onToggled: indicatorsPage.cfg_useBorders = checked
@@ -47,8 +52,11 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: groupIconEnabled
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: indicatorsPage.cfg_groupingStrategy === 1 && indicatorsPage.cfg_groupPopups
                     text: Wrappers.i18n("Group overlay from the Plasma theme")
                     checked: indicatorsPage.cfg_groupIconEnabled
@@ -69,6 +77,8 @@ ConfigPage {
             unavailableReason: indicatorsPage.offReason
 
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Animate indicators")
                 checked: indicatorsPage.cfg_indicatorsAnimated
                 onToggled: indicatorsPage.cfg_indicatorsAnimated = checked
@@ -89,6 +99,8 @@ ConfigPage {
 
             CheckBox {
                 id: indicatorOverride
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Override indicator location")
                 checked: indicatorsPage.cfg_indicatorOverride
                 onToggled: indicatorsPage.cfg_indicatorOverride = checked
@@ -167,6 +179,8 @@ ConfigPage {
                 }
             }
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Show '+' on overflow")
                 checked: indicatorsPage.cfg_indicatorShowPlus
                 onToggled: indicatorsPage.cfg_indicatorShowPlus = checked
@@ -180,36 +194,40 @@ ConfigPage {
             available: indicatorsPage.cfg_indicatorsEnabled
             unavailableReason: indicatorsPage.offReason
 
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18n("Thickness:")
+            WrapRow {
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18n("Thickness:")
+                    }
+                    PxSpinBox {
+                        from: 1
+                        to: 32
+                        value: indicatorsPage.cfg_indicatorSize
+                        onValueModified: indicatorsPage.cfg_indicatorSize = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorSize"
+                        suffix: " px"
+                    }
                 }
-                PxSpinBox {
-                    from: 1
-                    to: 32
-                    value: indicatorsPage.cfg_indicatorSize
-                    onValueModified: indicatorsPage.cfg_indicatorSize = value
-                }
-                ResetButton {
-                    page: indicatorsPage
-                    key: "indicatorSize"
-                    suffix: " px"
-                }
-                Item { implicitWidth: Kirigami.Units.largeSpacing }
-                Label {
-                    text: Wrappers.i18n("Segment length:")
-                }
-                PxSpinBox {
-                    from: 1
-                    to: 500
-                    value: indicatorsPage.cfg_indicatorLength
-                    onValueModified: indicatorsPage.cfg_indicatorLength = value
-                }
-                ResetButton {
-                    page: indicatorsPage
-                    key: "indicatorLength"
-                    suffix: " px"
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18n("Segment length:")
+                    }
+                    PxSpinBox {
+                        from: 1
+                        to: 500
+                        value: indicatorsPage.cfg_indicatorLength
+                        onValueModified: indicatorsPage.cfg_indicatorLength = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorLength"
+                        suffix: " px"
+                    }
                 }
             }
 
@@ -244,6 +262,8 @@ ConfigPage {
 
             CheckBox {
                 id: indicatorResize
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Resize the indicator when its window is active or hovered")
                 checked: indicatorsPage.cfg_indicatorResize
                 onToggled: indicatorsPage.cfg_indicatorResize = checked
@@ -251,40 +271,45 @@ ConfigPage {
 
 
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: activeSize
                     enabled: indicatorResize.checked
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Thickness:")
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Thickness:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 32
+                            value: indicatorsPage.cfg_indicatorActiveSize
+                            onValueModified: indicatorsPage.cfg_indicatorActiveSize = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorActiveSize"
+                            suffix: " px"
+                        }
                     }
-                    PxSpinBox {
-                        from: 1
-                        to: 32
-                        value: indicatorsPage.cfg_indicatorActiveSize
-                        onValueModified: indicatorsPage.cfg_indicatorActiveSize = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorActiveSize"
-                        suffix: " px"
-                    }
-                    Item { implicitWidth: Kirigami.Units.largeSpacing }
-                    Label {
-                        text: Wrappers.i18n("Length:")
-                    }
-                    PxSpinBox {
-                        from: 1
-                        to: 500
-                        value: indicatorsPage.cfg_indicatorActiveLength
-                        onValueModified: indicatorsPage.cfg_indicatorActiveLength = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorActiveLength"
-                        suffix: " px"
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Length:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 500
+                            value: indicatorsPage.cfg_indicatorActiveLength
+                            onValueModified: indicatorsPage.cfg_indicatorActiveLength = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorActiveLength"
+                            suffix: " px"
+                        }
                     }
                 }
             }
@@ -315,9 +340,12 @@ ConfigPage {
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 CheckBox {
                     id: indicatorHoverSeparate
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: indicatorResize.checked
                     text: Wrappers.i18n("Separate settings for hovered indicators")
                     checked: indicatorsPage.cfg_indicatorHoverSeparate
@@ -325,48 +353,56 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit * 2 }
-                RowLayout {
+                WrapRow {
                     id: hoverSize
                     enabled: indicatorHoverSeparate.enabled && indicatorHoverSeparate.checked
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Thickness:")
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Thickness:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 32
+                            value: indicatorsPage.cfg_indicatorHoverSize
+                            onValueModified: indicatorsPage.cfg_indicatorHoverSize = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorHoverSize"
+                            suffix: " px"
+                        }
                     }
-                    PxSpinBox {
-                        from: 1
-                        to: 32
-                        value: indicatorsPage.cfg_indicatorHoverSize
-                        onValueModified: indicatorsPage.cfg_indicatorHoverSize = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorHoverSize"
-                        suffix: " px"
-                    }
-                    Item { implicitWidth: Kirigami.Units.largeSpacing }
-                    Label {
-                        text: Wrappers.i18n("Length:")
-                    }
-                    PxSpinBox {
-                        from: 1
-                        to: 500
-                        value: indicatorsPage.cfg_indicatorHoverLength
-                        onValueModified: indicatorsPage.cfg_indicatorHoverLength = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorHoverLength"
-                        suffix: " px"
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Length:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 500
+                            value: indicatorsPage.cfg_indicatorHoverLength
+                            onValueModified: indicatorsPage.cfg_indicatorHoverLength = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorHoverLength"
+                            suffix: " px"
+                        }
                     }
                 }
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 CheckBox {
                     id: indicatorGroupSeparate
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: indicatorResize.checked
                     text: Wrappers.i18n("Separate settings for group indicators")
                     checked: indicatorsPage.cfg_indicatorGroupSeparate
@@ -374,40 +410,45 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit * 2 }
-                RowLayout {
+                WrapRow {
                     id: groupSize
                     enabled: indicatorGroupSeparate.enabled && indicatorGroupSeparate.checked
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Thickness:")
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Thickness:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 32
+                            value: indicatorsPage.cfg_indicatorGroupSize
+                            onValueModified: indicatorsPage.cfg_indicatorGroupSize = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorGroupSize"
+                            suffix: " px"
+                        }
                     }
-                    PxSpinBox {
-                        from: 1
-                        to: 32
-                        value: indicatorsPage.cfg_indicatorGroupSize
-                        onValueModified: indicatorsPage.cfg_indicatorGroupSize = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorGroupSize"
-                        suffix: " px"
-                    }
-                    Item { implicitWidth: Kirigami.Units.largeSpacing }
-                    Label {
-                        text: Wrappers.i18n("Length:")
-                    }
-                    PxSpinBox {
-                        from: 1
-                        to: 500
-                        value: indicatorsPage.cfg_indicatorGroupLength
-                        onValueModified: indicatorsPage.cfg_indicatorGroupLength = value
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorGroupLength"
-                        suffix: " px"
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Length:")
+                        }
+                        PxSpinBox {
+                            from: 1
+                            to: 500
+                            value: indicatorsPage.cfg_indicatorGroupLength
+                            onValueModified: indicatorsPage.cfg_indicatorGroupLength = value
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorGroupLength"
+                            suffix: " px"
+                        }
                     }
                 }
             }
@@ -429,7 +470,8 @@ ConfigPage {
                 ComboBox {
                     id: indicatorColorCombo
                     Layout.fillWidth: true
-                    Layout.minimumWidth: Kirigami.Units.gridUnit * 14
+                    Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+                    Layout.minimumWidth: Kirigami.Units.gridUnit * 6
                     model: [
                         Wrappers.i18n("Use plasma accent color"),
                         Wrappers.i18n("Use dominant icon color"),
@@ -452,44 +494,53 @@ ConfigPage {
             Item { height: Kirigami.Units.largeSpacing }
 
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Highlight active window in group")
                 checked: indicatorsPage.cfg_indicatorHighlightActive
                 onToggled: indicatorsPage.cfg_indicatorHighlightActive = checked
             }
             CheckBox {
                 id: indicatorDimInactive
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Dim inactive indicators")
                 checked: indicatorsPage.cfg_indicatorDimInactive
                 onToggled: indicatorsPage.cfg_indicatorDimInactive = checked
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: inactiveOpacity
                     enabled: indicatorDimInactive.checked
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Inactive indicator opacity:")
                     }
-                    SpinBox {
-                        from: 0
-                        to: 100
-                        stepSize: 5
-                        value: indicatorsPage.cfg_indicatorInactiveOpacity
-                        onValueModified: indicatorsPage.cfg_indicatorInactiveOpacity = value
-                    }
-                    Label {
-                        text: "%"
-                    }
-                    ResetButton {
-                        page: indicatorsPage
-                        key: "indicatorInactiveOpacity"
-                        suffix: "%"
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        SpinBox {
+                            from: 0
+                            to: 100
+                            stepSize: 5
+                            value: indicatorsPage.cfg_indicatorInactiveOpacity
+                            onValueModified: indicatorsPage.cfg_indicatorInactiveOpacity = value
+                        }
+                        Label {
+                            text: "%"
+                        }
+                        ResetButton {
+                            page: indicatorsPage
+                            key: "indicatorInactiveOpacity"
+                            suffix: "%"
+                        }
                     }
                 }
             }
             CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Desaturate when minimized")
                 checked: indicatorsPage.cfg_indicatorDesaturate
                 onToggled: indicatorsPage.cfg_indicatorDesaturate = checked

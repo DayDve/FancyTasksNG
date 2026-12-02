@@ -29,7 +29,10 @@ ConfigPage {
 
         header: Kirigami.FormLayout {
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     text: Wrappers.i18n("Enable app signals")
                     checked: signalsPage.cfg_showAppSignals
                     onToggled: signalsPage.cfg_showAppSignals = checked
@@ -39,8 +42,11 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: indicateAudioStreams
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: signalsPage.cfg_showAppSignals
                     text: Wrappers.i18n("Mark applications playing audio")
                     checked: signalsPage.cfg_indicateAudioStreams
@@ -48,11 +54,11 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
-                RowLayout {
+                WrapRow {
                     id: dotMode
                     enabled: signalsPage.cfg_showAppSignals && (signalsPage.cfg_showBadges || signalsPage.cfg_indicateAudioStreams)
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Show signal badges as dots:")
                     }
@@ -66,17 +72,21 @@ ConfigPage {
                         currentIndex: signalsPage.cfg_badgeDotMode
                         onActivated: (index) => signalsPage.cfg_badgeDotMode = index
                     }
-                    PxSpinBox {
-                        enabled: badgeDotMode.currentIndex === 2
-                        from: 4
-                        to: 64
-                        value: signalsPage.cfg_badgeDotThreshold
-                        onValueModified: signalsPage.cfg_badgeDotThreshold = value
-                    }
-                    ResetButton {
-                        page: signalsPage
-                        key: "badgeDotThreshold"
-                        suffix: " px"
+                    RowLayout {
+                        // Kept together when the row wraps.
+                        spacing: Kirigami.Units.smallSpacing
+                        PxSpinBox {
+                            enabled: badgeDotMode.currentIndex === 2
+                            from: 4
+                            to: 64
+                            value: signalsPage.cfg_badgeDotThreshold
+                            onValueModified: signalsPage.cfg_badgeDotThreshold = value
+                        }
+                        ResetButton {
+                            page: signalsPage
+                            key: "badgeDotThreshold"
+                            suffix: " px"
+                        }
                     }
                 }
             }
@@ -91,15 +101,20 @@ ConfigPage {
 
             CheckBox {
                 id: showBadges
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("Show badges")
                 checked: signalsPage.cfg_showBadges
                 onToggled: signalsPage.cfg_showBadges = checked
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 CheckBox {
                     id: badgeHighlightNew
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: showBadges.checked
                     text: Wrappers.i18n("Highlight new notifications")
                     checked: signalsPage.cfg_badgeHighlightNew
@@ -107,9 +122,12 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 CheckBox {
                     id: showBadgesOnLaunchers
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: showBadges.checked
                     text: Wrappers.i18n("Show badges on pinned application icons")
                     checked: signalsPage.cfg_showBadgesOnLaunchers
@@ -121,32 +139,36 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                WrapRow {
                     id: badgeColor
                     enabled: showBadges.checked
-                    spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Count background color:")
                     }
-                    ComboBox {
-                        id: badgeColorMode
-                        Layout.fillWidth: true
-                        model: [
-                            Wrappers.i18n("Adaptive (theme color)"),
-                            Wrappers.i18n("Fixed red (Classic)"),
-                            Wrappers.i18n("System accent color"),
-                            Wrappers.i18n("Custom color")
-                        ]
-                        currentIndex: signalsPage.cfg_badgeColorMode
-                        onActivated: (index) => signalsPage.cfg_badgeColorMode = index
-                    }
-                    ConfigColorButton {
-                        enabled: badgeColorMode.currentIndex === 3
-                        Layout.maximumHeight: badgeColorMode.height
-                        value: signalsPage.cfg_badgeCustomColor
-                        onEdited: (picked) => signalsPage.cfg_badgeCustomColor = picked
+                    RowLayout {
+                        // Kept together when the row wraps.
+                        spacing: Kirigami.Units.smallSpacing
+                        ComboBox {
+                            id: badgeColorMode
+                            Layout.fillWidth: true
+                            model: [
+                                Wrappers.i18n("Adaptive (theme color)"),
+                                Wrappers.i18n("Fixed red (Classic)"),
+                                Wrappers.i18n("System accent color"),
+                                Wrappers.i18n("Custom color")
+                            ]
+                            currentIndex: signalsPage.cfg_badgeColorMode
+                            onActivated: (index) => signalsPage.cfg_badgeColorMode = index
+                        }
+                        ConfigColorButton {
+                            enabled: badgeColorMode.currentIndex === 3
+                            Layout.maximumHeight: badgeColorMode.height
+                            value: signalsPage.cfg_badgeCustomColor
+                            onEdited: (picked) => signalsPage.cfg_badgeCustomColor = picked
+                        }
                     }
                 }
             }
@@ -184,30 +206,36 @@ ConfigPage {
                     info: Wrappers.i18n("Relative to the notification count.")
                 }
             }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
+            WrapRow {
                 Label {
                     text: Wrappers.i18n("Color:")
                 }
-                ComboBox {
-                    id: audioColorMode
-                    model: [
-                        Wrappers.i18n("Adaptive (theme color)"),
-                        Wrappers.i18n("System accent color"),
-                        Wrappers.i18n("Custom color")
-                    ]
-                    currentIndex: signalsPage.cfg_audioBadgeColorMode
-                    onActivated: (index) => signalsPage.cfg_audioBadgeColorMode = index
-                }
-                ConfigColorButton {
-                    enabled: audioColorMode.currentIndex === 2
-                    Layout.maximumHeight: audioColorMode.height
-                    value: signalsPage.cfg_audioBadgeCustomColor
-                    onEdited: (picked) => signalsPage.cfg_audioBadgeCustomColor = picked
+                RowLayout {
+                    // Kept together when the row wraps.
+                    spacing: Kirigami.Units.smallSpacing
+                    ComboBox {
+                        id: audioColorMode
+                        model: [
+                            Wrappers.i18n("Adaptive (theme color)"),
+                            Wrappers.i18n("System accent color"),
+                            Wrappers.i18n("Custom color")
+                        ]
+                        currentIndex: signalsPage.cfg_audioBadgeColorMode
+                        onActivated: (index) => signalsPage.cfg_audioBadgeColorMode = index
+                    }
+                    ConfigColorButton {
+                        enabled: audioColorMode.currentIndex === 2
+                        Layout.maximumHeight: audioColorMode.height
+                        value: signalsPage.cfg_audioBadgeCustomColor
+                        onEdited: (picked) => signalsPage.cfg_audioBadgeCustomColor = picked
+                    }
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     text: Wrappers.i18n("Background")
                     checked: signalsPage.cfg_audioBadgeBackground
                     onToggled: signalsPage.cfg_audioBadgeBackground = checked
@@ -321,8 +349,11 @@ ConfigPage {
             iconName: "flag"
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: unhideOnAttention
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: signalsPage.plasmoidLocation !== PlasmaCore.Types.Floating
                     text: Wrappers.i18n("Unhide panel when a window wants attention")
                     checked: signalsPage.cfg_unhideOnAttention

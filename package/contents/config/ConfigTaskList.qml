@@ -31,25 +31,34 @@ ConfigPage {
             }
             CheckBox {
                 id: showOnlyCurrentScreen
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("From current screen")
                 checked: listPage.cfg_showOnlyCurrentScreen
                 onToggled: listPage.cfg_showOnlyCurrentScreen = checked
             }
             CheckBox {
                 id: showOnlyCurrentDesktop
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("From current desktop")
                 checked: listPage.cfg_showOnlyCurrentDesktop
                 onToggled: listPage.cfg_showOnlyCurrentDesktop = checked
             }
             CheckBox {
                 id: showOnlyCurrentActivity
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 text: Wrappers.i18n("From current activity")
                 checked: listPage.cfg_showOnlyCurrentActivity
                 onToggled: listPage.cfg_showOnlyCurrentActivity = checked
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: reverseFilters
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: showOnlyCurrentScreen.checked || showOnlyCurrentDesktop.checked || showOnlyCurrentActivity.checked
                     text: Wrappers.i18n("Invert selected filters")
                     checked: listPage.cfg_reverseFilters
@@ -119,8 +128,11 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: groupWindowCount
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     Layout.leftMargin: Kirigami.Units.gridUnit
                     enabled: listPage.cfg_iconOnly === 0 && listPage.cfg_groupingStrategy === 1 && listPage.cfg_groupPopups
                     text: Wrappers.i18n("Show window count")
@@ -148,15 +160,19 @@ ConfigPage {
             // picks between 0 and 1.
             ComboBox {
                 Layout.fillWidth: true
-                Layout.minimumWidth: Kirigami.Units.gridUnit * 14
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 6
                 model: [Wrappers.i18n("Manually"), Wrappers.i18n("Alphabetically"), Wrappers.i18n("By desktop"), Wrappers.i18n("By activity"), Wrappers.i18n("By horizontal window position")]
                 currentIndex: Math.max(0, listPage.cfg_sortingStrategy - 1)
                 onActivated: (index) => listPage.cfg_sortingStrategy = index === 0 ? (keepLaunchersSeparate.checked ? 0 : 1) : index + 1
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: keepLaunchersSeparate
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: listPage.cfg_sortingStrategy <= 1
                     text: Wrappers.i18n("Keep launchers separate")
                     checked: listPage.cfg_sortingStrategy === 0

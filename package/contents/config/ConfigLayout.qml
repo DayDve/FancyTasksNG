@@ -39,7 +39,6 @@ ConfigPage {
             }
             ComboBox {
                 Layout.fillWidth: true
-                Layout.minimumWidth: Kirigami.Units.gridUnit * 14
                 model: [Wrappers.i18n("Classic panel"), Wrappers.i18n("Show icons only")]
                 currentIndex: layoutPage.cfg_iconOnly
                 onActivated: (index) => layoutPage.cfg_iconOnly = index
@@ -58,41 +57,47 @@ ConfigPage {
                     reason: layoutPage.classicRowReason
                 }
             }
-            RowLayout {
+            WrapRow {
                 enabled: layoutPage.classicRow
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18nc("Button width", "maximum:")
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18nc("Button width", "maximum:")
+                    }
+                    SpinBox {
+                        from: 40
+                        to: 1000
+                        value: layoutPage.cfg_maxButtonLength
+                        onValueModified: layoutPage.cfg_maxButtonLength = value
+                    }
+                    ResetButton {
+                        page: layoutPage
+                        key: "maxButtonLength"
+                    }
                 }
-                SpinBox {
-                    from: 40
-                    to: 1000
-                    value: layoutPage.cfg_maxButtonLength
-                    onValueModified: layoutPage.cfg_maxButtonLength = value
-                }
-                ResetButton {
-                    page: layoutPage
-                    key: "maxButtonLength"
-                }
-                Item { implicitWidth: Kirigami.Units.largeSpacing }
-                Label {
-                    enabled: fitButtonToText.checked
-                    text: Wrappers.i18nc("Button width", "minimum:")
-                }
-                SpinBox {
-                    enabled: fitButtonToText.checked
-                    from: 40
-                    to: 1000
-                    value: layoutPage.cfg_minFitButtonLength
-                    onValueModified: layoutPage.cfg_minFitButtonLength = value
-                }
-                ResetButton {
-                    page: layoutPage
-                    key: "minFitButtonLength"
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        enabled: fitButtonToText.checked
+                        text: Wrappers.i18nc("Button width", "minimum:")
+                    }
+                    SpinBox {
+                        enabled: fitButtonToText.checked
+                        from: 40
+                        to: 1000
+                        value: layoutPage.cfg_minFitButtonLength
+                        onValueModified: layoutPage.cfg_minFitButtonLength = value
+                    }
+                    ResetButton {
+                        page: layoutPage
+                        key: "minFitButtonLength"
+                    }
                 }
             }
             CheckBox {
                 id: fitButtonToText
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 enabled: layoutPage.classicRow
                 text: Wrappers.i18n("Fit to the title")
                 checked: layoutPage.cfg_fitButtonToText
@@ -104,36 +109,40 @@ ConfigPage {
             Label {
                 text: Wrappers.i18n("Margins:")
             }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18nc("Margins", "outer (px):")
+            WrapRow {
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18nc("Margins", "outer (px):")
+                    }
+                    SpinBox {
+                        from: 0
+                        to: 99
+                        value: layoutPage.cfg_taskSpacingSize
+                        onValueModified: layoutPage.cfg_taskSpacingSize = value
+                    }
+                    ResetButton {
+                        page: layoutPage
+                        key: "taskSpacingSize"
+                    }
                 }
-                SpinBox {
-                    from: 0
-                    to: 99
-                    value: layoutPage.cfg_taskSpacingSize
-                    onValueModified: layoutPage.cfg_taskSpacingSize = value
-                }
-                ResetButton {
-                    page: layoutPage
-                    key: "taskSpacingSize"
-                }
-                Item { implicitWidth: Kirigami.Units.largeSpacing }
-                Label {
-                    text: Wrappers.i18nc("Margins", "inner:")
-                }
-                ComboBox {
-                    id: iconSpacing
-                    enabled: !Kirigami.Settings.tabletMode
-                    model: [Wrappers.i18n("Small"), Wrappers.i18n("Normal"), Wrappers.i18n("Large"), Wrappers.i18n("Huge")]
-                    currentIndex: Kirigami.Settings.tabletMode ? 3 : layoutPage.cfg_iconSpacing
-                    onActivated: (index) => layoutPage.cfg_iconSpacing = index
-                }
-                ConfigHint {
-                    target: iconSpacing
-                    info: Wrappers.i18n("Outer: the space between neighboring buttons. Inner: the padding inside a button around its icon and title, so it also sets the button size.")
-                    reason: Wrappers.i18n("Set automatically in Touch mode")
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18nc("Margins", "inner:")
+                    }
+                    ComboBox {
+                        id: iconSpacing
+                        enabled: !Kirigami.Settings.tabletMode
+                        model: [Wrappers.i18n("Small"), Wrappers.i18n("Normal"), Wrappers.i18n("Large"), Wrappers.i18n("Huge")]
+                        currentIndex: Kirigami.Settings.tabletMode ? 3 : layoutPage.cfg_iconSpacing
+                        onActivated: (index) => layoutPage.cfg_iconSpacing = index
+                    }
+                    ConfigHint {
+                        target: iconSpacing
+                        info: Wrappers.i18n("Outer: the space between neighboring buttons. Inner: the padding inside a button around its icon and title, so it also sets the button size.")
+                        reason: Wrappers.i18n("Set automatically in Touch mode")
+                    }
                 }
             }
 
@@ -155,8 +164,11 @@ ConfigPage {
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: iconScaleFromEdge
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     text: Wrappers.i18n("Scale icons from panel edge")
                     checked: layoutPage.cfg_iconScaleFromEdge
                     onToggled: layoutPage.cfg_iconScaleFromEdge = checked
@@ -219,8 +231,11 @@ ConfigPage {
             Item { height: Kirigami.Units.largeSpacing }
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: fill
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: layoutPage.onPanel
                     text: Wrappers.i18n("Fill free space on panel")
                     checked: layoutPage.cfg_fill
@@ -258,38 +273,43 @@ ConfigPage {
 
             // Like the stock task manager: on a thick panel the buttons can
             // stack in rows (columns on a vertical panel).
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: layoutPage.plasmoidVertical ? Wrappers.i18n("Buttons in several columns:") : Wrappers.i18n("Buttons in several rows:")
-                }
-                ComboBox {
-                    id: stripesMode
-                    model: [Wrappers.i18n("Never"), Wrappers.i18n("When short of space"), Wrappers.i18n("Always")]
-                    currentIndex: layoutPage.cfg_maxStripes <= 1 ? 0 : (layoutPage.cfg_forceStripes ? 2 : 1)
-                    onActivated: (index) => {
-                        layoutPage.cfg_maxStripes = index === 0 ? 1 : Math.max(2, layoutPage.cfg_maxStripes);
-                        layoutPage.cfg_forceStripes = index === 2;
+            WrapRow {
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: layoutPage.plasmoidVertical ? Wrappers.i18n("Buttons in several columns:") : Wrappers.i18n("Buttons in several rows:")
+                    }
+                    ComboBox {
+                        id: stripesMode
+                        model: [Wrappers.i18n("Never"), Wrappers.i18n("When short of space"), Wrappers.i18n("Always")]
+                        currentIndex: layoutPage.cfg_maxStripes <= 1 ? 0 : (layoutPage.cfg_forceStripes ? 2 : 1)
+                        onActivated: (index) => {
+                            layoutPage.cfg_maxStripes = index === 0 ? 1 : Math.max(2, layoutPage.cfg_maxStripes);
+                            layoutPage.cfg_forceStripes = index === 2;
+                        }
                     }
                 }
-                Label {
-                    enabled: stripesMode.currentIndex > 0
-                    text: Wrappers.i18nc("Rows or columns", "at most")
-                }
-                SpinBox {
-                    enabled: stripesMode.currentIndex > 0
-                    from: 2
-                    value: Math.max(2, layoutPage.cfg_maxStripes)
-                    onValueModified: layoutPage.cfg_maxStripes = value
-                }
-                ResetButton {
-                    page: layoutPage
-                    key: "maxStripes"
-                }
-                ConfigHint {
-                    info: layoutPage.plasmoidVertical
-                        ? Wrappers.i18n("When on, task buttons on a wide vertical panel are placed in several columns. The number of columns is limited by the panel width and the \"at most\" value.")
-                        : Wrappers.i18n("When on, task buttons on a thick panel are placed in several rows. The number of rows is limited by the panel thickness and the \"at most\" value.")
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        enabled: stripesMode.currentIndex > 0
+                        text: Wrappers.i18nc("Rows or columns", "at most")
+                    }
+                    SpinBox {
+                        enabled: stripesMode.currentIndex > 0
+                        from: 2
+                        value: Math.max(2, layoutPage.cfg_maxStripes)
+                        onValueModified: layoutPage.cfg_maxStripes = value
+                    }
+                    ResetButton {
+                        page: layoutPage
+                        key: "maxStripes"
+                    }
+                    ConfigHint {
+                        info: layoutPage.plasmoidVertical
+                            ? Wrappers.i18n("When on, task buttons on a wide vertical panel are placed in several columns. The number of columns is limited by the panel width and the \"at most\" value.")
+                            : Wrappers.i18n("When on, task buttons on a thick panel are placed in several rows. The number of rows is limited by the panel thickness and the \"at most\" value.")
+                    }
                 }
             }
 
@@ -302,8 +322,11 @@ ConfigPage {
             // Off a panel the widget has no screen edge; this picks the one
             // it acts as if it were on (indicators, popups).
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: overridePlasmaButtonDirection
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: !layoutPage.onPanel
                     text: Wrappers.i18n("Behave as a panel:")
                     checked: layoutPage.cfg_overridePlasmaButtonDirection
