@@ -31,14 +31,17 @@ ConfigPage {
             framed: false
             wideMode: true
 
-            RowLayout {
+            GridLayout {
                 Kirigami.FormData.isSection: true
                 Layout.fillWidth: true
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 40
                 Layout.alignment: Qt.AlignHCenter
-                spacing: Kirigami.Units.largeSpacing
+                // Side by side only when both fit at their own width.
+                columns: children.length > 1 && width >= children[0].implicitWidth + children[1].implicitWidth + columnSpacing ? 2 : 1
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
 
                 ConfigPanel {
                     Layout.alignment: Qt.AlignTop
@@ -49,7 +52,10 @@ ConfigPage {
                         text: Wrappers.i18nc("Items of a task's menu", "Main")
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("App actions")
                             checked: menuPage.cfg_menuAppActions
                             onToggled: menuPage.cfg_menuAppActions = checked
@@ -59,7 +65,10 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Places")
                             checked: menuPage.cfg_menuPlaces
                             onToggled: menuPage.cfg_menuPlaces = checked
@@ -69,7 +78,10 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Recent files and folders")
                             checked: menuPage.cfg_menuRecentFiles
                             onToggled: menuPage.cfg_menuRecentFiles = checked
@@ -79,8 +91,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: showBrowserHistory
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Browsing history")
                             checked: menuPage.cfg_showBrowserHistory
                             onToggled: menuPage.cfg_showBrowserHistory = checked
@@ -90,29 +105,35 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing
                         Item { implicitWidth: Kirigami.Units.gridUnit }
-                        RowLayout {
+                        WrapRow {
                             id: browserHistoryLimit
                             enabled: showBrowserHistory.checked
-                            spacing: Kirigami.Units.smallSpacing
                             Label {
                                 text: Wrappers.i18n("Number of browser history items:")
                             }
-                            SpinBox {
-                                from: 1
-                                to: 50
-                                value: menuPage.cfg_browserHistoryLimit
-                                onValueModified: menuPage.cfg_browserHistoryLimit = value
-                            }
-                            ResetButton {
-                                page: menuPage
-                                key: "browserHistoryLimit"
+                            RowLayout {
+                                spacing: Kirigami.Units.smallSpacing
+                                SpinBox {
+                                    from: 1
+                                    to: 50
+                                    value: menuPage.cfg_browserHistoryLimit
+                                    onValueModified: menuPage.cfg_browserHistoryLimit = value
+                                }
+                                ResetButton {
+                                    page: menuPage
+                                    key: "browserHistoryLimit"
+                                }
                             }
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Media controls")
                             checked: menuPage.cfg_menuMediaControls
                             onToggled: menuPage.cfg_menuMediaControls = checked
@@ -122,7 +143,10 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18nc("Context menu item to show", "Mute")
                             checked: menuPage.cfg_menuMute
                             onToggled: menuPage.cfg_menuMute = checked
@@ -133,13 +157,18 @@ ConfigPage {
                     }
                     CheckBox {
                         id: moveToDesktop
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18nc("Context menu item to show", "Move to Desktop")
                         checked: menuPage.cfg_menuMoveToDesktop
                         onToggled: menuPage.cfg_menuMoveToDesktop = checked
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: moveToDesktop.checked
                             text: Wrappers.i18n("Hide with only one virtual desktop")
                             checked: menuPage.cfg_hideMoveToDesktopMenuWithOneDesktop
@@ -152,8 +181,11 @@ ConfigPage {
                     Layout.alignment: Qt.AlignTop
                     Layout.preferredWidth: 1
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: shiftItems
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18nc("Items of a task's menu added with Shift", "Extended")
                             checked: menuPage.cfg_menuShiftItems
                             onToggled: menuPage.cfg_menuShiftItems = checked
@@ -163,9 +195,12 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
                             id: shiftForceQuit
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: shiftItems.checked
                             text: Wrappers.i18n("Force Quit")
                             checked: menuPage.cfg_menuShiftForceQuit
@@ -178,25 +213,31 @@ ConfigPage {
                     // How its icon goes away: only with Force Quit on, greyed out with
                     // it; played in the icons-only mode.
                     RowLayout {
+                        Layout.fillWidth: true
                         visible: shiftForceQuit.checked && menuPage.cfg_iconOnly === 1
                         enabled: shiftItems.checked
                         Item { implicitWidth: Kirigami.Units.gridUnit * 2 }
-                        Label {
-                            text: Wrappers.i18n("Animation:")
-                        }
-                        AnimationCards {
-                            choices: [
-                                { text: Wrappers.i18nc("No animation", "None"), effect: "" },
-                                { text: Wrappers.i18nc("Animation", "Burn"), effect: "burn" },
-                                { text: Wrappers.i18nc("Animation", "Blaze"), effect: "blaze" }
-                            ]
-                            currentIndex: menuPage.cfg_forceQuitAnimation
-                            onActivated: (index) => menuPage.cfg_forceQuitAnimation = index
+                        WrapRow {
+                            Label {
+                                text: Wrappers.i18n("Animation:")
+                            }
+                            AnimationCards {
+                                choices: [
+                                    { text: Wrappers.i18nc("No animation", "None"), effect: "" },
+                                    { text: Wrappers.i18nc("Animation", "Burn"), effect: "burn" },
+                                    { text: Wrappers.i18nc("Animation", "Blaze"), effect: "blaze" }
+                                ]
+                                currentIndex: menuPage.cfg_forceQuitAnimation
+                                onActivated: (index) => menuPage.cfg_forceQuitAnimation = index
+                            }
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: shiftItems.checked
                             text: Wrappers.i18n("Restart")
                             checked: menuPage.cfg_menuShiftRestart
@@ -207,8 +248,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: shiftItems.checked
                             text: Wrappers.i18nc("Context menu item to show", "Copy")
                             checked: menuPage.cfg_menuShiftCopy
@@ -219,8 +263,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: shiftItems.checked
                             text: Wrappers.i18n("Edit Application…")
                             checked: menuPage.cfg_menuShiftEditApp
@@ -231,8 +278,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         Item { implicitWidth: Kirigami.Units.gridUnit }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: shiftItems.checked
                             text: Wrappers.i18n("Change Icon…")
                             checked: menuPage.cfg_menuShiftChangeIcon
@@ -251,8 +301,11 @@ ConfigPage {
             iconName: "configure"
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: systemMonitorItem
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: systemMonitor.installed
                     text: Wrappers.i18n("System Monitor")
                     checked: menuPage.cfg_systemMonitorMenuItem
