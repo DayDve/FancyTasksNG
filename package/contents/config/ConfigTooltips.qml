@@ -86,28 +86,22 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
                 RowLayout {
+                    Layout.fillWidth: true
                     enabled: showToolTips.checked
                     spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Thumbnail height:")
                     }
-                    SpinBox {
+                    PercentControl {
+                        page: tooltipsPage
+                        key: "tooltipThumbnailScale"
                         from: 50
                         to: 300
                         stepSize: 10
-                        value: tooltipsPage.cfg_tooltipThumbnailScale
-                        onValueModified: tooltipsPage.cfg_tooltipThumbnailScale = value
-                    }
-                    Label {
-                        text: "%"
-                    }
-                    ResetButton {
-                        page: tooltipsPage
-                        key: "tooltipThumbnailScale"
-                        suffix: "%"
                     }
                 }
             }

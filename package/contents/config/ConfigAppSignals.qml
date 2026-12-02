@@ -182,25 +182,17 @@ ConfigPage {
             unavailableReason: signalsPage.cfg_showAppSignals ? Wrappers.i18n("Applications playing audio aren't marked.") : signalsPage.offReason
 
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Label {
                     text: Wrappers.i18n("Size:")
                 }
-                Slider {
-                    id: audioSize
+                PercentControl {
+                    page: signalsPage
+                    key: "audioBadgeSize"
                     from: 50
                     to: 150
                     stepSize: 10
-                    value: signalsPage.cfg_audioBadgeSize
-                    onMoved: signalsPage.cfg_audioBadgeSize = value
-                }
-                Label {
-                    text: Wrappers.i18nc("Percent", "%1%", audioSize.value)
-                }
-                ResetButton {
-                    page: signalsPage
-                    key: "audioBadgeSize"
-                    suffix: "%"
                 }
                 ConfigHint {
                     info: Wrappers.i18n("Relative to the notification count.")
@@ -318,25 +310,21 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 RowLayout {
                     id: progressOpacity
+                    Layout.fillWidth: true
                     enabled: progressTab.progressOn
                     spacing: Kirigami.Units.smallSpacing
                     Label {
                         text: Wrappers.i18n("Opacity:")
                     }
-                    Slider {
-                        from: 10
-                        to: 100
-                        stepSize: 5
-                        value: signalsPage.cfg_indicatorProgressOpacity
-                        onMoved: signalsPage.cfg_indicatorProgressOpacity = value
-                    }
-                    ResetButton {
+                    PercentControl {
                         page: signalsPage
                         key: "indicatorProgressOpacity"
-                        valueShown: false
+                        from: 10
+                        stepSize: 5
                     }
                 }
             }

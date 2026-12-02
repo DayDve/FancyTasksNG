@@ -140,23 +140,14 @@ ConfigPage {
             }
 
             RowLayout {
+                Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Label {
                     text: Wrappers.i18n("Roundness:")
                 }
-                SpinBox {
-                    from: 0
-                    to: 100
-                    value: indicatorsPage.cfg_indicatorRadius
-                    onValueModified: indicatorsPage.cfg_indicatorRadius = value
-                }
-                Label {
-                    text: "%"
-                }
-                ResetButton {
+                PercentControl {
                     page: indicatorsPage
                     key: "indicatorRadius"
-                    suffix: "%"
                 }
             }
 
@@ -518,23 +509,10 @@ ConfigPage {
                     Label {
                         text: Wrappers.i18n("Inactive indicator opacity:")
                     }
-                    RowLayout {
-                        spacing: Kirigami.Units.smallSpacing
-                        SpinBox {
-                            from: 0
-                            to: 100
-                            stepSize: 5
-                            value: indicatorsPage.cfg_indicatorInactiveOpacity
-                            onValueModified: indicatorsPage.cfg_indicatorInactiveOpacity = value
-                        }
-                        Label {
-                            text: "%"
-                        }
-                        ResetButton {
-                            page: indicatorsPage
-                            key: "indicatorInactiveOpacity"
-                            suffix: "%"
-                        }
+                    PercentControl {
+                        page: indicatorsPage
+                        key: "indicatorInactiveOpacity"
+                        stepSize: 5
                     }
                 }
             }
