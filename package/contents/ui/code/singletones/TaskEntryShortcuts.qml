@@ -373,6 +373,15 @@ Item {
         }
     }
 
+    // A restarted helper has none of the old one's registrations.
+    Connections {
+        target: DesktopActionsManager
+        function onHelperRestarted(): void {
+            root.letterJumpState = "";
+            root.registerShortcuts();
+        }
+    }
+
     DBus.SignalWatcher {
         enabled: root.shortcutsHandled
         service: "org.kde.kglobalaccel"

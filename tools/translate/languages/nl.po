@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 18:57+0200\n"
+"POT-Creation-Date: 2026-12-02 11:04+0200\n"
 "PO-Revision-Date: 2023-07-13 22:27+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -72,6 +72,42 @@ msgid "Reset All Settings…"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
+msgid "Troubleshooting"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Restart the Background Service"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Background service restarted."
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "It serves the app actions in the menus, recent files, notification counts and the widget's keyboard shortcuts. Restart it when one of them stops working."
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Save Report for the Developers…"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "A report to attach to a bug report: the versions of Plasma and the widget, the widget's settings and its errors from the log. User and computer names are masked."
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Open Folder"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Save Report for the Developers"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Text files (*.txt)"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
 msgid "Export Fancy Tasks NG Settings"
 msgstr ""
 
@@ -85,6 +121,18 @@ msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Fancy Tasks NG settings (*.zip *.json)"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Collecting the report…"
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Failed to save the report."
+msgstr ""
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Report saved: %1"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml

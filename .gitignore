@@ -8,5 +8,7 @@ build/
 build-*/
 _plasma_src/
 fancytasks-diag.txt
+# Copied in from tools/diag.sh by the build scripts.
+package/contents/ui/code/diag.sh
 **/__pycache__/
 **/*.mo

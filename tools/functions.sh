@@ -100,6 +100,13 @@ resolve_display_version() {
 # Detect the system package manager and the install command (sudo + invocation).
 # Prints the full command to install a package, e.g. "sudo apt-get install -y pkg".
 # Falls back to an empty string if nothing known is found.
+# Copies tools/diag.sh into the package, so the settings (Advanced) can run
+# it without the repository. tools/diag.sh stays the one to edit: the bug
+# report template links to it.
+bundle_diag() {
+    cp "${SCRIPT_DIR}/diag.sh" "${SCRIPT_DIR}/../package/contents/ui/code/diag.sh"
+}
+
 detect_install_cmd() {
     local pkg="$1"
     if command -v apt-get &> /dev/null; then

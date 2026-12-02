@@ -9,6 +9,8 @@ import org.kde.kirigami as Kirigami
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
+import QtCore
+import org.kde.plasma.plasma5support as Plasma5Support
 
 import "../ui/code/singletones"
 
@@ -81,6 +83,76 @@ ConfigPage {
                 }
             }
 
+            // When something stops working: restart what serves it, or
+            // save a report to send.
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18n("Troubleshooting")
+                }
+                RowLayout {
+                    Button {
+                        text: Wrappers.i18n("Restart the Background Service")
+                        icon.name: "view-refresh"
+                        onClicked: {
+                            DesktopActionsManager.restartHelper();
+                            serviceStatus.text = Wrappers.i18n("Background service restarted.");
+                        }
+                    }
+                    ConfigHint {
+                        info: Wrappers.i18n("It serves the app actions in the menus, recent files, notification counts and the widget's keyboard shortcuts. Restart it when one of them stops working.")
+                    }
+                }
+                Label {
+                    id: serviceStatus
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    visible: text.length > 0
+                }
+                RowLayout {
+                    Button {
+                        enabled: !advancedPage.reportRunning
+                        text: Wrappers.i18n("Save Report for the Developers…")
+                        icon.name: "document-save"
+                        onClicked: reportFileDialog.open()
+                    }
+                    ConfigHint {
+                        info: Wrappers.i18n("A report to attach to a bug report: the versions of Plasma and the widget, the widget's settings and its errors from the log. User and computer names are masked.")
+                    }
+                }
+                RowLayout {
+                    visible: reportStatus.text.length > 0
+                    Label {
+                        id: reportStatus
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        property bool error: false
+                        color: error ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor
+                    }
+                    Button {
+                        visible: advancedPage.reportPath !== "" && !reportStatus.error && !advancedPage.reportRunning
+                        text: Wrappers.i18n("Open Folder")
+                        icon.name: "folder-open"
+                        onClicked: Qt.openUrlExternally("file://" + advancedPage.reportPath.replace(/\/[^\/]*$/, ""))
+                    }
+                }
+            }
+
+            FileDialog {
+                id: reportFileDialog
+                title: Wrappers.i18n("Save Report for the Developers")
+                fileMode: FileDialog.SaveFile
+                nameFilters: [Wrappers.i18n("Text files (*.txt)")]
+                defaultSuffix: "txt"
+                currentFolder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+                selectedFile: StandardPaths.writableLocation(StandardPaths.HomeLocation) + "/fancytasks-diag.txt"
+                onAccepted: advancedPage.saveReport(reportFileDialog.selectedFile)
+            }
+
             FileDialog {
                 id: exportFileDialog
                 title: Wrappers.i18n("Export Fancy Tasks NG Settings")
@@ -103,6 +175,29 @@ ConfigPage {
     }
 
     readonly property string configAppId: "io.github.daydve.fancytasksng"
+
+    // The diagnostics report: tools/diag.sh, copied into the package by the
+    // build scripts, run on the chosen file.
+    property string reportPath: ""
+    readonly property bool reportRunning: reportRunner.connectedSources.length > 0
+    function saveReport(fileUrl: url): void {
+        advancedPage.reportPath = advancedPage.toLocalPath(fileUrl);
+        const script = Qt.resolvedUrl("../ui/code/diag.sh").toString().replace(/^file:\/\//, "");
+        const quote = text => "'" + text.replace(/'/g, "'\\''") + "'";
+        reportStatus.error = false;
+        reportStatus.text = Wrappers.i18n("Collecting the report…");
+        reportRunner.connectSource("bash " + quote(decodeURIComponent(script)) + " " + quote(advancedPage.reportPath));
+    }
+    Plasma5Support.DataSource {
+        id: reportRunner
+        engine: "executable"
+        onNewData: (source, data) => {
+            reportRunner.disconnectSource(source);
+            reportStatus.error = data["exit code"] !== 0;
+            reportStatus.text = reportStatus.error ? Wrappers.i18n("Failed to save the report.")
+                : Wrappers.i18n("Report saved: %1", advancedPage.reportPath);
+        }
+    }
 
     function toLocalPath(fileUrl) {
         // File dialogs return percent-encoded URLs ("My%20Files", Cyrillic).

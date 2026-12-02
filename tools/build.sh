@@ -30,6 +30,7 @@ trap cleanup EXIT
 
 # Keep ConfigPage.qml's cfg_*Default values in sync with main.xml
 python3 "${SCRIPT_DIR}/sync_defaults.py"
+bundle_diag
 
 # Prepare directories
 rm -rf "${RELEASE_DIR}"

@@ -20,6 +20,7 @@ log_info "Compiling translations..."
 
 # Keep ConfigPage.qml's cfg_*Default values in sync with main.xml
 python3 "${SCRIPT_DIR}/sync_defaults.py"
+bundle_diag
 
 # Stage a copy so the version can be stamped without touching the committed
 # package/metadata.json (see resolve_display_version in functions.sh).

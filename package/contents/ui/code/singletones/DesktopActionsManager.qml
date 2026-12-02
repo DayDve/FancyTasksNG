@@ -59,12 +59,36 @@ Item {
 
     // Starts the helper once; BadgeManager calls it too, as the badge
     // bridge lives in the same process.
+    function _helperCommand(): string {
+        const scriptPath = Qt.resolvedUrl("../desktop_actions.py").toString().replace(/^file:\/\//, "");
+        const suffix = root._nameSuffix ? " --name-suffix " + root._nameSuffix : "";
+        return "python3 '" + scriptPath + "'" + suffix;
+    }
+
     function startHelper() {
         if (helperStarter.connectedSources.length > 0)
             return;
-        const scriptPath = Qt.resolvedUrl("../desktop_actions.py").toString().replace(/^file:\/\//, "");
-        const suffix = root._nameSuffix ? " --name-suffix " + root._nameSuffix : "";
-        helperStarter.connectSource("python3 '" + scriptPath + "'" + suffix);
+        helperStarter.connectSource(root._helperCommand());
+    }
+
+    // The registrations the helper holds (the global shortcuts) are made
+    // again once the new one is up.
+    signal helperRestarted()
+
+    // Advanced › Troubleshooting. A new helper takes the bus names over and
+    // the old one quits (desktop_actions.py, _quit_with_shell). The command
+    // differs from the first one, or the engine wouldn't run it again.
+    function restartHelper(): void {
+        root.cache = {};
+        helperStarter.connectSource("FANCYTASKSNG_RESTART=" + Date.now() + " " + root._helperCommand());
+        helperRestartDelay.restart();
+    }
+
+    // Long enough for python3 to start and take the names.
+    Timer {
+        id: helperRestartDelay
+        interval: 2000
+        onTriggered: root.helperRestarted()
     }
 
     Plasma5Support.DataSource {

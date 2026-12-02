@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-01 18:57+0200\n"
+"POT-Creation-Date: 2026-12-02 11:04+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -74,6 +74,42 @@ msgid "Reset All Settings…"
 msgstr "Сбросить все настройки…"
 
 #: package/contents/config/ConfigAdvanced.qml
+msgid "Troubleshooting"
+msgstr "Устранение неполадок"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Restart the Background Service"
+msgstr "Перезапустить фоновую службу"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Background service restarted."
+msgstr "Фоновая служба перезапущена."
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "It serves the app actions in the menus, recent files, notification counts and the widget's keyboard shortcuts. Restart it when one of them stops working."
+msgstr "Отвечает за действия приложений в меню, недавние файлы, счётчики уведомлений и сочетания клавиш виджета. Перезапустите её, если что-то из этого перестало работать."
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Save Report for the Developers…"
+msgstr "Сохранить отчёт для разработчиков…"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "A report to attach to a bug report: the versions of Plasma and the widget, the widget's settings and its errors from the log. User and computer names are masked."
+msgstr "Отчёт, который прикладывают к сообщению об ошибке: версии Plasma и виджета, настройки виджета и его ошибки из журнала. Имена пользователя и компьютера скрыты."
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Open Folder"
+msgstr "Открыть папку"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Save Report for the Developers"
+msgstr "Сохранить отчёт для разработчиков"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Text files (*.txt)"
+msgstr "Текстовые файлы (*.txt)"
+
+#: package/contents/config/ConfigAdvanced.qml
 msgid "Export Fancy Tasks NG Settings"
 msgstr "Экспорт настроек Fancy Tasks NG"
 
@@ -88,6 +124,18 @@ msgstr "Импорт настроек Fancy Tasks NG"
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Fancy Tasks NG settings (*.zip *.json)"
 msgstr "Настройки Fancy Tasks NG (*.zip *.json)"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Collecting the report…"
+msgstr "Отчёт собирается…"
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Failed to save the report."
+msgstr "Не удалось сохранить отчёт."
+
+#: package/contents/config/ConfigAdvanced.qml
+msgid "Report saved: %1"
+msgstr "Отчёт сохранён: %1"
 
 #: package/contents/config/ConfigAdvanced.qml
 msgid "Settings exported."
