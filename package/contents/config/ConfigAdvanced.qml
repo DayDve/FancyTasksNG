@@ -14,7 +14,7 @@ import "../ui/code/singletones"
 
 ConfigPage {
     id: advancedPage
-    description: Wrappers.i18nc("A settings section's description", "Other settings that fit in no other section.")
+    description: Wrappers.i18nc("A settings section's description", "Everything that fits in no other section.")
     ConfigTabbedPage {
         cfg_page: advancedPage
 
