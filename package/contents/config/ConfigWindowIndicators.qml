@@ -39,21 +39,6 @@ ConfigPage {
             RowLayout {
                 Layout.fillWidth: true
                 CheckBox {
-                    id: useBorders
-                    Layout.fillWidth: true
-                    Layout.maximumWidth: Math.ceil(implicitWidth)
-                    text: Wrappers.i18n("Use Plasma borders")
-                    checked: indicatorsPage.cfg_useBorders
-                    onToggled: indicatorsPage.cfg_useBorders = checked
-                }
-                ConfigHint {
-                    target: useBorders
-                    info: Wrappers.i18n("Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different.")
-                }
-            }
-            RowLayout {
-                Layout.fillWidth: true
-                CheckBox {
                     id: groupIconEnabled
                     Layout.fillWidth: true
                     Layout.maximumWidth: Math.ceil(implicitWidth)

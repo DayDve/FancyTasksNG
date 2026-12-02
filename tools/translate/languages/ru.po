@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 11:04+0200\n"
+"POT-Creation-Date: 2026-12-02 12:58+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -354,11 +354,6 @@ msgstr "Приложения, воспроизводящие звук, не от
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Size:"
 msgstr "Размер:"
-
-#: package/contents/config/ConfigAppSignals.qml
-msgctxt "Percent"
-msgid "%1%"
-msgstr "%1%"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Relative to the notification count."
@@ -944,6 +939,14 @@ msgid "Icon hover effects"
 msgstr "Эффекты значков при наведении"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
+msgid "Show the button border from the Plasma theme"
+msgstr "Показывать рамку кнопки из темы Plasma"
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
+msgid "How the border looks is up to the Plasma theme."
+msgstr "Как выглядит рамка, задаёт тема Plasma."
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Task Styling"
 msgstr "Оформление задач"
 
@@ -963,14 +966,6 @@ msgstr "Штрихи"
 msgctxt "No window indicators"
 msgid "None"
 msgstr "Нет"
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Use Plasma borders"
-msgstr "Использовать рамки Plasma"
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different."
-msgstr "Кнопки задач рисуются с рамкой из темы Plasma. В Breeze это полоска у края панели, в других темах рамка может выглядеть иначе."
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
 msgid "Group overlay from the Plasma theme"
@@ -1566,6 +1561,11 @@ msgstr "В цвет значка"
 msgctxt "A button's background"
 msgid "Own color"
 msgstr "Свой цвет"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its border"
+msgid "Border"
+msgstr "Рамка"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Stylization"

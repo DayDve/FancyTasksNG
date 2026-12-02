@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasksng\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 11:04+0200\n"
+"POT-Creation-Date: 2026-12-02 12:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -351,11 +351,6 @@ msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Size:"
-msgstr ""
-
-#: package/contents/config/ConfigAppSignals.qml
-msgctxt "Percent"
-msgid "%1%"
 msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
@@ -940,6 +935,14 @@ msgid "Icon hover effects"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
+msgid "Show the button border from the Plasma theme"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
+msgid "How the border looks is up to the Plasma theme."
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Task Styling"
 msgstr ""
 
@@ -958,14 +961,6 @@ msgstr ""
 #: package/contents/config/ConfigQuickSetup.qml
 msgctxt "No window indicators"
 msgid "None"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Use Plasma borders"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
-msgid "Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different."
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
@@ -1552,6 +1547,11 @@ msgstr ""
 #: package/contents/config/ConfigTaskStyle.qml
 msgctxt "A button's background"
 msgid "Own color"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task button: its border"
+msgid "Border"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml

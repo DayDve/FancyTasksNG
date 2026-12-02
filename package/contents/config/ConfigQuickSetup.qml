@@ -127,6 +127,18 @@ ConfigPage {
                             reason: Wrappers.i18n("Only when the widget is on a panel.")
                         }
                     }
+                    RowLayout {
+                        CheckBox {
+                            id: useBorders
+                            text: Wrappers.i18n("Show the button border from the Plasma theme")
+                            checked: quickPage.cfg_useBorders
+                            onToggled: quickPage.cfg_useBorders = checked
+                        }
+                        ConfigHint {
+                            target: useBorders
+                            info: Wrappers.i18n("How the border looks is up to the Plasma theme.")
+                        }
+                    }
                 }
                 WrapRow {
                     SectionLink {
@@ -186,18 +198,6 @@ ConfigPage {
                     }
                 }
                 WrapRow {
-                    RowLayout {
-                        CheckBox {
-                            id: useBorders
-                            text: Wrappers.i18n("Use Plasma borders")
-                            checked: quickPage.cfg_useBorders
-                            onToggled: quickPage.cfg_useBorders = checked
-                        }
-                        ConfigHint {
-                            target: useBorders
-                            info: Wrappers.i18n("Task buttons are drawn with the borders from the Plasma theme. In Breeze it's a stripe along the panel edge; in other themes it may look different.")
-                        }
-                    }
                     RowLayout {
                         CheckBox {
                             id: groupIconEnabled

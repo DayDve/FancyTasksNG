@@ -474,6 +474,33 @@ ConfigPage {
                     }
 
                 }
+
+                // The border of a button, apart from its background: it stays
+                // around a see-through one.
+                ConfigPanel {
+                    Layout.columnSpan: buttonPanels.columns
+                    Layout.preferredWidth: 1
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18nc("Task button: its border", "Border")
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        CheckBox {
+                            id: useBorders
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
+                            text: Wrappers.i18n("Show the button border from the Plasma theme")
+                            checked: stylePage.cfg_useBorders
+                            onToggled: stylePage.cfg_useBorders = checked
+                        }
+                        ConfigHint {
+                            target: useBorders
+                            info: Wrappers.i18n("How the border looks is up to the Plasma theme.")
+                        }
+                    }
+                }
             }
         }
 
