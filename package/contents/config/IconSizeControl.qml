@@ -9,8 +9,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 
-import "../ui/code/singletones"
-
 // The icon size in the unit chosen under Task Layout › Buttons: a percentage
 // (iconScale) or pixels (iconSizePx). One row for both units, so the form
 // doesn't shift when they change.
@@ -31,6 +29,8 @@ RowLayout {
     }
 
     spacing: Kirigami.Units.smallSpacing
+    // Narrows with the form: the slider gives way.
+    Layout.fillWidth: true
 
     // No stepSize: with it the style draws a tick per step.
     Slider {

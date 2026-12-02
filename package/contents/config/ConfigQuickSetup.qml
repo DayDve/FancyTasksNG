@@ -61,14 +61,15 @@ ConfigPage {
 
         ConfigTab {
             ConfigPanel {
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 // --- Task buttons ---
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Display")
                 }
-                RowLayout {
-                    spacing: Kirigami.Units.largeSpacing
+                WrapRow {
                     PreviewCard {
                         implicitWidth: Kirigami.Units.gridUnit * 13
                         cfgPage: quickPage
@@ -89,8 +90,7 @@ ConfigPage {
 
                 Item { height: Kirigami.Units.smallSpacing }
 
-                RowLayout {
-                    spacing: Kirigami.Units.smallSpacing
+                WrapRow {
                     Label {
                         text: Wrappers.i18n("Icon size:")
                     }
@@ -100,8 +100,7 @@ ConfigPage {
                         sliderWidth: Kirigami.Units.gridUnit * 10
                     }
                 }
-                RowLayout {
-                    spacing: Kirigami.Units.gridUnit
+                WrapRow {
                     RowLayout {
                         CheckBox {
                             id: taskHoverEffect
@@ -129,7 +128,7 @@ ConfigPage {
                         }
                     }
                 }
-                RowLayout {
+                WrapRow {
                     SectionLink {
                         cfgPage: quickPage
                         section: "ConfigLayout.qml"
@@ -146,14 +145,15 @@ ConfigPage {
             }
 
             ConfigPanel {
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 // --- Indicators and signals ---
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary
                     text: Wrappers.i18n("Window Indicators")
                 }
-                RowLayout {
-                    spacing: Kirigami.Units.largeSpacing
+                WrapRow {
                     PreviewCard {
                         cfgPage: quickPage
                         classicTasks: 1
@@ -185,8 +185,7 @@ ConfigPage {
                         onClicked: quickPage.cfg_indicatorsEnabled = false
                     }
                 }
-                RowLayout {
-                    spacing: Kirigami.Units.gridUnit
+                WrapRow {
                     RowLayout {
                         CheckBox {
                             id: useBorders
@@ -225,6 +224,8 @@ ConfigPage {
             // --- Mouse and keyboard, side by side and of one height; one
             // under the other in a narrow window ---
             GridLayout {
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.fillWidth: true
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 40
                 Layout.alignment: Qt.AlignHCenter
@@ -343,12 +344,24 @@ ConfigPage {
                 }
             }
 
-            // --- Signals, grouping and tooltips, side by side ---
-            RowLayout {
+            // --- Signals, grouping and tooltips: side by side as many as
+            // fit, the rest below ---
+            GridLayout {
+                id: smallPanels
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.fillWidth: true
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 40
                 Layout.alignment: Qt.AlignHCenter
-                spacing: Kirigami.Units.largeSpacing
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
+                columns: {
+                    let widest = 0;
+                    for (const panel of smallPanels.children)
+                        widest = Math.max(widest, panel.implicitWidth);
+                    const fit = Math.floor((smallPanels.width + columnSpacing) / (widest + columnSpacing));
+                    return Math.max(1, Math.min(smallPanels.children.length, fit));
+                }
 
                 ConfigPanel {
                     Layout.alignment: Qt.AlignTop
