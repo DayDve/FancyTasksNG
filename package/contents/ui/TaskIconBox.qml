@@ -109,7 +109,7 @@ Item {
         const model = iconBox.taskItem.model;
         if (model.IsLauncher || model.IsActive || model.IsDemandingAttention || model.IsStartup)
             return 1;
-        const dimmed = model.IsMinimized ? iconBox.config.iconMinimized === 1 : iconBox.config.iconInactive === 1;
+        const dimmed = model.IsMinimized ? iconBox.config.iconMinimized : iconBox.config.iconInactive;
         return dimmed ? 0.5 : 1;
     }
 

@@ -314,7 +314,7 @@
       <label>Display progress: 0:Disabled, 1:Fill L-R, 2:Fill B-T, 3:Top, 4:Bottom, 5:Left, 6:Right, 7:Ring around the notification count</label>
       <default>1</default>
     </entry>
-    <entry name="indicatorProgressColor" type="String">
+    <entry name="indicatorProgressColor" type="Color">
       <label>Set a custom color for the task button.</label>
       <default>#00FF00</default>
     </entry>
@@ -435,9 +435,9 @@
       <label>Make the icon the plasma accent color.</label>
       <default>true</default>
     </entry>
-    <entry name="indicatorCustomColor" type="String">
+    <entry name="indicatorCustomColor" type="Color">
       <label>Set the indicator to a custom color.</label>
-      <default>white</default>
+      <default>#ffffff</default>
     </entry>
     <entry name="useBorders" type="Bool">
       <label>Enable plasma borders.</label>
@@ -459,7 +459,7 @@
       <label>Make the task button use the icon's dominant color</label>
       <default>true</default>
     </entry>
-    <entry name="buttonColorizeCustom" type="String">
+    <entry name="buttonColorizeCustom" type="Color">
       <label>Set a custom color for the task button.</label>
       <default>#FFFFFF</default>
     </entry>
@@ -528,17 +528,13 @@
       <label>A task demanding attention's button background in a custom color.</label>
       <default>#ff9800</default>
     </entry>
-    <entry name="iconInactive" type="Int">
-      <label>An inactive task's icon: 0 = as it is, 1 = dimmed.</label>
-      <default>0</default>
-      <min>0</min>
-      <max>1</max>
+    <entry name="iconInactive" type="Bool">
+      <label>Dim an inactive task's icon.</label>
+      <default>false</default>
     </entry>
-    <entry name="iconMinimized" type="Int">
-      <label>A minimized task's icon: 0 = as it is, 1 = dimmed.</label>
-      <default>1</default>
-      <min>0</min>
-      <max>1</max>
+    <entry name="iconMinimized" type="Bool">
+      <label>Dim a minimized task's icon.</label>
+      <default>true</default>
     </entry>
     <entry name="titleActiveBold" type="Bool">
       <label>Classic panel: the active task's title is bold.</label>
@@ -560,7 +556,7 @@
       <label>Enable background under clipped icons</label>
       <default>false</default>
     </entry>
-    <entry name="clipIconBackgroundColor" type="String">
+    <entry name="clipIconBackgroundColor" type="Color">
       <label>Color of the icon background card</label>
       <default>#000000</default>
     </entry>
@@ -763,7 +759,7 @@
       <label>Color of a stylized icon: 0 the theme's text color, 1 the accent, 2 the custom color, 3 the icon's dominant color, 4 its average color.</label>
       <default>0</default>
     </entry>
-    <entry name="iconColorizationColor" type="String">
+    <entry name="iconColorizationColor" type="Color">
       <label>Custom color of stylized icons.</label>
       <default>#ffffff</default>
     </entry>
@@ -771,7 +767,7 @@
       <label>Highlight of stylized icons under the cursor: 0 none, 1 the icon's original colors, 2 the accent, 3 the custom color, 4 the icon's dominant color, 5 its average color.</label>
       <default>1</default>
     </entry>
-    <entry name="iconHoverHighlightColor" type="String">
+    <entry name="iconHoverHighlightColor" type="Color">
       <label>Custom color of the hover highlight of stylized icons.</label>
       <default>#ffffff</default>
     </entry>

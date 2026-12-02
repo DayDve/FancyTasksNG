@@ -211,10 +211,10 @@ Kirigami.Page {
     property int cfg_backgroundAttentionDefault: 1
     property string cfg_backgroundAttentionColor: "#ff9800"
     property string cfg_backgroundAttentionColorDefault: "#ff9800"
-    property int cfg_iconInactive: 0
-    property int cfg_iconInactiveDefault: 0
-    property int cfg_iconMinimized: 1
-    property int cfg_iconMinimizedDefault: 1
+    property bool cfg_iconInactive: false
+    property bool cfg_iconInactiveDefault: false
+    property bool cfg_iconMinimized: true
+    property bool cfg_iconMinimizedDefault: true
     property bool cfg_titleActiveBold: true
     property bool cfg_titleActiveBoldDefault: true
     property bool cfg_titleMinimizedDimmed: true
@@ -301,7 +301,7 @@ Kirigami.Page {
     property bool cfg_indicatorAccentColor: false
     property bool cfg_indicatorAccentColorDefault: true
     property string cfg_indicatorCustomColor: ""
-    property string cfg_indicatorCustomColorDefault: "white"
+    property string cfg_indicatorCustomColorDefault: "#ffffff"
     property bool cfg_indicatorOverride: false
     property bool cfg_indicatorOverrideDefault: false
     property bool cfg_iconScaleFromEdge: false

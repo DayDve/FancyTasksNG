@@ -188,15 +188,15 @@ ConfigPage {
                         Layout.fillWidth: true
                         Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Dim the icon of an inactive task")
-                        checked: stylePage.cfg_iconInactive === 1
-                        onToggled: stylePage.cfg_iconInactive = checked ? 1 : 0
+                        checked: stylePage.cfg_iconInactive
+                        onToggled: stylePage.cfg_iconInactive = checked
                     }
                     CheckBox {
                         Layout.fillWidth: true
                         Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Dim the icon of a minimized task")
-                        checked: stylePage.cfg_iconMinimized === 1
-                        onToggled: stylePage.cfg_iconMinimized = checked ? 1 : 0
+                        checked: stylePage.cfg_iconMinimized
+                        onToggled: stylePage.cfg_iconMinimized = checked
                     }
                     // Moved here from App Signals › Attention request.
                     RowLayout {
