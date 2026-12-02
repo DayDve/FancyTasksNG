@@ -96,14 +96,18 @@ ConfigPage {
                     }
                     CheckBox {
                         id: clipIconToShape
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Clip icons to a custom shape")
                         checked: stylePage.cfg_clipIconToShape
                         onToggled: stylePage.cfg_clipIconToShape = checked
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing
                         RowLayout {
                             id: iconClipRadius
+                            Layout.fillWidth: true
                             enabled: clipIconToShape.checked
                             spacing: Kirigami.Units.smallSpacing
                             Label {
@@ -135,8 +139,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: clipIconBackgroundEnabled
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: clipIconToShape.checked
                             text: Wrappers.i18n("Show background under clipped icons")
                             checked: stylePage.cfg_clipIconBackgroundEnabled
@@ -175,9 +182,11 @@ ConfigPage {
                         }
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing
                         RowLayout {
                             id: clipBackgroundOpacity
+                            Layout.fillWidth: true
                             enabled: iconTab.clipBackgroundOn
                             spacing: Kirigami.Units.smallSpacing
                             Label {
@@ -213,19 +222,26 @@ ConfigPage {
                     // Dimmed: half opaque; the button under the cursor shows
                     // it as it is.
                     CheckBox {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Dim the icon of an inactive task")
                         checked: stylePage.cfg_iconInactive === 1
                         onToggled: stylePage.cfg_iconInactive = checked ? 1 : 0
                     }
                     CheckBox {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
                         text: Wrappers.i18n("Dim the icon of a minimized task")
                         checked: stylePage.cfg_iconMinimized === 1
                         onToggled: stylePage.cfg_iconMinimized = checked ? 1 : 0
                     }
                     // Moved here from App Signals › Attention request.
                     RowLayout {
+                        Layout.fillWidth: true
                         CheckBox {
                             id: animateAttentionStatus
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             enabled: stylePage.iconsOnly
                             text: Wrappers.i18n("Animate task icon when a window wants attention")
                             checked: stylePage.cfg_animateAttentionStatus
@@ -316,11 +332,15 @@ ConfigPage {
                             }
                         }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Bold title of the active task")
                             checked: stylePage.cfg_titleActiveBold
                             onToggled: stylePage.cfg_titleActiveBold = checked
                         }
                         CheckBox {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             text: Wrappers.i18n("Dim the title of a minimized task")
                             checked: stylePage.cfg_titleMinimizedDimmed
                             onToggled: stylePage.cfg_titleMinimizedDimmed = checked
@@ -367,8 +387,7 @@ ConfigPage {
                             info: Wrappers.i18n("The brightness of the background in each state comes from the Plasma theme.")
                         }
                     }
-                    RowLayout {
-                        spacing: Kirigami.Units.largeSpacing
+                    WrapRow {
                         // Level with the middle of the sample panel, not of
                         // the panel and the names under it.
                         RowLayout {
@@ -378,7 +397,6 @@ ConfigPage {
                                 text: Wrappers.i18nc("A ready-made set of the button backgrounds", "Scheme:")
                             }
                             ComboBox {
-                                Layout.minimumWidth: Kirigami.Units.gridUnit * 12
                                 model: [
                                     Wrappers.i18nc("Background scheme", "Standard"),
                                     Wrappers.i18nc("Background scheme: each button's background in its own icon's color", "Adaptive"),
@@ -421,14 +439,23 @@ ConfigPage {
                             // color" for attention (it has its own color).
                             readonly property var modes: stateRow.modelData.noIconColor ? [0, 1, 3] : [0, 1, 2, 3]
                             readonly property int mode: stylePage["cfg_" + stateRow.modelData.key]
+                            Layout.fillWidth: true
                             spacing: Kirigami.Units.largeSpacing
+                            // In a narrow window the name wraps and the list
+                            // narrows, instead of sticking out of the panel.
                             Label {
                                 Layout.preferredWidth: Kirigami.Units.gridUnit * 9
+                                Layout.minimumWidth: Kirigami.Units.gridUnit * 4
+                                Layout.fillWidth: true
+                                Layout.maximumWidth: Kirigami.Units.gridUnit * 9
                                 text: stateRow.modelData.text
-                                elide: Text.ElideRight
+                                wrapMode: Text.Wrap
                             }
                             ComboBox {
-                                Layout.minimumWidth: Kirigami.Units.gridUnit * 10
+                                Layout.minimumWidth: Kirigami.Units.gridUnit * 6
+                                Layout.preferredWidth: Math.max(implicitWidth, Kirigami.Units.gridUnit * 10)
+                                Layout.fillWidth: true
+                                Layout.maximumWidth: Layout.preferredWidth
                                 model: stateRow.modes.map(m => [
                                     Wrappers.i18nc("A button's background", "None"),
                                     Wrappers.i18nc("A button's background", "Standard"),
@@ -481,6 +508,7 @@ ConfigPage {
                 implicitHeight: Math.max(sensitivitySlider.implicitHeight, sensitivityReset.implicitHeight)
             }
             RowLayout {
+                Layout.fillWidth: true
                 visible: stylePage.cfg_iconStylization === 1
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
@@ -504,6 +532,7 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 visible: stylePage.cfg_iconStylization === 2
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
@@ -525,6 +554,7 @@ ConfigPage {
                 }
             }
             RowLayout {
+                Layout.fillWidth: true
                 visible: stylePage.cfg_iconStylization === 3
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
@@ -545,55 +575,59 @@ ConfigPage {
                     valueShown: false
                 }
             }
-            RowLayout {
+            WrapRow {
                 enabled: stylePage.cfg_iconStylization > 0
-                spacing: Kirigami.Units.smallSpacing
                 Label {
                     text: Wrappers.i18n("Colorization:")
                 }
-                ComboBox {
-                    id: iconColorization
-                    model: [
-                        Wrappers.i18n("Theme text color"),
-                        Wrappers.i18n("Plasma accent color"),
-                        Wrappers.i18n("Custom color"),
-                        Wrappers.i18n("Dominant icon color"),
-                        Wrappers.i18n("Average icon color")
-                    ]
-                    currentIndex: stylePage.cfg_iconColorization
-                    onActivated: (index) => stylePage.cfg_iconColorization = index
-                }
-                ConfigColorButton {
-                    enabled: stylePage.cfg_iconColorization === 2
-                    Layout.maximumHeight: iconColorization.height
-                    value: stylePage.cfg_iconColorizationColor
-                    onEdited: (picked) => stylePage.cfg_iconColorizationColor = picked
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    ComboBox {
+                        id: iconColorization
+                        model: [
+                            Wrappers.i18n("Theme text color"),
+                            Wrappers.i18n("Plasma accent color"),
+                            Wrappers.i18n("Custom color"),
+                            Wrappers.i18n("Dominant icon color"),
+                            Wrappers.i18n("Average icon color")
+                        ]
+                        currentIndex: stylePage.cfg_iconColorization
+                        onActivated: (index) => stylePage.cfg_iconColorization = index
+                    }
+                    ConfigColorButton {
+                        enabled: stylePage.cfg_iconColorization === 2
+                        Layout.maximumHeight: iconColorization.height
+                        value: stylePage.cfg_iconColorizationColor
+                        onEdited: (picked) => stylePage.cfg_iconColorizationColor = picked
+                    }
                 }
             }
-            RowLayout {
+            WrapRow {
                 enabled: stylePage.cfg_iconStylization > 0
-                spacing: Kirigami.Units.smallSpacing
                 Label {
                     text: Wrappers.i18n("Hover highlight:")
                 }
-                ComboBox {
-                    id: iconHoverHighlight
-                    model: [
-                        Wrappers.i18nc("No hover highlight", "None"),
-                        Wrappers.i18n("Original icon colors"),
-                        Wrappers.i18n("Plasma accent color"),
-                        Wrappers.i18n("Custom color"),
-                        Wrappers.i18n("Dominant icon color"),
-                        Wrappers.i18n("Average icon color")
-                    ]
-                    currentIndex: stylePage.cfg_iconHoverHighlight
-                    onActivated: (index) => stylePage.cfg_iconHoverHighlight = index
-                }
-                ConfigColorButton {
-                    enabled: stylePage.cfg_iconHoverHighlight === 3
-                    Layout.maximumHeight: iconHoverHighlight.height
-                    value: stylePage.cfg_iconHoverHighlightColor
-                    onEdited: (picked) => stylePage.cfg_iconHoverHighlightColor = picked
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    ComboBox {
+                        id: iconHoverHighlight
+                        model: [
+                            Wrappers.i18nc("No hover highlight", "None"),
+                            Wrappers.i18n("Original icon colors"),
+                            Wrappers.i18n("Plasma accent color"),
+                            Wrappers.i18n("Custom color"),
+                            Wrappers.i18n("Dominant icon color"),
+                            Wrappers.i18n("Average icon color")
+                        ]
+                        currentIndex: stylePage.cfg_iconHoverHighlight
+                        onActivated: (index) => stylePage.cfg_iconHoverHighlight = index
+                    }
+                    ConfigColorButton {
+                        enabled: stylePage.cfg_iconHoverHighlight === 3
+                        Layout.maximumHeight: iconHoverHighlight.height
+                        value: stylePage.cfg_iconHoverHighlightColor
+                        onEdited: (picked) => stylePage.cfg_iconHoverHighlightColor = picked
+                    }
                 }
             }
             // Outline and Lines color the active task's drawing with the
@@ -604,8 +638,11 @@ ConfigPage {
             // Greyed out with no (i): what turns it off, Colorization, is
             // right above it.
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: activeInColor
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: stylePage.cfg_iconStylization > 0 && !stylizationTab.ownColors
                     text: Wrappers.i18n("Active task in color")
                     checked: stylePage.cfg_iconActiveInColor
@@ -650,7 +687,8 @@ ConfigPage {
                     }
                     ComboBox {
                         Layout.fillWidth: true
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 14
+                        Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+                        Layout.minimumWidth: Kirigami.Units.gridUnit * 6
                         model: [Wrappers.i18nc("Hover effect", "No effect"), Wrappers.i18nc("Hover effect", "Simple zoom"), Wrappers.i18nc("Hover effect", "Parabola")]
                         currentIndex: stylePage.cfg_taskHoverEffect ? 1 + stylePage.cfg_taskHoverEffectStyle : 0
                         onActivated: (index) => {
@@ -730,8 +768,11 @@ ConfigPage {
             Item { height: Kirigami.Units.largeSpacing }
 
             RowLayout {
+                Layout.fillWidth: true
                 CheckBox {
                     id: cursorGlow
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: stylePage.iconsOnly
                     text: Wrappers.i18n("Glow following the cursor over task buttons")
                     checked: stylePage.cfg_cursorGlow

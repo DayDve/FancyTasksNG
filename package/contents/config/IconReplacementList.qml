@@ -158,8 +158,8 @@ ColumnLayout {
         iconDialog.open();
     }
 
-    RowLayout {
-        Layout.fillWidth: true
+    // The buttons go on to a next line when the row is too narrow.
+    WrapRow {
         Layout.maximumWidth: Kirigami.Units.gridUnit * 40
         Layout.alignment: Qt.AlignHCenter
         Button {
@@ -170,7 +170,6 @@ ColumnLayout {
                 appSearch.open();
             }
         }
-        Item { Layout.fillWidth: true }
         Button {
             icon.name: "document-import"
             text: Wrappers.i18nc("Import icon replacements", "Import…")
@@ -328,11 +327,18 @@ ColumnLayout {
 
     // Pinned and running side by side, the others below them, each on a
     // panel of its own (as on Quick Setup); an empty group isn't shown.
-    RowLayout {
+    // One under the other when the two don't fit side by side.
+    GridLayout {
+        id: sideGroups
         Layout.fillWidth: true
         Layout.maximumWidth: Kirigami.Units.gridUnit * 40
         Layout.alignment: Qt.AlignHCenter
-        spacing: Kirigami.Units.largeSpacing
+        columns: {
+            const shown = sideGroups.children.filter(group => group.visible);
+            return shown.length > 1 && sideGroups.width >= shown[0].implicitWidth + shown[1].implicitWidth + columnSpacing ? 2 : 1;
+        }
+        columnSpacing: Kirigami.Units.largeSpacing
+        rowSpacing: Kirigami.Units.largeSpacing
         Group {
             section: "pinned"
             title: Wrappers.i18nc("Icon replacements group", "Pinned")
