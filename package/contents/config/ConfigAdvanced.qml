@@ -264,7 +264,6 @@ ConfigPage {
         ConfigTaskStyle: Wrappers.i18nc("Short section name in the settings sidebar", "Task Styling"),
         ConfigWindowIndicators: Wrappers.i18nc("Short section name in the settings sidebar", "Window Indicators"),
         ConfigAppSignals: Wrappers.i18nc("Short section name in the settings sidebar", "App Signals"),
-        ConfigTaskList: Wrappers.i18nc("Short section name in the settings sidebar", "Task List"),
         ConfigTaskActions: Wrappers.i18nc("Short section name in the settings sidebar", "Task Actions"),
         ConfigTooltips: Wrappers.i18nc("Short section name in the settings sidebar", "Task Tooltips"),
         ConfigContextMenu: Wrappers.i18nc("Short section name in the settings sidebar", "Context Menu"),

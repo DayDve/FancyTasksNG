@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-03 12:04+0200\n"
+"POT-Creation-Date: 2026-12-03 21:00+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -169,11 +169,6 @@ msgstr ""
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
 msgctxt "Short section name in the settings sidebar"
 msgid "App Signals"
-msgstr ""
-
-#: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
-msgctxt "Short section name in the settings sidebar"
-msgid "Task List"
 msgstr ""
 
 #: package/contents/config/ConfigAdvanced.qml package/contents/config/config.qml
@@ -376,7 +371,7 @@ msgstr ""
 msgid "Style:"
 msgstr ""
 
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskList.qml
+#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgctxt "State"
 msgid "Disabled"
 msgstr ""
@@ -612,7 +607,7 @@ msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
 msgctxt "A settings section's description"
-msgid "Settings for the size and placement of the task buttons."
+msgid "Settings for the size and placement of the task buttons, and for filtering, grouping and sorting the tasks."
 msgstr ""
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigTaskStyle.qml
@@ -816,6 +811,114 @@ msgstr "Direita"
 msgid "Only when the widget is on the desktop, not on a panel."
 msgstr ""
 
+#: package/contents/config/ConfigLayout.qml
+msgid "Filters"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Show only tasks:"
+msgstr "Exibir apenas tarefas:"
+
+#: package/contents/config/ConfigLayout.qml
+msgid "From current screen"
+msgstr "No monitor atual"
+
+#: package/contents/config/ConfigLayout.qml
+msgid "From current desktop"
+msgstr "Na área de trabalho atual"
+
+#: package/contents/config/ConfigLayout.qml
+msgid "From current activity"
+msgstr "Na atividade atual"
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Invert selected filters"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Hide matching tasks instead of showing them."
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "In any state"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Only minimized"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Only not minimized"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
+msgid "Grouping"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Grouping of tasks:"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Place windows of one application side-by-side"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Combine into one button by application name"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Show window count"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "The number of windows in brackets at the right edge of a group's button. The title is shortened before it."
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Only in the classic mode, with windows combined into one button."
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Sorting"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Sort tasks:"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Manually"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Alphabetically"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "By desktop"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "By activity"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "By horizontal window position"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Keep launchers separate"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Pinned apps always come first"
+msgstr ""
+
+#: package/contents/config/ConfigLayout.qml
+msgid "Only for manual sorting."
+msgstr ""
+
 #: package/contents/config/ConfigPage.qml
 msgid "Links"
 msgstr ""
@@ -997,6 +1100,36 @@ msgstr ""
 msgid "Task Styling"
 msgstr ""
 
+#: package/contents/config/ConfigQuickSetup.qml
+msgctxt "App signals: turns them all on"
+msgid "Enable"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Grouping of tasks"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Windows side by side"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Combined into one button"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgctxt "Quick Setup group"
+msgid "Tooltips"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "With window thumbnails"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml
+msgid "Without window thumbnails"
+msgstr ""
+
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
 msgid "Window Indicators"
 msgstr ""
@@ -1068,44 +1201,6 @@ msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgid "Keyboard Actions"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgctxt "App signals: turns them all on"
-msgid "Enable"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Grouping of tasks"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Windows side by side"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Combined into one button"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskList.qml
-msgid "Task List"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgctxt "Quick Setup group"
-msgid "Tooltips"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Off"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "Without window thumbnails"
-msgstr ""
-
-#: package/contents/config/ConfigQuickSetup.qml
-msgid "With window thumbnails"
 msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
@@ -1292,119 +1387,6 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskActions.qml
 msgid "Letter Jump has no shortcut. Set one in System Settings."
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgctxt "A settings section's description"
-msgid "Settings for filtering, sorting and grouping the tasks."
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Filters"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Show only tasks:"
-msgstr "Exibir apenas tarefas:"
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "From current screen"
-msgstr "No monitor atual"
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "From current desktop"
-msgstr "Na área de trabalho atual"
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "From current activity"
-msgstr "Na atividade atual"
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Invert selected filters"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Hide matching tasks instead of showing them."
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "In any state"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Only minimized"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Only not minimized"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Grouping"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Grouping of tasks:"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Place windows of one application side-by-side"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Combine into one button by application name"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Show window count"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "The number of windows in brackets at the right edge of a group's button. The title is shortened before it."
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Only in the classic mode, with windows combined into one button."
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Sorting"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Sort tasks:"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Manually"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Alphabetically"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "By desktop"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "By activity"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "By horizontal window position"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Keep launchers separate"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Pinned apps always come first"
-msgstr ""
-
-#: package/contents/config/ConfigTaskList.qml
-msgid "Only for manual sorting."
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml

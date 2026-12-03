@@ -260,9 +260,10 @@ ConfigPage {
                     Item { Layout.fillHeight: true }
                     SectionLink {
                         cfgPage: quickPage
-                        section: "ConfigTaskList.qml"
-                        icon.name: "view-list-details"
-                        text: Wrappers.i18n("Task List")
+                        section: "ConfigLayout.qml"
+                        tab: 3
+                        icon.name: "object-group"
+                        text: Wrappers.i18n("Grouping")
                     }
                 }
 
