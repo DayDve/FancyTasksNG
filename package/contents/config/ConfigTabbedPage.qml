@@ -112,20 +112,79 @@ ColumnLayout {
             readonly property ConfigTab tab: tabColumn.children[index] as ConfigTab
             text: tab ? tab.title : ""
             icon.name: tab ? tab.iconName : ""
+            // Icons only: the title shows on hover.
+            tooltip: tabBar.iconsOnly ? text : ""
             checked: tabbedPage.currentTab === index
             onTriggered: tabbedPage.currentTab = index
         }
     }
 
+    FontMetrics {
+        id: tabFontMetrics
+        font: Kirigami.Theme.defaultFont
+    }
+
     Kirigami.NavigationTabBar {
+        id: tabBar
         Layout.fillWidth: true
         visible: tabActions.count > 1
         maximumContentWidth: Kirigami.Units.gridUnit * 8 * Math.max(tabActions.count, 3)
+        // The tabs come once the tab button is set below, so they're made
+        // only once: replacing made ones unchecks them all.
+        property bool _buttonSet: false
         actions: {
+            if (!_buttonSet)
+                return [];
             const list = [];
             for (let i = 0; i < tabActions.count; ++i)
                 list.push(tabActions.objectAt(i));
             return list;
+        }
+
+        // The narrowest a tab can be with no word of its title broken:
+        // the longest word, plus the button's padding and insets.
+        function minimumTabWidth(title: string): real {
+            let widest = 0;
+            for (const word of title.split(/\s+/))
+                widest = Math.max(widest, tabFontMetrics.advanceWidth(word));
+            return Math.ceil(widest) + Kirigami.Units.smallSpacing * 4 + 2;
+        }
+        readonly property real minimumTitlesWidth: {
+            let sum = 0;
+            for (let i = 0; i < tabActions.count; ++i) {
+                const action = tabActions.objectAt(i) as Kirigami.Action;
+                sum += action ? minimumTabWidth(action.text) : 0;
+            }
+            return sum;
+        }
+        // No room for whole words even with each tab at its narrowest.
+        readonly property bool iconsOnly: contentItem.width > 0 && minimumTitlesWidth > contentItem.width
+
+        // Equal tabs when the titles fit; when they don't, a tab with a
+        // long word takes the room it needs from the others, so no word is
+        // split across lines. Only where Kirigami lets the tab button be
+        // replaced (since 6.23); elsewhere the tabs stay equal.
+        Component.onCompleted: {
+            if ("delegate" in tabBar)
+                tabBar.delegate = tabButtonComponent;
+            _buttonSet = true;
+        }
+    }
+
+    Component {
+        id: tabButtonComponent
+        Kirigami.NavigationTabButton {
+            required property QQC2.Action modelData
+            parent: tabBar.contentItem
+            action: modelData
+            // As Kirigami's own: a tab set by its action stays checkable.
+            onActionChanged: action.checkable = true
+            display: tabBar.iconsOnly ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextUnderIcon
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.preferredWidth: tabBar.buttonWidth
+            Layout.minimumWidth: tabBar.iconsOnly ? 0 : tabBar.minimumTabWidth(text)
+            Layout.maximumWidth: Math.max(tabBar.buttonWidth, Layout.minimumWidth)
         }
     }
 
