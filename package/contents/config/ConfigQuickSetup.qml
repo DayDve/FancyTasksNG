@@ -105,7 +105,7 @@ ConfigPage {
                         CheckBox {
                             id: taskHoverEffect
                             enabled: quickPage.iconsOnly
-                            text: Wrappers.i18n("Icon hover effects")
+                            text: Wrappers.i18n("Zoom the icon under the cursor")
                             checked: quickPage.cfg_taskHoverEffect
                             onToggled: quickPage.cfg_taskHoverEffect = checked
                         }
@@ -125,6 +125,22 @@ ConfigPage {
                         ConfigHint {
                             target: fill
                             reason: Wrappers.i18n("Only when the widget is on a panel.")
+                        }
+                    }
+                    // As on Windows 11: the buttons in the middle of the panel
+                    // (Task Layout › Placement › Alignment).
+                    RowLayout {
+                        CheckBox {
+                            id: centerIcons
+                            enabled: fill.enabled && fill.checked && quickPage.iconsOnly
+                            text: Wrappers.i18n("Center the icons on the panel")
+                            checked: quickPage.cfg_fillAlignment === 1
+                            onToggled: quickPage.cfg_fillAlignment = checked ? 1 : 0
+                        }
+                        ConfigHint {
+                            target: centerIcons
+                            reason: !fill.enabled ? Wrappers.i18n("Only when the widget is on a panel.")
+                                : !quickPage.iconsOnly ? Wrappers.i18n("Only in the icons-only mode.") : ""
                         }
                     }
                     RowLayout {

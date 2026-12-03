@@ -249,18 +249,13 @@ ConfigPage {
 
             RowLayout {
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                RowLayout {
+                // As on Windows 11: the buttons in the middle of the panel.
+                CheckBox {
                     id: fillAlignment
                     enabled: fill.enabled && fill.checked && layoutPage.cfg_iconOnly === 1
-                    Label {
-                        text: Wrappers.i18n("Alignment:")
-                    }
-                    ComboBox {
-                        Layout.fillWidth: true
-                        model: [Wrappers.i18n("Edge"), Wrappers.i18n("Center")]
-                        currentIndex: layoutPage.cfg_fillAlignment
-                        onActivated: (index) => layoutPage.cfg_fillAlignment = index
-                    }
+                    text: Wrappers.i18n("Center the icons on the panel")
+                    checked: layoutPage.cfg_fillAlignment === 1
+                    onToggled: layoutPage.cfg_fillAlignment = checked ? 1 : 0
                 }
                 ConfigHint {
                     target: fillAlignment
