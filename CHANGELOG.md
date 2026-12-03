@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Window Indicators as One Type with Presets:** Indicators are one per window, in the group's window order, and the Line and Dashes styles became presets of their sizes, with a new Dots one; changing a size by hand makes it Custom. A line now marks the active window, with the other windows as indicators beside it on their side (at most 4 in all); with more windows a "+" stands in for the outermost one on the side with more hidden windows. The active window's indicator can have a color of its own. The old style is carried over.
+- **Icon in the Tooltip of a Pinned App:** The tooltip of a pinned app that isn't running shows the button's icon (an icon replacement too) left of the app's name and description, as a window's tooltip without thumbnails does.
 - **Icon Brightening on Hover:** The icon under the cursor no longer jumps to a brighter look. Task Styling › Effects can make it brighten smoothly instead.
 - **Percentages with a Slider:** Every setting in percent (thumbnail height, indicator roundness, inactive indicator opacity, audio mark size, progress opacity) has a slider next to its number.
 - **Settings in a Narrow Window:** In a narrow settings window nothing sticks out of its panel any more: long checkbox labels wrap, a label and its field, or two fields of a row, go one under the other, and panels that stand side by side go one under the other.

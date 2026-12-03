@@ -203,12 +203,15 @@ Loader {
     component AppTitleRow: Row {
         id: titleRow
         required property int maximumWidth
-        opacity: 0.8
+        // Next to the icon, as a window's title without thumbnails: in the
+        // plain text style.
+        property bool plain: false
+        opacity: plain ? 1 : 0.8
         spacing: Kirigami.Units.smallSpacing
 
         PlasmaComponents3.Label {
             text: toolTipDelegate.calculatedAppName
-            font.bold: true
+            font.bold: !titleRow.plain
             elide: Text.ElideRight
             width: Math.min(implicitWidth, titleRow.maximumWidth - (titleBadge.visible ? titleBadge.width + titleRow.spacing : 0) - Kirigami.Units.gridUnit)
         }
@@ -235,7 +238,7 @@ Loader {
             // window's tooltip has around its own content.
             readonly property int padding: toolTipDelegate.isWin ? 0 : Kirigami.Units.mediumSpacing
             implicitWidth: singleLayout.implicitWidth + padding * 2
-            implicitHeight: singleLayout.implicitHeight + padding * 2
+            implicitHeight: Math.max(singleLayout.implicitHeight, launcherIcon.visible ? launcherIcon.height : 0) + padding * 2
 
             property bool isHovered: singleHover.hovered || singleDrop.containsDrag
 
@@ -248,28 +251,51 @@ Loader {
                 anchors.fill: parent
             }
 
+            // A launcher shows the button's icon (an icon replacement too)
+            // at the left, in the middle of the tooltip's height; its name is
+            // in the middle of the tooltip's width, its description beside
+            // the icon.
+            Kirigami.Icon {
+                id: launcherIcon
+                // The width the icon takes from the text beside it. The gap to
+                // the text is as wide as the one to the tooltip's edge: the
+                // padding plus the tooltip frame's own margin (a small spacing).
+                readonly property int reserved: visible ? Kirigami.Units.iconSizes.medium + singleRoot.padding + Kirigami.Units.smallSpacing : 0
+                x: singleRoot.padding
+                anchors.verticalCenter: parent.verticalCenter
+                width: Kirigami.Units.iconSizes.medium
+                height: Kirigami.Units.iconSizes.medium
+                source: toolTipDelegate.icon
+                visible: !toolTipDelegate.isWin
+            }
+
             ColumnLayout {
                 id: singleLayout
                 x: singleRoot.padding
                 y: singleRoot.padding
-                spacing: Kirigami.Units.smallSpacing
+                spacing: toolTipDelegate.isWin ? Kirigami.Units.smallSpacing : 0
 
                 AppTitleRow {
+                    plain: !toolTipDelegate.isWin
                     Layout.alignment: Qt.AlignHCenter
+                    // Clear of the icon on both sides, so it stays in the middle.
+                    Layout.leftMargin: launcherIcon.reserved
+                    Layout.rightMargin: launcherIcon.reserved
                     visible: toolTipDelegate.calculatedAppName.length > 0 && (!toolTipDelegate.isWin || toolTipDelegate.showThumbnails)
-                    maximumWidth: toolTipDelegate.tooltipInstanceMaximumWidth
+                    maximumWidth: toolTipDelegate.tooltipInstanceMaximumWidth - launcherIcon.reserved * 2
                 }
 
             PlasmaComponents3.Label {
                 id: singleSubText
-                Layout.alignment: Qt.AlignHCenter
-                Layout.leftMargin: Kirigami.Units.gridUnit / 2
-                Layout.rightMargin: Kirigami.Units.gridUnit / 2
+                readonly property int sideMargin: toolTipDelegate.isWin ? Kirigami.Units.gridUnit / 2 : 0
+                Layout.alignment: toolTipDelegate.isWin ? Qt.AlignHCenter : Qt.AlignLeft
+                Layout.leftMargin: sideMargin + launcherIcon.reserved
+                Layout.rightMargin: sideMargin
                 // As wide as its longest line once wrapped, not as the
                 // widest it may be: otherwise wrapped text leaves wide
                 // margins at its sides.
                 Layout.preferredWidth: Math.ceil(subTextFit.contentWidth)
-                horizontalAlignment: Text.AlignHCenter
+                horizontalAlignment: toolTipDelegate.isWin ? Text.AlignHCenter : Text.AlignLeft
 
                 text: toolTipDelegate.generateSubText()
                 wrapMode: Text.Wrap
@@ -280,7 +306,7 @@ Loader {
                 PlasmaComponents3.Label {
                     id: subTextFit
                     visible: false
-                    width: toolTipDelegate.tooltipInstanceMaximumWidth - singleSubText.Layout.leftMargin - singleSubText.Layout.rightMargin
+                    width: toolTipDelegate.tooltipInstanceMaximumWidth - launcherIcon.reserved - singleSubText.sideMargin * 2
                     text: singleSubText.text
                     font: singleSubText.font
                     wrapMode: Text.Wrap
