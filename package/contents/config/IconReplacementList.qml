@@ -381,12 +381,6 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
 
-        // The key, for two rows that look the same.
-        HoverHandler { id: rowHover }
-        ToolTip.text: row.modelData.key
-        ToolTip.visible: rowHover.hovered
-        ToolTip.delay: Kirigami.Units.toolTipDelay
-
         // A column of its own for the running dot, so the icons stay in line.
         Item {
             implicitWidth: Kirigami.Units.smallSpacing * 2
