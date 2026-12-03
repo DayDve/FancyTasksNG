@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasksng\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-03 21:00+0200\n"
+"POT-Creation-Date: 2026-12-03 21:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -524,6 +524,11 @@ msgstr ""
 
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Appears with Shift held"
+msgstr ""
+
+#: package/contents/config/ConfigContextMenu.qml
+msgctxt "Extended items of a task's menu: turns them on"
+msgid "Enable"
 msgstr ""
 
 #: package/contents/config/ConfigContextMenu.qml package/contents/ui/ContextMenu.qml
@@ -1732,11 +1737,11 @@ msgid "Show tooltips when hovering over task buttons"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Tooltips are turned off."
+msgid "Not for pinned apps that aren't running"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Not for pinned apps that aren't running"
+msgid "The tooltip of a pinned app that isn't running has only its name and description."
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1744,15 +1749,22 @@ msgid "Hide other windows when hovering over a window in the tooltip"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Window thumbnails:"
+msgid "Tooltips are turned off."
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show window thumbnails in tooltips"
+msgctxt "Tooltips: their group of options"
+msgid "Window thumbnails"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Thumbnail aspect ratio:"
+msgctxt "Window thumbnails in tooltips: turns them on"
+msgid "Enable"
+msgstr ""
+
+#: package/contents/config/ConfigTooltips.qml
+msgctxt "Window thumbnails in tooltips"
+msgid "Aspect ratio:"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1764,15 +1776,18 @@ msgid "Match window aspect ratio"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Thumbnail height:"
+msgctxt "Window thumbnails in tooltips"
+msgid "Height:"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Media controls:"
+msgctxt "Tooltips: their group of options"
+msgid "Media controls"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show media controls"
+msgctxt "Media controls in tooltips: turns them on"
+msgid "Enable"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1780,7 +1795,8 @@ msgid "Show volume controls"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Media controls location:"
+msgctxt "Media controls in tooltips: where they are"
+msgid "Location:"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1792,7 +1808,8 @@ msgid "Under thumbnails"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show media controls in group tooltips"
+msgctxt "Media controls: shown in the tooltip of a group of windows too"
+msgid "Also in group tooltips"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml

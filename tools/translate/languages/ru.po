@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-03 21:00+0200\n"
+"POT-Creation-Date: 2026-12-03 21:30+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -528,6 +528,11 @@ msgstr "Расширенное"
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Appears with Shift held"
 msgstr "Появляется при зажатом Shift"
+
+#: package/contents/config/ConfigContextMenu.qml
+msgctxt "Extended items of a task's menu: turns them on"
+msgid "Enable"
+msgstr "Включить"
 
 #: package/contents/config/ConfigContextMenu.qml package/contents/ui/ContextMenu.qml
 msgid "Force Quit"
@@ -1745,28 +1750,35 @@ msgid "Show tooltips when hovering over task buttons"
 msgstr "Показывать всплывающие подсказки при наведении на кнопку задачи"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Tooltips are turned off."
-msgstr "Всплывающие подсказки выключены."
-
-#: package/contents/config/ConfigTooltips.qml
 msgid "Not for pinned apps that aren't running"
 msgstr "Кроме незапущенных закреплённых приложений"
+
+#: package/contents/config/ConfigTooltips.qml
+msgid "The tooltip of a pinned app that isn't running has only its name and description."
+msgstr"В подсказке незапущенного закреплённого приложения только его название и описание."
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Hide other windows when hovering over a window in the tooltip"
 msgstr "Скрывать другие окна при наведении на окно во всплывающей подсказке"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Window thumbnails:"
-msgstr "Миниатюры окон:"
+msgid "Tooltips are turned off."
+msgstr "Всплывающие подсказки выключены."
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show window thumbnails in tooltips"
-msgstr "Показывать миниатюры окон во всплывающих подсказках"
+msgctxt "Tooltips: their group of options"
+msgid "Window thumbnails"
+msgstr "Миниатюры окон"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Thumbnail aspect ratio:"
-msgstr "Пропорции миниатюр:"
+msgctxt "Window thumbnails in tooltips: turns them on"
+msgid "Enable"
+msgstr "Включить"
+
+#: package/contents/config/ConfigTooltips.qml
+msgctxt "Window thumbnails in tooltips"
+msgid "Aspect ratio:"
+msgstr "Пропорции:"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Match screen aspect ratio"
@@ -1777,23 +1789,27 @@ msgid "Match window aspect ratio"
 msgstr "Как у окна"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Thumbnail height:"
-msgstr "Высота миниатюр:"
+msgctxt "Window thumbnails in tooltips"
+msgid "Height:"
+msgstr "Высота:"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Media controls:"
-msgstr "Управление воспроизведением:"
+msgctxt "Tooltips: their group of options"
+msgid "Media controls"
+msgstr "Управление воспроизведением"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show media controls"
-msgstr "Показывать управление воспроизведением"
+msgctxt "Media controls in tooltips: turns them on"
+msgid "Enable"
+msgstr "Включить"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Show volume controls"
 msgstr "Показывать регулятор громкости"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Media controls location:"
+msgctxt "Media controls in tooltips: where they are"
+msgid "Location:"
 msgstr "Где показывать:"
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1805,8 +1821,9 @@ msgid "Under thumbnails"
 msgstr "Под миниатюрами"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "Show media controls in group tooltips"
-msgstr "Показывать управление воспроизведением в подсказке группы"
+msgctxt "Media controls: shown in the tooltip of a group of windows too"
+msgid "Also in group tooltips"
+msgstr "Также в подсказках групп"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group."
