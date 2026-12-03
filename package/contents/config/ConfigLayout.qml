@@ -37,11 +37,11 @@ ConfigPage {
             Label {
                 text: Wrappers.i18n("Display:")
             }
-            ComboBox {
-                Layout.fillWidth: true
-                model: [Wrappers.i18n("Classic panel"), Wrappers.i18n("Show icons only")]
-                currentIndex: layoutPage.cfg_iconOnly
-                onActivated: (index) => layoutPage.cfg_iconOnly = index
+            // Icons only first: the widget's main mode, as on Quick Setup.
+            ChoiceRow {
+                choices: [Wrappers.i18n("Show icons only"), Wrappers.i18n("Classic panel")]
+                currentIndex: layoutPage.cfg_iconOnly === 1 ? 0 : 1
+                onActivated: (index) => layoutPage.cfg_iconOnly = index === 0 ? 1 : 0
             }
 
             Item { height: Kirigami.Units.largeSpacing }
@@ -151,9 +151,8 @@ ConfigPage {
             Label {
                 text: Wrappers.i18n("Icon size:")
             }
-            ComboBox {
-                Layout.fillWidth: true
-                model: [Wrappers.i18n("Relative"), Wrappers.i18n("Absolute")]
+            ChoiceRow {
+                choices: [Wrappers.i18n("Relative"), Wrappers.i18n("Absolute")]
                 currentIndex: layoutPage.cfg_iconSizeOverride ? 1 : 0
                 onActivated: (index) => layoutPage.cfg_iconSizeOverride = (index === 1)
             }
@@ -268,22 +267,19 @@ ConfigPage {
 
             // Like the stock task manager: on a thick panel the buttons can
             // stack in rows (columns on a vertical panel).
-            WrapRow {
-                RowLayout {
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: layoutPage.plasmoidVertical ? Wrappers.i18n("Buttons in several columns:") : Wrappers.i18n("Buttons in several rows:")
-                    }
-                    ComboBox {
-                        id: stripesMode
-                        model: [Wrappers.i18n("Never"), Wrappers.i18n("When short of space"), Wrappers.i18n("Always")]
-                        currentIndex: layoutPage.cfg_maxStripes <= 1 ? 0 : (layoutPage.cfg_forceStripes ? 2 : 1)
-                        onActivated: (index) => {
-                            layoutPage.cfg_maxStripes = index === 0 ? 1 : Math.max(2, layoutPage.cfg_maxStripes);
-                            layoutPage.cfg_forceStripes = index === 2;
-                        }
-                    }
+            Label {
+                text: layoutPage.plasmoidVertical ? Wrappers.i18n("Buttons in several columns:") : Wrappers.i18n("Buttons in several rows:")
+            }
+            ChoiceRow {
+                id: stripesMode
+                choices: [Wrappers.i18n("Never"), Wrappers.i18n("When short of space"), Wrappers.i18n("Always")]
+                currentIndex: layoutPage.cfg_maxStripes <= 1 ? 0 : (layoutPage.cfg_forceStripes ? 2 : 1)
+                onActivated: (index) => {
+                    layoutPage.cfg_maxStripes = index === 0 ? 1 : Math.max(2, layoutPage.cfg_maxStripes);
+                    layoutPage.cfg_forceStripes = index === 2;
                 }
+            }
+            WrapRow {
                 RowLayout {
                     spacing: Kirigami.Units.smallSpacing
                     Label {

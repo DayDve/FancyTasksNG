@@ -77,11 +77,15 @@ ConfigPage {
                     Label {
                         text: Wrappers.i18n("Thumbnail aspect ratio:")
                     }
-                    ComboBox {
-                        Layout.fillWidth: true
-                        model: [Wrappers.i18n("Match screen aspect ratio"), Wrappers.i18n("Match window aspect ratio")]
-                        currentIndex: tooltipsPage.cfg_tooltipMatchWindowAspectRatio ? 1 : 0
-                        onActivated: (index) => tooltipsPage.cfg_tooltipMatchWindowAspectRatio = index === 1
+                    RadioButton {
+                        text: Wrappers.i18n("Match screen aspect ratio")
+                        checked: !tooltipsPage.cfg_tooltipMatchWindowAspectRatio
+                        onToggled: if (checked) tooltipsPage.cfg_tooltipMatchWindowAspectRatio = false
+                    }
+                    RadioButton {
+                        text: Wrappers.i18n("Match window aspect ratio")
+                        checked: tooltipsPage.cfg_tooltipMatchWindowAspectRatio
+                        onToggled: if (checked) tooltipsPage.cfg_tooltipMatchWindowAspectRatio = true
                     }
                 }
             }
@@ -144,11 +148,15 @@ ConfigPage {
                     Label {
                         text: Wrappers.i18n("Media controls location:")
                     }
-                    ComboBox {
-                        Layout.fillWidth: true
-                        model: [Wrappers.i18n("On thumbnails (Overlay)"), Wrappers.i18n("Under thumbnails")]
-                        currentIndex: tooltipsPage.cfg_mediaControlsLocation
-                        onActivated: (index) => tooltipsPage.cfg_mediaControlsLocation = index
+                    RadioButton {
+                        text: Wrappers.i18n("On thumbnails (Overlay)")
+                        checked: tooltipsPage.cfg_mediaControlsLocation === 0
+                        onToggled: if (checked) tooltipsPage.cfg_mediaControlsLocation = 0
+                    }
+                    RadioButton {
+                        text: Wrappers.i18n("Under thumbnails")
+                        checked: tooltipsPage.cfg_mediaControlsLocation === 1
+                        onToggled: if (checked) tooltipsPage.cfg_mediaControlsLocation = 1
                     }
                 }
             }
@@ -156,22 +164,19 @@ ConfigPage {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
                 Item { implicitWidth: Kirigami.Units.gridUnit }
-                WrapRow {
+                CheckBox {
                     id: groupMediaControls
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     enabled: showMediaControls.checked
-                    Label {
-                        text: Wrappers.i18n("In group tooltips:")
-                    }
-                    ComboBox {
-                        Layout.fillWidth: true
-                        model: [Wrappers.i18n("One panel below the windows"), Wrappers.i18n("Hidden")]
-                        currentIndex: tooltipsPage.cfg_groupMediaControls
-                        onActivated: (index) => tooltipsPage.cfg_groupMediaControls = index
-                    }
-                    ConfigHint {
-                        target: groupMediaControls
-                        info: Wrappers.i18n("Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group.")
-                    }
+                    text: Wrappers.i18n("Show media controls in group tooltips")
+                    // 0: one panel below the windows, 1: hidden.
+                    checked: tooltipsPage.cfg_groupMediaControls === 0
+                    onToggled: tooltipsPage.cfg_groupMediaControls = checked ? 0 : 1
+                }
+                ConfigHint {
+                    target: groupMediaControls
+                    info: Wrappers.i18n("Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group.")
                 }
             }
         }

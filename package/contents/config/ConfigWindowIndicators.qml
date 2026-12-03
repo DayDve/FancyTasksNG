@@ -74,9 +74,8 @@ ConfigPage {
                 Label {
                     text: Wrappers.i18n("Style:")
                 }
-                ComboBox {
-                    Layout.fillWidth: true
-                    model: [Wrappers.i18n("Line"), Wrappers.i18n("Dashes")]
+                ChoiceRow {
+                    choices: [Wrappers.i18n("Line"), Wrappers.i18n("Dashes")]
                     currentIndex: indicatorsPage.cfg_indicatorStyle
                     onActivated: (index) => indicatorsPage.cfg_indicatorStyle = index
                 }
@@ -442,30 +441,42 @@ ConfigPage {
             Label {
                 text: Wrappers.i18n("Colors:")
             }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Layout.fillWidth: true
-                ComboBox {
-                    id: indicatorColorCombo
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: Kirigami.Units.gridUnit * 14
-                    Layout.minimumWidth: Kirigami.Units.gridUnit * 6
-                    model: [
-                        Wrappers.i18n("Use plasma accent color"),
-                        Wrappers.i18n("Use dominant icon color"),
-                        Wrappers.i18n("Custom color")
-                    ]
-                    currentIndex: indicatorsPage.cfg_indicatorAccentColor ? 0 : (indicatorsPage.cfg_indicatorDominantColor ? 1 : 2)
-                    onActivated: (index) => {
-                        indicatorsPage.cfg_indicatorAccentColor = index === 0;
-                        indicatorsPage.cfg_indicatorDominantColor = index === 1;
-                    }
+            // The own color's button right by its choice.
+            ButtonGroup { id: indicatorColorGroup }
+            WrapRow {
+                id: indicatorColor
+                readonly property int mode: indicatorsPage.cfg_indicatorAccentColor ? 0 : (indicatorsPage.cfg_indicatorDominantColor ? 1 : 2)
+                function choose(index: int): void {
+                    indicatorsPage.cfg_indicatorAccentColor = index === 0;
+                    indicatorsPage.cfg_indicatorDominantColor = index === 1;
                 }
-                ConfigColorButton {
-                    enabled: indicatorColorCombo.currentIndex === 2
-                    Layout.maximumHeight: indicatorColorCombo.height
-                    value: indicatorsPage.cfg_indicatorCustomColor
-                    onEdited: (picked) => indicatorsPage.cfg_indicatorCustomColor = picked
+                RadioButton {
+                    ButtonGroup.group: indicatorColorGroup
+                    text: Wrappers.i18n("Use plasma accent color")
+                    checked: indicatorColor.mode === 0
+                    onToggled: if (checked) indicatorColor.choose(0)
+                }
+                RadioButton {
+                    ButtonGroup.group: indicatorColorGroup
+                    text: Wrappers.i18n("Use dominant icon color")
+                    checked: indicatorColor.mode === 1
+                    onToggled: if (checked) indicatorColor.choose(1)
+                }
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    RadioButton {
+                        id: indicatorCustomColor
+                        ButtonGroup.group: indicatorColorGroup
+                        text: Wrappers.i18n("Custom color")
+                        checked: indicatorColor.mode === 2
+                        onToggled: if (checked) indicatorColor.choose(2)
+                    }
+                    ConfigColorButton {
+                        enabled: indicatorCustomColor.checked
+                        Layout.maximumHeight: indicatorCustomColor.height
+                        value: indicatorsPage.cfg_indicatorCustomColor
+                        onEdited: (picked) => indicatorsPage.cfg_indicatorCustomColor = picked
+                    }
                 }
             }
 

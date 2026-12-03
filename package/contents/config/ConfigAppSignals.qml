@@ -56,27 +56,31 @@ ConfigPage {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
+                ButtonGroup { id: badgeDotGroup }
                 WrapRow {
                     id: dotMode
                     enabled: signalsPage.cfg_showAppSignals && (signalsPage.cfg_showBadges || signalsPage.cfg_indicateAudioStreams)
                     Label {
                         text: Wrappers.i18n("Show signal badges as dots:")
                     }
-                    ComboBox {
-                        id: badgeDotMode
-                        model: [
-                            Wrappers.i18nc("Show badges as dots", "Never"),
-                            Wrappers.i18nc("Show badges as dots", "Always"),
-                            Wrappers.i18nc("Show badges as dots", "When smaller than")
-                        ]
-                        currentIndex: signalsPage.cfg_badgeDotMode
-                        onActivated: (index) => signalsPage.cfg_badgeDotMode = index
+                    RadioButton {
+                        ButtonGroup.group: badgeDotGroup
+                        text: Wrappers.i18nc("Show badges as dots", "Never")
+                        checked: signalsPage.cfg_badgeDotMode === 0
+                        onToggled: if (checked) signalsPage.cfg_badgeDotMode = 0
                     }
+                    // The size right by its choice.
                     RowLayout {
-                        // Kept together when the row wraps.
                         spacing: Kirigami.Units.smallSpacing
+                        RadioButton {
+                            id: badgeDotSmaller
+                            ButtonGroup.group: badgeDotGroup
+                            text: Wrappers.i18nc("Show badges as dots", "When smaller than")
+                            checked: signalsPage.cfg_badgeDotMode === 2
+                            onToggled: if (checked) signalsPage.cfg_badgeDotMode = 2
+                        }
                         PxSpinBox {
-                            enabled: badgeDotMode.currentIndex === 2
+                            enabled: badgeDotSmaller.checked
                             from: 4
                             to: 64
                             value: signalsPage.cfg_badgeDotThreshold
@@ -87,6 +91,12 @@ ConfigPage {
                             key: "badgeDotThreshold"
                             suffix: " px"
                         }
+                    }
+                    RadioButton {
+                        ButtonGroup.group: badgeDotGroup
+                        text: Wrappers.i18nc("Show badges as dots", "Always")
+                        checked: signalsPage.cfg_badgeDotMode === 1
+                        onToggled: if (checked) signalsPage.cfg_badgeDotMode = 1
                     }
                 }
             }
@@ -204,22 +214,32 @@ ConfigPage {
                 Label {
                     text: Wrappers.i18n("Color:")
                 }
+                ButtonGroup { id: audioColorGroup }
+                RadioButton {
+                    ButtonGroup.group: audioColorGroup
+                    text: Wrappers.i18n("Adaptive (theme color)")
+                    checked: signalsPage.cfg_audioBadgeColorMode === 0
+                    onToggled: if (checked) signalsPage.cfg_audioBadgeColorMode = 0
+                }
+                RadioButton {
+                    ButtonGroup.group: audioColorGroup
+                    text: Wrappers.i18n("System accent color")
+                    checked: signalsPage.cfg_audioBadgeColorMode === 1
+                    onToggled: if (checked) signalsPage.cfg_audioBadgeColorMode = 1
+                }
+                // The own color's button right by its choice.
                 RowLayout {
-                    // Kept together when the row wraps.
                     spacing: Kirigami.Units.smallSpacing
-                    ComboBox {
-                        id: audioColorMode
-                        model: [
-                            Wrappers.i18n("Adaptive (theme color)"),
-                            Wrappers.i18n("System accent color"),
-                            Wrappers.i18n("Custom color")
-                        ]
-                        currentIndex: signalsPage.cfg_audioBadgeColorMode
-                        onActivated: (index) => signalsPage.cfg_audioBadgeColorMode = index
+                    RadioButton {
+                        id: audioCustomColor
+                        ButtonGroup.group: audioColorGroup
+                        text: Wrappers.i18n("Custom color")
+                        checked: signalsPage.cfg_audioBadgeColorMode === 2
+                        onToggled: if (checked) signalsPage.cfg_audioBadgeColorMode = 2
                     }
                     ConfigColorButton {
-                        enabled: audioColorMode.currentIndex === 2
-                        Layout.maximumHeight: audioColorMode.height
+                        enabled: audioCustomColor.checked
+                        Layout.maximumHeight: audioCustomColor.height
                         value: signalsPage.cfg_audioBadgeCustomColor
                         onEdited: (picked) => signalsPage.cfg_audioBadgeCustomColor = picked
                     }
