@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 19:04+0200\n"
+"POT-Creation-Date: 2026-12-03 12:04+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -375,7 +375,7 @@ msgstr "Круглый фон, как у счётчика уведомлений
 msgid "Progress"
 msgstr "Прогресс"
 
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigTaskStyle.qml package/contents/config/ConfigWindowIndicators.qml
+#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Style:"
 msgstr "Стиль:"
 
@@ -1007,12 +1007,19 @@ msgid "Window Indicators"
 msgstr "Индикаторы окон"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
 msgid "Line"
 msgstr "Линия"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
 msgid "Dashes"
 msgstr "Штрихи"
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
+msgid "Dots"
+msgstr "Точки"
 
 #: package/contents/config/ConfigQuickSetup.qml
 msgctxt "No window indicators"
@@ -1845,6 +1852,15 @@ msgid "Animate indicators"
 msgstr "Анимация индикаторов"
 
 #: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
+msgid "Custom"
+msgstr "Пользовательский"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "The active window's indicator across the button"
+msgstr "Индикатор активного окна во всю кнопку"
+
+#: package/contents/config/ConfigWindowIndicators.qml
 msgid "Override indicator location"
 msgstr "Своё расположение индикаторов"
 
@@ -1859,6 +1875,10 @@ msgstr "Скругление:"
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Max indicators per button:"
 msgstr "Максимум индикаторов на кнопке:"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "With the active window's indicator across the button, always 4."
+msgstr "Когда индикатор активного окна во всю кнопку ‒ всегда 4."
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Show “+” when there are more windows"
@@ -1877,8 +1897,8 @@ msgid "Side padding:"
 msgstr "Боковой отступ:"
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Only for the Line style."
-msgstr "Только для стиля «Линия»."
+msgid "Only with the active window's indicator across the button."
+msgstr "Только когда индикатор активного окна во всю кнопку."
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Resize the indicator when its window is active or hovered"
@@ -1935,6 +1955,20 @@ msgstr "Акцентный цвет Plasma"
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Use dominant icon color"
 msgstr "Основной цвет значка"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "Color of the active window's indicator:"
+msgstr "Цвет индикатора активного окна:"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "The active window's indicator color"
+msgid "As the others"
+msgstr "Как у остальных"
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "The active window's indicator color"
+msgid "Own"
+msgstr "Свой"
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Highlight active window in group"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasksng\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 19:04+0200\n"
+"POT-Creation-Date: 2026-12-03 12:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -373,7 +373,7 @@ msgstr ""
 msgid "Progress"
 msgstr ""
 
-#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigTaskStyle.qml package/contents/config/ConfigWindowIndicators.qml
+#: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Style:"
 msgstr ""
 
@@ -1003,11 +1003,18 @@ msgid "Window Indicators"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
 msgid "Line"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
 msgid "Dashes"
+msgstr ""
+
+#: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
+msgid "Dots"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
@@ -1832,6 +1839,15 @@ msgid "Animate indicators"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "Window indicator preset"
+msgid "Custom"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "The active window's indicator across the button"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
 msgid "Override indicator location"
 msgstr ""
 
@@ -1845,6 +1861,10 @@ msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Max indicators per button:"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "With the active window's indicator across the button, always 4."
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
@@ -1864,7 +1884,7 @@ msgid "Side padding:"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Only for the Line style."
+msgid "Only with the active window's indicator across the button."
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
@@ -1921,6 +1941,20 @@ msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Use dominant icon color"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgid "Color of the active window's indicator:"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "The active window's indicator color"
+msgid "As the others"
+msgstr ""
+
+#: package/contents/config/ConfigWindowIndicators.qml
+msgctxt "The active window's indicator color"
+msgid "Own"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml

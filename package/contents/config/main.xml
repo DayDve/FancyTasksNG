@@ -339,8 +339,24 @@
       <default>0</default>
     </entry>
     <entry name="indicatorStyle" type="Int">
-      <label>Indicator style. 0 = Line, 1 = Dashes</label>
+      <label>The old indicator style (0 = Line, 1 = Dashes), only read to carry it over to indicatorActiveFill.</label>
       <default>0</default>
+    </entry>
+    <entry name="indicatorActiveFill" type="Bool">
+      <label>The active window's indicator is a line across the button, the others beside it (at most 4 in all).</label>
+      <default>true</default>
+    </entry>
+    <entry name="indicatorActiveColorEnabled" type="Bool">
+      <label>The active window's indicator in a color of its own (indicatorActiveColor).</label>
+      <default>false</default>
+    </entry>
+    <entry name="indicatorActiveColor" type="Color">
+      <label>The color of the active window's indicator.</label>
+      <default>#f67400</default>
+    </entry>
+    <entry name="indicatorsMigrated" type="Bool">
+      <label>Whether the old indicator style was turned into indicatorActiveFill.</label>
+      <default>false</default>
     </entry>
     <entry name="indicatorMaxLimit" type="Int">
       <label>Set the maximum number of running indicators to display.</label>

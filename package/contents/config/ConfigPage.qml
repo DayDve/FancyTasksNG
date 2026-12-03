@@ -254,6 +254,14 @@ Kirigami.Page {
     property int cfg_indicatorLocationDefault: 0
     property int cfg_indicatorStyle: 0
     property int cfg_indicatorStyleDefault: 0
+    property bool cfg_indicatorActiveFill: false
+    property bool cfg_indicatorActiveFillDefault: true
+    property bool cfg_indicatorActiveColorEnabled: false
+    property bool cfg_indicatorActiveColorEnabledDefault: false
+    property string cfg_indicatorActiveColor: ""
+    property string cfg_indicatorActiveColorDefault: "#f67400"
+    property bool cfg_indicatorsMigrated: false
+    property bool cfg_indicatorsMigratedDefault: false
     property int cfg_indicatorMaxLimit: 0
     property int cfg_indicatorMaxLimitDefault: 4
     property bool cfg_indicatorDesaturate: false

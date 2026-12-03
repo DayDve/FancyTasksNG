@@ -13,6 +13,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 
 import "../ui/code/singletones"
+import "../ui/code/tools.js" as TaskTools
 
 // Window indicators: Fancy Tasks NG's own indicators, plus the two marks the
 // Plasma theme draws. Any combination of the three is valid.
@@ -21,7 +22,27 @@ ConfigPage {
     fullTitle: Wrappers.i18n("Window Indicators")
     description: Wrappers.i18nc("A settings section's description", "Settings for the indicators of open windows on the task buttons.")
 
-    readonly property bool isLineStyle: indicatorsPage.cfg_indicatorStyle === 0
+    readonly property bool isLineStyle: indicatorsPage.cfg_indicatorActiveFill
+    // The preset the settings make (TaskTools.indicatorPreset), 3 = custom.
+    readonly property int indicatorPreset: TaskTools.matchIndicatorPreset(indicatorsPage.indicatorValues())
+    function indicatorValues(): var {
+        const values = {};
+        for (const key of TaskTools.indicatorPresetKeys)
+            values[key] = indicatorsPage["cfg_" + key];
+        return values;
+    }
+    function presetOverrides(index: int): var {
+        const preset = TaskTools.indicatorPreset(index);
+        const overrides = { cfg_indicatorsEnabled: true };
+        for (const key in preset)
+            overrides["cfg_" + key] = preset[key];
+        return overrides;
+    }
+    function applyIndicatorPreset(index: int): void {
+        const preset = TaskTools.indicatorPreset(index);
+        for (const key in preset)
+            indicatorsPage["cfg_" + key] = preset[key];
+    }
     readonly property string offReason: Wrappers.i18n("Fancy Tasks NG indicators are turned off.")
 
 
@@ -69,16 +90,42 @@ ConfigPage {
                 onToggled: indicatorsPage.cfg_indicatorsAnimated = checked
             }
 
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18n("Style:")
+            // Ready-made looks: a card sets the sizes below; any other values
+            // light up "Custom". The custom card shows the current look.
+            WrapRow {
+                Repeater {
+                    model: [
+                        Wrappers.i18nc("Window indicator preset", "Line"),
+                        Wrappers.i18nc("Window indicator preset", "Dashes"),
+                        Wrappers.i18nc("Window indicator preset", "Dots")
+                    ]
+                    PreviewCard {
+                        required property string modelData
+                        required property int index
+                        cfgPage: indicatorsPage
+                        classicTasks: 1
+                        // A highlighted classic button hides its indicator.
+                        buttonBackground: indicatorsPage.cfg_iconOnly === 1
+                        overrides: indicatorsPage.presetOverrides(index)
+                        text: modelData
+                        checked: indicatorsPage.indicatorPreset === index
+                        onClicked: indicatorsPage.applyIndicatorPreset(index)
+                    }
                 }
-                ChoiceRow {
-                    choices: [Wrappers.i18n("Line"), Wrappers.i18n("Dashes")]
-                    currentIndex: indicatorsPage.cfg_indicatorStyle
-                    onActivated: (index) => indicatorsPage.cfg_indicatorStyle = index
+                PreviewCard {
+                    cfgPage: indicatorsPage
+                    classicTasks: 1
+                    buttonBackground: indicatorsPage.cfg_iconOnly === 1
+                    text: Wrappers.i18nc("Window indicator preset", "Custom")
+                    checked: indicatorsPage.indicatorPreset === 3
                 }
+            }
+            CheckBox {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(implicitWidth)
+                text: Wrappers.i18n("The active window's indicator across the button")
+                checked: indicatorsPage.cfg_indicatorActiveFill
+                onToggled: indicatorsPage.cfg_indicatorActiveFill = checked
             }
 
             CheckBox {
@@ -141,18 +188,28 @@ ConfigPage {
 
             RowLayout {
                 spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18n("Max indicators per button:")
+                RowLayout {
+                    id: maxIndicators
+                    // A line leaves room for three more.
+                    enabled: !indicatorsPage.cfg_indicatorActiveFill
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18n("Max indicators per button:")
+                    }
+                    SpinBox {
+                        from: 1
+                        to: 99
+                        value: maxIndicators.enabled ? indicatorsPage.cfg_indicatorMaxLimit : 4
+                        onValueModified: indicatorsPage.cfg_indicatorMaxLimit = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorMaxLimit"
+                    }
                 }
-                SpinBox {
-                    from: 1
-                    to: 99
-                    value: indicatorsPage.cfg_indicatorMaxLimit
-                    onValueModified: indicatorsPage.cfg_indicatorMaxLimit = value
-                }
-                ResetButton {
-                    page: indicatorsPage
-                    key: "indicatorMaxLimit"
+                ConfigHint {
+                    target: maxIndicators
+                    reason: Wrappers.i18n("With the active window's indicator across the button, always 4.")
                 }
             }
             CheckBox {
@@ -231,7 +288,7 @@ ConfigPage {
                 }
                 ConfigHint {
                     target: indicatorShrink
-                    reason: Wrappers.i18n("Only for the Line style.")
+                    reason: Wrappers.i18n("Only with the active window's indicator across the button.")
                 }
             }
 
@@ -476,6 +533,36 @@ ConfigPage {
                         Layout.maximumHeight: indicatorCustomColor.height
                         value: indicatorsPage.cfg_indicatorCustomColor
                         onEdited: (picked) => indicatorsPage.cfg_indicatorCustomColor = picked
+                    }
+                }
+            }
+
+            Label {
+                text: Wrappers.i18n("Color of the active window's indicator:")
+            }
+            ButtonGroup { id: activeColorGroup }
+            WrapRow {
+                RadioButton {
+                    ButtonGroup.group: activeColorGroup
+                    text: Wrappers.i18nc("The active window's indicator color", "As the others")
+                    checked: !indicatorsPage.cfg_indicatorActiveColorEnabled
+                    onToggled: if (checked) indicatorsPage.cfg_indicatorActiveColorEnabled = false
+                }
+                // The color's button right by its choice.
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    RadioButton {
+                        id: activeOwnColor
+                        ButtonGroup.group: activeColorGroup
+                        text: Wrappers.i18nc("The active window's indicator color", "Own")
+                        checked: indicatorsPage.cfg_indicatorActiveColorEnabled
+                        onToggled: if (checked) indicatorsPage.cfg_indicatorActiveColorEnabled = true
+                    }
+                    ConfigColorButton {
+                        enabled: activeOwnColor.checked
+                        Layout.maximumHeight: activeOwnColor.height
+                        value: indicatorsPage.cfg_indicatorActiveColor
+                        onEdited: (picked) => indicatorsPage.cfg_indicatorActiveColor = picked
                     }
                 }
             }

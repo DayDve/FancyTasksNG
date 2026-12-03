@@ -55,30 +55,33 @@ Flow {
         return -1;
     }
 
+    // One indicator per window, in the group's window order (the task
+    // model's, as in the group tooltip). With "fill", the active window's
+    // indicator is a line across the button (the first window's when none of
+    // the group is active) and at most 4 are shown.
+    readonly property bool fill: indicatorsFlow.config.indicatorActiveFill
+    readonly property int windowCount: indicatorsFlow.taskCount === 0 ? 1 : indicatorsFlow.taskCount
+    readonly property int activeIndex: indicatorsFlow.getActiveChildIndex()
+    readonly property int mainIndex: indicatorsFlow.activeIndex >= 0 ? indicatorsFlow.activeIndex : 0
+    readonly property int limit: indicatorsFlow.fill ? 4 : indicatorsFlow.config.indicatorMaxLimit
+    readonly property var marks: TaskTools.indicatorMarks(indicatorsFlow.windowCount, indicatorsFlow.mainIndex,
+                                                          indicatorsFlow.limit, indicatorsFlow.config.indicatorShowPlus)
+
     Repeater {
         model: {
-            if(!indicatorsFlow.config.indicatorsEnabled)
-            return 0;
-            if(indicatorsFlow.taskItem.taskState === 'launcher') {
+            if (!indicatorsFlow.config.indicatorsEnabled)
                 return 0;
-            }
-            return Math.min((indicatorsFlow.taskCount === 0) ? 1 : indicatorsFlow.taskCount, maxStates);
+            if (indicatorsFlow.taskItem.taskState === 'launcher')
+                return 0;
+            return indicatorsFlow.marks.length;
         }
-        readonly property int maxStates: indicatorsFlow.config.indicatorMaxLimit
-        
         Item {
             id: segmentWrapper
             required property int index
-            readonly property bool isActiveWindow: {
-                let activeIdx = indicatorsFlow.getActiveChildIndex();
-                if (activeIdx === -1) return false;
-                if (index === activeIdx) return true;
-                if (index === (maxStates - 1) && activeIdx >= maxStates) return true;
-                return false;
-            }
+            readonly property var mark: indicatorsFlow.marks[index] ?? { win: index, plus: false }
+            readonly property bool isActiveWindow: mark.win === indicatorsFlow.activeIndex
+            readonly property bool isLine: indicatorsFlow.fill && mark.win === indicatorsFlow.mainIndex
             readonly property color decoColor: indicatorsFlow.frameSvgItem.indicatorColor
-            readonly property int maxStates: indicatorsFlow.config.indicatorMaxLimit
-            readonly property bool isFirst: index === 0
             readonly property int adjust: indicatorsFlow.config.indicatorShrink
             readonly property int indicatorLength: indicatorsFlow.config.indicatorLength
             readonly property int spacing: Kirigami.Units.smallSpacing
@@ -93,10 +96,9 @@ Flow {
             }
 
             readonly property bool hovered: indicatorsFlow.taskItem.containsMouse || indicatorsFlow.taskItem.isHovered
-            // The last segment turns into a "+" when there are more windows than
-            // segments; not the line style's first one, which stays the line.
-            readonly property bool showsPlus: indicatorsFlow.config.indicatorShowPlus && index === maxStates - 1 && indicatorsFlow.taskCount > maxStates
-                && !(isFirst && indicatorsFlow.config.indicatorStyle === 0)
+            // A "+" in place of the outermost indicator on the side with more
+            // hidden windows (TaskTools.indicatorMarks).
+            readonly property bool showsPlus: mark.plus
 
             // [length, thickness] of a segment in its state: the hover size if
             // it has its own, else the group or active size, else the base one.
@@ -120,15 +122,15 @@ Flow {
             }
             readonly property real thickness: segmentSize[1]
 
-            // In the line style the first segment takes up what the others leave.
+            // The line takes up what the others leave.
             readonly property real segmentLength: {
                 const length = segmentSize[0];
-                if (!isFirst || indicatorsFlow.config.indicatorStyle !== 0) {
+                if (!isLine)
                     return length;
-                }
+                const others = indicatorsFlow.marks.length - 1;
                 const parentSize = !isVertical ? indicatorsFlow.frameSvgItem.width : indicatorsFlow.frameSvgItem.height;
-                const parentSpacingAdjust = indicatorsFlow.taskCount >= 1 && maxStates >= 2 ? (spacing * 2.5) : 0;
-                return parentSize + parentSpacingAdjust - (Math.min(indicatorsFlow.taskCount, maxStates === 1 ? 0 : maxStates) * (spacing + length)) - adjust;
+                const parentSpacingAdjust = others > 0 ? (spacing * 2.5) : 0;
+                return parentSize + parentSpacingAdjust - ((others > 0 ? others + 1 : 0) * (spacing + indicatorLength)) - adjust;
             }
 
             readonly property color segmentColor: {
@@ -139,7 +141,8 @@ Flow {
                     color = Qt.hsla(color.hslHue, 0.0, color.hslLightness, color.a * 0.5);
                 }
                 if (isActiveWindow) {
-                    return color;
+                    // Window Indicators › Color: the active window's own color.
+                    return cfg.indicatorActiveColorEnabled ? cfg.indicatorActiveColor : color;
                 }
                 // Inactive windows of a group are dimmed with "highlight active"
                 // on, and every inactive indicator with "dim inactive" on.

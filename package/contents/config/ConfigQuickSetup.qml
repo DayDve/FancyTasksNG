@@ -13,6 +13,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 
 import "../ui/code/singletones"
+import "../ui/code/tools.js" as TaskTools
 
 // Quick setup: the most used options, each also in its own section, laid
 // out like System Settings' Quick Settings. The dialog hands every page the
@@ -28,26 +29,21 @@ ConfigPage {
 
     // The window indicator cards are presets: picking one sets the look,
     // not just the style. It counts as picked while its style is on.
-    readonly property var linePreset: ({
-        cfg_indicatorsEnabled: true,
-        cfg_indicatorStyle: 0,
-        cfg_indicatorSize: 3,
-        cfg_indicatorRadius: 100,
-        cfg_indicatorShrink: 6,
-        cfg_indicatorResize: false
-    })
-    readonly property var dashesPreset: ({
-        cfg_indicatorsEnabled: true,
-        cfg_indicatorStyle: 1,
-        cfg_indicatorSize: 4,
-        cfg_indicatorLength: 8,
-        cfg_indicatorRadius: 100,
-        cfg_indicatorResize: true,
-        cfg_indicatorActiveSize: 4,
-        cfg_indicatorActiveLength: 16,
-        cfg_indicatorHoverSeparate: false,
-        cfg_indicatorGroupSeparate: false
-    })
+    // The window indicator presets (TaskTools.indicatorPreset), with the
+    // indicators on.
+    function indicatorOverrides(index: int): var {
+        const preset = TaskTools.indicatorPreset(index);
+        const overrides = { cfg_indicatorsEnabled: true };
+        for (const key in preset)
+            overrides["cfg_" + key] = preset[key];
+        return overrides;
+    }
+    readonly property int indicatorPreset: {
+        const values = {};
+        for (const key of TaskTools.indicatorPresetKeys)
+            values[key] = quickPage["cfg_" + key];
+        return TaskTools.matchIndicatorPreset(values);
+    }
     function applyPreset(preset: var): void {
         for (const key in preset)
             quickPage[key] = preset[key];
@@ -182,25 +178,26 @@ ConfigPage {
                     text: Wrappers.i18n("Window Indicators")
                 }
                 WrapRow {
-                    PreviewCard {
-                        cfgPage: quickPage
-                        classicTasks: 1
-                        // A highlighted classic button hides its indicator.
-                        buttonBackground: quickPage.cfg_iconOnly === 1
-                        overrides: quickPage.linePreset
-                        text: Wrappers.i18n("Line")
-                        checked: quickPage.cfg_indicatorsEnabled && quickPage.cfg_indicatorStyle === 0
-                        onClicked: quickPage.applyPreset(quickPage.linePreset)
-                    }
-                    PreviewCard {
-                        cfgPage: quickPage
-                        classicTasks: 1
-                        // A highlighted classic button hides its indicator.
-                        buttonBackground: quickPage.cfg_iconOnly === 1
-                        overrides: quickPage.dashesPreset
-                        text: Wrappers.i18n("Dashes")
-                        checked: quickPage.cfg_indicatorsEnabled && quickPage.cfg_indicatorStyle === 1
-                        onClicked: quickPage.applyPreset(quickPage.dashesPreset)
+                    // The presets of Window Indicators › Look; with other
+                    // sizes none of them is checked.
+                    Repeater {
+                        model: [
+                            Wrappers.i18nc("Window indicator preset", "Line"),
+                            Wrappers.i18nc("Window indicator preset", "Dashes"),
+                            Wrappers.i18nc("Window indicator preset", "Dots")
+                        ]
+                        PreviewCard {
+                            required property string modelData
+                            required property int index
+                            cfgPage: quickPage
+                            classicTasks: 1
+                            // A highlighted classic button hides its indicator.
+                            buttonBackground: quickPage.cfg_iconOnly === 1
+                            overrides: quickPage.indicatorOverrides(index)
+                            text: modelData
+                            checked: quickPage.cfg_indicatorsEnabled && quickPage.indicatorPreset === index
+                            onClicked: quickPage.applyPreset(quickPage.indicatorOverrides(index))
+                        }
                     }
                     PreviewCard {
                         cfgPage: quickPage

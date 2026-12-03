@@ -540,3 +540,93 @@ function migrateTaskStates(config) {
     config.backgroundAttentionColor = config.attentionCustomColor;
     config.backgroundsMigrated = true;
 }
+
+// Window indicators: one per window, in the group's window order. Which
+// windows get one, and where the "+" goes, for n windows, `main` the one the
+// others are placed around (the active one), at most m indicators. With more
+// windows than m: around `main`, the side nearer the group's edge gets fewer,
+// and with `plus` a "+" stands in for the outermost one on the side with more
+// hidden windows. Returns [{ win, plus }] in order.
+function indicatorMarks(n, main, m, plus) {
+    m = Math.max(1, m);
+    main = Math.max(0, Math.min(n - 1, main));
+    if (n <= m)
+        return Array.from({ length: n }, (_, i) => ({ win: i, plus: false }));
+    const others = m - 1;
+    let left, right;
+    if (main === 0) {
+        left = 0;
+        right = others;
+    } else if (main === n - 1) {
+        left = others;
+        right = 0;
+    } else {
+        const nearLeft = main <= n - 1 - main;
+        const small = Math.max(Math.min(1, others), Math.floor(others / 2));
+        const big = others - small;
+        left = Math.min(nearLeft ? small : big, main);
+        right = Math.min(nearLeft ? big : small, n - 1 - main);
+        while (left + right < others) {
+            if (main - left > 0)
+                left++;
+            else
+                right++;
+        }
+    }
+    const marks = [];
+    for (let i = main - left; i <= main + right; i++)
+        marks.push({ win: i, plus: false });
+    const hiddenLeft = main - left;
+    const hiddenRight = n - 1 - (main + right);
+    if (plus && hiddenLeft + hiddenRight > 0) {
+        const last = marks[marks.length - 1];
+        const first = marks[0];
+        if (hiddenRight >= hiddenLeft && last.win !== main)
+            last.plus = true;
+        else if (first.win !== main)
+            first.plus = true;
+        else if (last.win !== main)
+            last.plus = true;
+    }
+    return marks;
+}
+
+// Indicator presets: the settings each sets; any other value of them makes
+// the look "Custom". 0 Line (the active window's indicator fills the button,
+// the others dots), 1 Dashes, 2 Dots. Line and Dashes don't size the active
+// one apart, so the group and hover sizes don't apply to them either.
+const indicatorPresetKeys = ["indicatorActiveFill", "indicatorSize", "indicatorLength", "indicatorRadius", "indicatorResize", "indicatorActiveSize", "indicatorActiveLength", "indicatorHoverSeparate", "indicatorGroupSeparate"];
+
+function indicatorPreset(index) {
+    switch (index) {
+    case 0:
+        return { indicatorActiveFill: true, indicatorSize: 3, indicatorLength: 3, indicatorRadius: 100, indicatorResize: false };
+    case 1:
+        return { indicatorActiveFill: false, indicatorSize: 4, indicatorLength: 8, indicatorRadius: 100, indicatorResize: false };
+    case 2:
+        // The active window's dot a little bigger; its own sizes for a group
+        // and under the cursor off, or they'd make it a dash.
+        return { indicatorActiveFill: false, indicatorSize: 5, indicatorLength: 5, indicatorRadius: 100, indicatorResize: true, indicatorActiveSize: 6, indicatorActiveLength: 6, indicatorHoverSeparate: false, indicatorGroupSeparate: false };
+    }
+    return null;
+}
+
+// The preset the given values make, or 3 (custom). A preset only checks the
+// keys it sets: Line has no active size of its own.
+function matchIndicatorPreset(values) {
+    for (let i = 0; i < 3; ++i) {
+        const preset = indicatorPreset(i);
+        if (Object.keys(preset).every(key => preset[key] === values[key]))
+            return i;
+    }
+    return 3;
+}
+
+// The old style (0 Line, 1 Dashes) to the one indicator type: a line is the
+// active window's indicator filling the button. The sizes stay the user's.
+function migrateIndicators(config) {
+    if (config.indicatorsMigrated)
+        return;
+    config.indicatorActiveFill = config.indicatorStyle === 0;
+    config.indicatorsMigrated = true;
+}
