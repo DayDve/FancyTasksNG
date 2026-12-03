@@ -181,18 +181,22 @@ ConfigPage {
                     Layout.alignment: Qt.AlignTop
                     Layout.preferredWidth: 1
                     RowLayout {
-                        Layout.fillWidth: true
-                        CheckBox {
-                            id: shiftItems
-                            Layout.fillWidth: true
-                            Layout.maximumWidth: Math.ceil(implicitWidth)
+                        Kirigami.Heading {
+                            level: 4
+                            type: Kirigami.Heading.Type.Primary
                             text: Wrappers.i18nc("Items of a task's menu added with Shift", "Extended")
-                            checked: menuPage.cfg_menuShiftItems
-                            onToggled: menuPage.cfg_menuShiftItems = checked
                         }
                         ConfigHint {
                             info: Wrappers.i18n("Appears with Shift held")
                         }
+                    }
+                    CheckBox {
+                        id: shiftItems
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
+                        text: Wrappers.i18nc("Extended items of a task's menu: turns them on", "Enable")
+                        checked: menuPage.cfg_menuShiftItems
+                        onToggled: menuPage.cfg_menuShiftItems = checked
                     }
                     RowLayout {
                         Layout.fillWidth: true
