@@ -33,6 +33,8 @@ RowLayout {
         Layout.fillWidth: true
         Layout.minimumWidth: Kirigami.Units.gridUnit * 4
         Layout.preferredWidth: Kirigami.Units.gridUnit * 6
+        // Shrinks in a narrow window, never wider than its preferred width.
+        Layout.maximumWidth: Kirigami.Units.gridUnit * 6
         from: control.from
         to: control.to
         // No stepSize: with it the style draws a tick per step.

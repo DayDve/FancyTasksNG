@@ -154,33 +154,36 @@ ConfigPage {
                 }
             }
 
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18n("Edge offset:")
+            // Edge offset and roundness on one row; one under the other in a
+            // narrow window.
+            WrapRow {
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18n("Edge offset:")
+                    }
+                    PxSpinBox {
+                        from: 0
+                        to: 32
+                        value: indicatorsPage.cfg_indicatorEdgeOffset
+                        onValueModified: indicatorsPage.cfg_indicatorEdgeOffset = value
+                    }
+                    ResetButton {
+                        page: indicatorsPage
+                        key: "indicatorEdgeOffset"
+                        suffix: " px"
+                    }
                 }
-                PxSpinBox {
-                    from: 0
-                    to: 32
-                    value: indicatorsPage.cfg_indicatorEdgeOffset
-                    onValueModified: indicatorsPage.cfg_indicatorEdgeOffset = value
-                }
-                ResetButton {
-                    page: indicatorsPage
-                    key: "indicatorEdgeOffset"
-                    suffix: " px"
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.smallSpacing
-                Label {
-                    text: Wrappers.i18n("Roundness:")
-                }
-                PercentControl {
-                    page: indicatorsPage
-                    key: "indicatorRadius"
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Label {
+                        text: Wrappers.i18n("Roundness:")
+                    }
+                    PercentControl {
+                        Layout.fillWidth: false
+                        page: indicatorsPage
+                        key: "indicatorRadius"
+                    }
                 }
             }
 
