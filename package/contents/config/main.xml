@@ -118,7 +118,7 @@
       <default>true</default>
     </entry>
     <entry name="keepClickTooltipsOpen" type="Bool">
-      <label>Keep click-opened window previews open until selection, another task-button click, or focus loss.</label>
+      <label>Keep click-opened window previews open until selection or focus loss.</label>
       <default>false</default>
     </entry>
     <entry name="hideLauncherToolTips" type="Bool">

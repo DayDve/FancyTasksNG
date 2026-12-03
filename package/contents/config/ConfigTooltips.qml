@@ -77,7 +77,7 @@ ConfigPage {
                 }
                 ConfigHint {
                     target: keepClickTooltipsOpen
-                    info: Wrappers.i18n("Click outside the preview, select a window, or click the task button again to close it.")
+                    info: Wrappers.i18n("Click outside the preview or select a window to close it.")
                 }
             }
         }

@@ -719,19 +719,17 @@ Item {
 
         function leftClick(): void {
             const shiftClick = (point.modifiers & Qt.ShiftModifier) !== 0;
-            const dismissPinned = !shiftClick && task.tasksRoot.tooltipPinned && task.tasksRoot.toolTipOpenedByClick === task;
+            openTimer.stop();
+            if (!shiftClick && task.tasksRoot.tooltipPinned && task.tasksRoot.toolTipOpenedByClick === task) {
+                return;
+            }
             const opensPreview = !shiftClick && task.model.IsGroupParent && task.config.groupedTaskVisualization !== 0
                 && (task.config.groupedTaskVisualization !== 2 || !task.tasksRoot.effectWatcher.registered);
             if (!task.config.keepClickTooltipsOpen || !opensPreview || task.tasksRoot.currentHoveredTask !== task) {
                 task.tasksRoot.currentHoveredTask = null;
             }
-            openTimer.stop();
             if (task.containsMouse)
                 task.reopenTooltipAt = hoverHandler.point.position;
-            if (dismissPinned) {
-                task.tasksRoot.dismissTooltip();
-                return;
-            }
             TaskTools.activateTask(task.modelIndex(), task.model, point.modifiers, task, Plasmoid, task.tasksRoot, task.tasksRoot.effectWatcher.registered);
         }
     }
