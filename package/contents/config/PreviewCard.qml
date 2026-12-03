@@ -77,12 +77,10 @@ AbstractButton {
     readonly property int groupMode: card.settings.cfg_groupingStrategy
     readonly property bool groupPopups: card.settings.cfg_groupPopups
     function fillTasks(): void {
-        PreviewTasks.fill(taskModel, card.groupMode, card.groupPopups, true);
-        if (card.maxTasks === 1) {
-            taskModel.remove(0); // Leaves the active task (row 1) first.
-        }
-        while (taskModel.count > card.maxTasks)
-            taskModel.remove(taskModel.count - 1);
+        let list = PreviewTasks.tasks(card.groupMode, card.groupPopups, true);
+        if (card.maxTasks === 1)
+            list = list.slice(1); // Leaves the active task (row 1) first.
+        PreviewTasks.sync(taskModel, list.slice(0, card.maxTasks));
     }
     onMaxTasksChanged: fillTasks()
     onGroupModeChanged: fillTasks()
