@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 13:39+0200\n"
+"POT-Creation-Date: 2026-12-02 19:04+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -295,13 +295,13 @@ msgstr "Никогда"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Show badges as dots"
-msgid "Always"
-msgstr "Всегда"
+msgid "When smaller than"
+msgstr "Если меньше"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Show badges as dots"
-msgid "When smaller than"
-msgstr "Если меньше"
+msgid "Always"
+msgstr "Всегда"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Counter"
@@ -439,6 +439,10 @@ msgstr "Показывать панель, если окно требует вн
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Only when the widget is on a panel."
 msgstr "Только когда виджет находится на панели."
+
+#: package/contents/config/ConfigColorButton.qml
+msgid "Choose a color"
+msgstr "Выбрать цвет"
 
 #: package/contents/config/ConfigContextMenu.qml
 msgid "Context Menu"
@@ -632,12 +636,12 @@ msgid "Display:"
 msgstr "Отображение:"
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
-msgid "Classic panel"
-msgstr "Классическая панель"
-
-#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Show icons only"
 msgstr "Только значки"
+
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
+msgid "Classic panel"
+msgstr "Классическая панель"
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Button width (px):"
@@ -747,17 +751,9 @@ msgstr "Сверху"
 msgid "Fill free space on panel"
 msgstr "Заполнять свободное место панели"
 
-#: package/contents/config/ConfigLayout.qml
-msgid "Alignment:"
-msgstr "Выравнивание:"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Edge"
-msgstr "По краю"
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Center"
-msgstr "По центру"
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
+msgid "Center the icons on the panel"
+msgstr "Значки по центру панели"
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Only in the icons-only mode."
@@ -862,8 +858,8 @@ msgstr "Другие мои проекты"
 
 #: package/contents/config/ConfigPage.qml
 msgctxt "A project and what it is"
-msgid "MyFox ‒ installs Firefox with interface tweaks and keeps them up to date"
-msgstr "MyFox ‒ ставит Firefox с доработками интерфейса и обновляет их"
+msgid "MyFox ‒ a layer over Firefox that deeply reworks its interface and settings"
+msgstr "MyFox ‒ надстройка над Firefox, глубоко перерабатывающая его интерфейс и настройки"
 
 #: package/contents/config/ConfigPage.qml
 msgctxt "A project and what it is"
@@ -991,8 +987,8 @@ msgid "Display"
 msgstr "Отображение"
 
 #: package/contents/config/ConfigQuickSetup.qml
-msgid "Icon hover effects"
-msgstr "Эффекты значков при наведении"
+msgid "Zoom the icon under the cursor"
+msgstr "Увеличивать значок под курсором"
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
 msgid "Show the button border from the Plasma theme"
@@ -1473,10 +1469,6 @@ msgid "Dim the icon of a minimized task"
 msgstr "Приглушать значок свёрнутой задачи"
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Animate task icon when a window wants attention"
-msgstr "Анимировать значок окна, требующего внимания"
-
-#: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Task button: its title text"
 msgid "Text"
 msgstr "Текст"
@@ -1691,6 +1683,11 @@ msgid "Effects"
 msgstr "Эффекты"
 
 #: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Icon zoom"
+msgstr "Увеличение значка"
+
+#: package/contents/config/ConfigTaskStyle.qml
 msgid "On hover:"
 msgstr "При наведении:"
 
@@ -1722,6 +1719,24 @@ msgstr "px"
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Zoom animation duration (ms):"
 msgstr "Длительность анимации (мс):"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Icon"
+msgstr "Значок"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Brighten the icon under the cursor"
+msgstr "Осветлять значок под курсором"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Animate task icon when a window wants attention"
+msgstr "Анимировать значок окна, требующего внимания"
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Panel"
+msgstr "Панель"
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Glow following the cursor over task buttons"
@@ -1801,16 +1816,8 @@ msgid "Under thumbnails"
 msgstr "Под миниатюрами"
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "In group tooltips:"
-msgstr "Во всплывающих подсказках групп:"
-
-#: package/contents/config/ConfigTooltips.qml
-msgid "One panel below the windows"
-msgstr "Одна панель под окнами"
-
-#: package/contents/config/ConfigTooltips.qml
-msgid "Hidden"
-msgstr "Не показывать"
+msgid "Show media controls in group tooltips"
+msgstr "Показывать управление воспроизведением в подсказке группы"
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Some apps, such as web browsers, don't report which window plays the audio. For them, the playback controls are shown once for the whole group."
@@ -1850,12 +1857,12 @@ msgid "Roundness:"
 msgstr "Скругление:"
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Max segments:"
-msgstr "Макс. сегментов:"
+msgid "Max indicators per button:"
+msgstr "Максимум индикаторов на кнопке:"
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Show '+' on overflow"
-msgstr "Показывать «+» при переполнении"
+msgid "Show “+” when there are more windows"
+msgstr "Показывать «+», если окон больше"
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Size"

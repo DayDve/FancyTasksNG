@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-02 13:39+0200\n"
+"POT-Creation-Date: 2026-12-02 19:04+0200\n"
 "PO-Revision-Date: 2023-09-21 16:18-0300\n"
 "Last-Translator:  Douglas Guimarães <<dg2003gh@gmail.com>>\n"
 "Language-Team: \n"
@@ -292,12 +292,12 @@ msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Show badges as dots"
-msgid "Always"
+msgid "When smaller than"
 msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Show badges as dots"
-msgid "When smaller than"
+msgid "Always"
 msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
@@ -435,6 +435,10 @@ msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Only when the widget is on a panel."
+msgstr ""
+
+#: package/contents/config/ConfigColorButton.qml
+msgid "Choose a color"
 msgstr ""
 
 #: package/contents/config/ConfigContextMenu.qml
@@ -628,12 +632,12 @@ msgid "Display:"
 msgstr "Exibir:"
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
-msgid "Classic panel"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
 msgid "Show icons only"
 msgstr "Exibir apenas os ícones"
+
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
+msgid "Classic panel"
+msgstr ""
 
 #: package/contents/config/ConfigLayout.qml
 msgid "Button width (px):"
@@ -743,16 +747,8 @@ msgstr ""
 msgid "Fill free space on panel"
 msgstr ""
 
-#: package/contents/config/ConfigLayout.qml
-msgid "Alignment:"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Edge"
-msgstr ""
-
-#: package/contents/config/ConfigLayout.qml
-msgid "Center"
+#: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml
+msgid "Center the icons on the panel"
 msgstr ""
 
 #: package/contents/config/ConfigLayout.qml package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskActions.qml package/contents/config/ConfigTaskStyle.qml
@@ -858,7 +854,7 @@ msgstr ""
 
 #: package/contents/config/ConfigPage.qml
 msgctxt "A project and what it is"
-msgid "MyFox ‒ installs Firefox with interface tweaks and keeps them up to date"
+msgid "MyFox ‒ a layer over Firefox that deeply reworks its interface and settings"
 msgstr ""
 
 #: package/contents/config/ConfigPage.qml
@@ -986,7 +982,7 @@ msgid "Display"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml
-msgid "Icon hover effects"
+msgid "Zoom the icon under the cursor"
 msgstr ""
 
 #: package/contents/config/ConfigQuickSetup.qml package/contents/config/ConfigTaskStyle.qml
@@ -1464,10 +1460,6 @@ msgid "Dim the icon of a minimized task"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
-msgid "Animate task icon when a window wants attention"
-msgstr ""
-
-#: package/contents/config/ConfigTaskStyle.qml
 msgctxt "Task button: its title text"
 msgid "Text"
 msgstr ""
@@ -1677,6 +1669,11 @@ msgid "Effects"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Icon zoom"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
 msgid "On hover:"
 msgstr ""
 
@@ -1707,6 +1704,24 @@ msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
 msgid "Zoom animation duration (ms):"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Icon"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Brighten the icon under the cursor"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgid "Animate task icon when a window wants attention"
+msgstr ""
+
+#: package/contents/config/ConfigTaskStyle.qml
+msgctxt "Task Styling › Effects: a group heading"
+msgid "Panel"
 msgstr ""
 
 #: package/contents/config/ConfigTaskStyle.qml
@@ -1787,15 +1802,7 @@ msgid "Under thumbnails"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
-msgid "In group tooltips:"
-msgstr ""
-
-#: package/contents/config/ConfigTooltips.qml
-msgid "One panel below the windows"
-msgstr ""
-
-#: package/contents/config/ConfigTooltips.qml
-msgid "Hidden"
+msgid "Show media controls in group tooltips"
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
@@ -1836,11 +1843,11 @@ msgid "Roundness:"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Max segments:"
+msgid "Max indicators per button:"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
-msgid "Show '+' on overflow"
+msgid "Show “+” when there are more windows"
 msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
