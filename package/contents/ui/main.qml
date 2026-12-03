@@ -352,6 +352,9 @@ PlasmoidItem {
     property int instantHoveredIndex: instantHoveredTask ? instantHoveredTask.index : -1
     property real instantHoveredFraction: 0.5
     property bool isTooltipHovered: false
+    // Whether the pointer has been over the shown tooltip yet.
+    property bool tooltipReached: false
+    onIsTooltipHoveredChanged: if (isTooltipHovered) tooltipReached = true
     // An open context menu of a tooltip thumbnail and the task whose tooltip
     // it came from. The tooltip stays up while it's open; hovering another
     // task moves the tooltip away from it, so the menu closes too.
@@ -409,6 +412,7 @@ PlasmoidItem {
     readonly property point pointerPosition: rootHoverHandler.point.position
 
     function showTooltip(task: Task, byClick: bool): void {
+        tasks.tooltipReached = tasks.isTooltipHovered;
         tasks.currentHoveredTask = task;
         tasks.toolTipOpenedByClick = byClick ? task : null;
     }
@@ -478,7 +482,9 @@ PlasmoidItem {
     // group's windows in it: it was opened from the keyboard.
     Timer {
         id: tooltipCloseTimer
-        interval: 250
+        // A tooltip opened by a click waits longer while the pointer is on
+        // its way from the button to it, so crossing the gap doesn't close it.
+        interval: tasks.toolTipOpenedByClick !== null && !tasks.tooltipReached ? 1500 : 250
         running: !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
         onTriggered: {
             if (!tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
