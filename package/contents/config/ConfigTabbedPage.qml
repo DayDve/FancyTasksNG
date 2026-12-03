@@ -188,14 +188,13 @@ ColumnLayout {
         }
     }
 
-    // Why the current tab is greyed out. It keeps its place when there's
-    // nothing to say, so the form under it doesn't jump.
+    // Why the current tab is greyed out; only while it is.
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
         // Not with the section's options on the tab: what greys it out is
         // right above it.
         visible: tabbedPage._hasUnavailableTabs && !tabbedPage._headerOnTab
-        opacity: !!tabbedPage._currentTabItem && !tabbedPage._currentTabItem.available ? 1 : 0
+            && !!tabbedPage._currentTabItem && !tabbedPage._currentTabItem.available
         spacing: Kirigami.Units.smallSpacing
         Kirigami.Icon {
             source: "dialog-information"
