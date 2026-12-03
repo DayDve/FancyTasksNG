@@ -135,7 +135,7 @@ DropArea {
         repeat: false
         property var itemToHide: null
         onTriggered: {
-            if (itemToHide && itemToHide.toolTipOpen && !dropArea.tasks.isTooltipHovered) {
+            if (itemToHide && itemToHide.toolTipOpen && !dropArea.tasks.isTooltipHovered && dropArea.tasks.toolTipOpenedByClick !== itemToHide) {
                 itemToHide.toolTipOpen = false;
                 if (itemToHide.tasksRoot.toolTipAreaItem === itemToHide) {
                     itemToHide.tasksRoot.toolTipAreaItem = null;

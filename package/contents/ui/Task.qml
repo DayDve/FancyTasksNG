@@ -314,7 +314,7 @@ Item {
         id: closeTimer
         interval: 250 // Time to cross the gap
         onTriggered: {
-            if (task.tasksRoot.isTooltipHovered) {
+            if (task.tasksRoot.isTooltipHovered || task.tasksRoot.toolTipOpenedByClick === task) {
                 return;
             }
 

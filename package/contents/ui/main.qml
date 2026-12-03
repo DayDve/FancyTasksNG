@@ -289,7 +289,8 @@ PlasmoidItem {
     Timer {
         id: tooltipCloseTimer
         interval: 500
-        running: !tasks.isTooltipHovered && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
+        // Click-opened previews stay open until selection or dismissal.
+        running: tasks.toolTipOpenedByClick === null && !tasks.isTooltipHovered && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
         onTriggered: {
             if (!tasks.isTooltipHovered && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
                 tasks.currentHoveredTask = null;
@@ -1006,11 +1007,35 @@ PlasmoidItem {
         id: windowTooltipDialog
 
         location: tasks.effectiveLocation
-        type: PlasmaCore.Dialog.Tooltip
+        readonly property bool openedByClick: tasks.toolTipOpenedByClick !== null
+
+        type: openedByClick ? PlasmaCore.Dialog.AppletPopup : PlasmaCore.Dialog.Tooltip
 
         backgroundHints: PlasmaCore.Types.NoBackground
-        flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.WA_TranslucentBackground | Qt.BypassWindowManagerHint
-        hideOnWindowDeactivate: false
+        flags: openedByClick
+            ? Qt.Dialog | Qt.FramelessWindowHint
+            : Qt.ToolTip | Qt.FramelessWindowHint | Qt.WA_TranslucentBackground | Qt.BypassWindowManagerHint
+        hideOnWindowDeactivate: openedByClick
+
+        onWindowDeactivated: {
+            if (openedByClick) {
+                tasks.toolTipOpenedByClick.closeTooltip();
+                tasks.cancelHighlightWindows();
+            }
+        }
+
+        function activateClickPreview(): void {
+            // Defer until the dialog's type, flags and visibility have updated.
+            // Also covers clicking a task whose hover preview is already visible.
+            Qt.callLater(() => {
+                if (windowTooltipDialog.openedByClick && windowTooltipDialog.shouldShow && windowTooltipDialog.visible) {
+                    windowTooltipDialog.requestActivate();
+                }
+            });
+        }
+
+        onOpenedByClickChanged: if (openedByClick) activateClickPreview()
+        onShouldShowChanged: if (shouldShow && openedByClick) activateClickPreview()
 
         readonly property bool shouldShow: tasks.config.enableToolTips && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.inPopup
         visible: (shouldShow && toolTipInstance.implicitWidth > 0) || winContainer.opacity > 0
