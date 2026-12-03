@@ -56,9 +56,17 @@ ConfigPage {
         framed: false
 
         ConfigTab {
+            // The panels in the middle of the page, not in the column of a
+            // form's fields.
+            wideMode: true
+
             ConfigPanel {
+                Kirigami.FormData.isSection: true
+                Layout.fillWidth: true
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
                 // --- Task buttons ---
                 Kirigami.Heading {
                     level: 4
@@ -172,6 +180,7 @@ ConfigPage {
             // fit, the rest below ---
             GridLayout {
                 id: smallPanels
+                Kirigami.FormData.isSection: true
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.fillWidth: true
@@ -316,8 +325,12 @@ ConfigPage {
             }
 
             ConfigPanel {
+                Kirigami.FormData.isSection: true
+                Layout.fillWidth: true
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
                 // --- Indicators and signals ---
                 Kirigami.Heading {
                     level: 4
@@ -384,6 +397,7 @@ ConfigPage {
             // --- Mouse and keyboard, side by side and of one height; one
             // under the other in a narrow window ---
             GridLayout {
+                Kirigami.FormData.isSection: true
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Layout.fillWidth: true

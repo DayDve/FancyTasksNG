@@ -103,11 +103,18 @@ ConfigPage {
         ConfigTab {
             title: Wrappers.i18n("Mouse")
             iconName: "input-mouse"
+            // The panels in the middle of the tab, not in the column of a
+            // form's fields.
+            wideMode: true
 
             ConfigPanel {
                 Kirigami.FormData.isSection: true
+                Layout.fillWidth: true
                 // A form gives a row its implicit width, too narrow here.
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 56
+                // Wide enough for the wheel's lists in full.
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 56
+                Layout.alignment: Qt.AlignHCenter
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary
@@ -220,8 +227,12 @@ ConfigPage {
             // The wheel options on a panel of their own.
             ConfigPanel {
                 Kirigami.FormData.isSection: true
+                Layout.fillWidth: true
                 // A form gives a row its implicit width, too narrow here.
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 56
+                // Wide enough for the wheel's lists in full.
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 56
+                Layout.alignment: Qt.AlignHCenter
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary
