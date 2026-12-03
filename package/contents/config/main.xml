@@ -117,6 +117,10 @@
       <label>Show tooltips when hovering over task buttons</label>
       <default>true</default>
     </entry>
+    <entry name="keepClickTooltipsOpen" type="Bool">
+      <label>Keep click-opened window previews open until selection, another task-button click, or focus loss.</label>
+      <default>false</default>
+    </entry>
     <entry name="hideLauncherToolTips" type="Bool">
       <label>Don't show tooltips for pinned apps that aren't running</label>
       <default>false</default>

@@ -62,6 +62,8 @@ Kirigami.Page {
     property bool cfg_forceStripesDefault: false
     property bool cfg_enableToolTips: true
     property bool cfg_enableToolTipsDefault: true
+    property bool cfg_keepClickTooltipsOpen: false
+    property bool cfg_keepClickTooltipsOpenDefault: false
     property bool cfg_hideLauncherToolTips: false
     property bool cfg_hideLauncherToolTipsDefault: false
     property bool cfg_showToolTips: true

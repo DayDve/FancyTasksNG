@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Persistent Click Previews:** Optional setting under Task Tooltips to keep a preview opened by a task-button click open until a window is selected, the task button is clicked again, or the preview loses focus. Drag-opened previews retain their focusless behavior.
 - **Links Menu in the Settings:** A menu button in the header of every settings section opens the project on GitHub, the KDE Store page, the list of changes, a bug report or a feature request, ways to support me, and my other projects.
 - **Troubleshooting in the Settings:** Advanced can restart the widget's background service (app actions in the menus, recent files, notification counts, keyboard shortcuts) without restarting Plasma, and save the diagnostics report for a bug report without the repository.
 - **Reset All Settings:** Advanced can put every setting of the widget back to its default value, and on request the pinned apps and the icon replacements too. Advanced now has the preview, so the result of a reset or an import shows before Apply.

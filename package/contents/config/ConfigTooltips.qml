@@ -63,6 +63,23 @@ ConfigPage {
                     onToggled: tooltipsPage.cfg_highlightWindows = checked
                 }
             }
+            RowLayout {
+                Layout.fillWidth: true
+                Item { implicitWidth: Kirigami.Units.gridUnit }
+                CheckBox {
+                    id: keepClickTooltipsOpen
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
+                    enabled: enableToolTips.checked
+                    text: Wrappers.i18n("Keep previews open after clicking a task button")
+                    checked: tooltipsPage.cfg_keepClickTooltipsOpen
+                    onToggled: tooltipsPage.cfg_keepClickTooltipsOpen = checked
+                }
+                ConfigHint {
+                    target: keepClickTooltipsOpen
+                    info: Wrappers.i18n("Click outside the preview, select a window, or click the task button again to close it.")
+                }
+            }
         }
 
         ConfigTab {

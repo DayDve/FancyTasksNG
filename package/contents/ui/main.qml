@@ -348,6 +348,14 @@ PlasmoidItem {
     // then stays until clicked again or dismissed, in text mode for groups).
     property Task currentHoveredTask: null
     property Task toolTipOpenedByClick: null
+    property bool clickPreviewDialogMode: false
+    readonly property bool tooltipPinned: tasks.config.keepClickTooltipsOpen && clickPreviewDialogMode && toolTipOpenedByClick !== null
+    onTooltipPinnedChanged: if (tooltipPinned) windowTooltipDialog.activateClickPreview()
+    onDragOverAppletChanged: {
+        if (dragOverApplet && tooltipPinned) {
+            toolTipOpenedByClick = null;
+        }
+    }
     property Task instantHoveredTask: null
     property int instantHoveredIndex: instantHoveredTask ? instantHoveredTask.index : -1
     property real instantHoveredFraction: 0.5
@@ -412,6 +420,17 @@ PlasmoidItem {
     readonly property point pointerPosition: rootHoverHandler.point.position
 
     function showTooltip(task: Task, byClick: bool): void {
+        if (tasks.clickPreviewDialogMode !== tasks.config.keepClickTooltipsOpen) {
+            const animate = tasks.tooltipAnimationEnabled;
+            tasks.tooltipAnimationEnabled = false;
+            tasks.currentHoveredTask = null;
+            windowTooltipDialog.hide();
+            tasks.clickPreviewDialogMode = tasks.config.keepClickTooltipsOpen;
+            tasks.tooltipAnimationEnabled = animate;
+        }
+        if (!byClick && tasks.tooltipPinned && tasks.currentHoveredTask === task && !tasks.dragOverApplet) {
+            return;
+        }
         tasks.tooltipReached = tasks.isTooltipHovered;
         tasks.currentHoveredTask = task;
         tasks.toolTipOpenedByClick = byClick ? task : null;
@@ -485,9 +504,9 @@ PlasmoidItem {
         // A tooltip opened by a click waits longer while the pointer is on
         // its way from the button to it, so crossing the gap doesn't close it.
         interval: tasks.toolTipOpenedByClick !== null && !tasks.tooltipReached ? 1500 : 250
-        running: !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
+        running: !tasks.tooltipPinned && !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
         onTriggered: {
-            if (!tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
+            if (!tasks.tooltipPinned && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
                 tasks.currentHoveredTask = null;
             }
         }
@@ -1631,16 +1650,35 @@ PlasmoidItem {
         id: windowTooltipDialog
 
         location: tasks.effectiveLocation
-        type: PlasmaCore.Dialog.Tooltip
+        type: tasks.clickPreviewDialogMode ? PlasmaCore.Dialog.AppletPopup : PlasmaCore.Dialog.Tooltip
 
         backgroundHints: PlasmaCore.Types.NoBackground
-        flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.BypassWindowManagerHint
-        hideOnWindowDeactivate: false
+        flags: tasks.clickPreviewDialogMode
+            ? Qt.Dialog | Qt.FramelessWindowHint | (tasks.tooltipPinned ? 0 : Qt.WindowDoesNotAcceptFocus)
+            : Qt.ToolTip | Qt.FramelessWindowHint | Qt.BypassWindowManagerHint
+        hideOnWindowDeactivate: tasks.tooltipPinned
+
+        onWindowDeactivated: {
+            if (tasks.tooltipPinned && !tasks.dragOverApplet && toolTipInstance.innerDragCount === 0) {
+                tasks.dismissTooltip();
+            }
+        }
+
+        function activateClickPreview(): void {
+            Qt.callLater(() => {
+                if (tasks.tooltipPinned && windowTooltipDialog.shouldShow && windowTooltipDialog.visible) {
+                    windowTooltipDialog.requestActivate();
+                }
+            });
+        }
+
+        onShouldShowChanged: if (shouldShow && tasks.tooltipPinned) activateClickPreview()
+        onVisibleChanged: if (visible && shouldShow && tasks.tooltipPinned) activateClickPreview()
 
         // Letter Jump shows a group's tooltip with tooltips turned off too.
         readonly property bool shouldShow: (tasks.config.enableToolTips || tasks.groupHintMode) && tasks.currentHoveredTask !== null
         visible: (shouldShow && toolTipInstance.implicitWidth > 0) || winContainer.opacity > 0
-        visualParent: tooltipStrip
+        visualParent: tasks.clickPreviewDialogMode ? (tasks.currentHoveredTask ? tasks.currentHoveredTask.tooltipAnchor : tasks.lastTooltipParent) : tooltipStrip
 
         mainItem: Item {
             id: winContainer
@@ -1698,8 +1736,8 @@ PlasmoidItem {
                 }
             }
 
-            implicitWidth: tasks.vertical ? depth + marginLeft + marginRight : tasks.screenLength
-            implicitHeight: tasks.vertical ? tasks.screenLength : depth + marginTop + marginBottom
+            implicitWidth: tasks.vertical ? depth + marginLeft + marginRight : (tasks.clickPreviewDialogMode ? targetWidth + marginLeft + marginRight : tasks.screenLength)
+            implicitHeight: tasks.vertical ? (tasks.clickPreviewDialogMode ? targetHeight + marginTop + marginBottom : tasks.screenLength) : depth + marginTop + marginBottom
             width: implicitWidth
             height: implicitHeight
 
@@ -1811,6 +1849,11 @@ PlasmoidItem {
                     }
 
                     onContainsMouseChanged: tasks.isTooltipHovered = containsMouse
+                    onInnerDragCountChanged: {
+                        if (innerDragCount > 0 && tasks.tooltipPinned) {
+                            tasks.toolTipOpenedByClick = null;
+                        }
+                    }
 
                     parentTask: tasks.currentHoveredTask
                     tasksModel: tasks.tasksModel
