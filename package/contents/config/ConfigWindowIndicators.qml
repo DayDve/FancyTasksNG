@@ -143,7 +143,7 @@ ConfigPage {
             RowLayout {
                 spacing: Kirigami.Units.smallSpacing
                 Label {
-                    text: Wrappers.i18n("Max segments:")
+                    text: Wrappers.i18n("Max indicators per button:")
                 }
                 SpinBox {
                     from: 1
@@ -159,7 +159,7 @@ ConfigPage {
             CheckBox {
                 Layout.fillWidth: true
                 Layout.maximumWidth: Math.ceil(implicitWidth)
-                text: Wrappers.i18n("Show '+' on overflow")
+                text: Wrappers.i18n("Show “+” when there are more windows")
                 checked: indicatorsPage.cfg_indicatorShowPlus
                 onToggled: indicatorsPage.cfg_indicatorShowPlus = checked
             }

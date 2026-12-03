@@ -93,8 +93,10 @@ Flow {
             }
 
             readonly property bool hovered: indicatorsFlow.taskItem.containsMouse || indicatorsFlow.taskItem.isHovered
-            // The last segment turns into a "+" when there are more windows than segments.
+            // The last segment turns into a "+" when there are more windows than
+            // segments; not the line style's first one, which stays the line.
             readonly property bool showsPlus: indicatorsFlow.config.indicatorShowPlus && index === maxStates - 1 && indicatorsFlow.taskCount > maxStates
+                && !(isFirst && indicatorsFlow.config.indicatorStyle === 0)
 
             // [length, thickness] of a segment in its state: the hover size if
             // it has its own, else the group or active size, else the base one.
