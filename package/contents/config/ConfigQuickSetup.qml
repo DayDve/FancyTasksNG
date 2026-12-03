@@ -168,6 +168,152 @@ ConfigPage {
                 }
             }
 
+            // --- Signals, grouping and tooltips: side by side as many as
+            // fit, the rest below ---
+            GridLayout {
+                id: smallPanels
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Layout.fillWidth: true
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+                Layout.alignment: Qt.AlignHCenter
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.largeSpacing
+                columns: {
+                    let widest = 0;
+                    for (const panel of smallPanels.children)
+                        widest = Math.max(widest, panel.implicitWidth);
+                    const fit = Math.floor((smallPanels.width + columnSpacing) / (widest + columnSpacing));
+                    return Math.max(1, Math.min(smallPanels.children.length, fit));
+                }
+
+                ConfigPanel {
+                    Layout.alignment: Qt.AlignTop
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: implicitWidth
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18n("App Signals")
+                    }
+                    RowLayout {
+                        CheckBox {
+                            text: Wrappers.i18nc("App signals: turns them all on", "Enable")
+                            checked: quickPage.cfg_showAppSignals
+                            onToggled: quickPage.cfg_showAppSignals = checked
+                        }
+                        ConfigHint {
+                            info: Wrappers.i18n("Audio, notifications and progress on task buttons")
+                        }
+                    }
+                    // The link to the section sits at the bottom of the panel.
+                    Item { Layout.fillHeight: true }
+                    SectionLink {
+                        cfgPage: quickPage
+                        section: "ConfigAppSignals.qml"
+                        icon.name: "preferences-desktop-notification-bell"
+                        text: Wrappers.i18n("App Signals")
+                    }
+                }
+
+                ConfigPanel {
+                    Layout.alignment: Qt.AlignTop
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: implicitWidth
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18n("Grouping of tasks")
+                    }
+                    ButtonGroup {
+                        id: groupingGroup
+                    }
+                    RadioButton {
+                        ButtonGroup.group: groupingGroup
+                        text: Wrappers.i18nc("State", "Disabled")
+                        checked: quickPage.cfg_groupingStrategy === 0
+                        onToggled: if (checked) quickPage.cfg_groupingStrategy = 0
+                    }
+                    RadioButton {
+                        ButtonGroup.group: groupingGroup
+                        text: Wrappers.i18n("Windows side by side")
+                        checked: quickPage.cfg_groupingStrategy === 1 && !quickPage.cfg_groupPopups
+                        onToggled: {
+                            if (checked) {
+                                quickPage.cfg_groupingStrategy = 1;
+                                quickPage.cfg_groupPopups = false;
+                            }
+                        }
+                    }
+                    RadioButton {
+                        ButtonGroup.group: groupingGroup
+                        text: Wrappers.i18n("Combined into one button")
+                        checked: quickPage.cfg_groupingStrategy === 1 && quickPage.cfg_groupPopups
+                        onToggled: {
+                            if (checked) {
+                                quickPage.cfg_groupingStrategy = 1;
+                                quickPage.cfg_groupPopups = true;
+                            }
+                        }
+                    }
+                    // The link to the section sits at the bottom of the panel.
+                    Item { Layout.fillHeight: true }
+                    SectionLink {
+                        cfgPage: quickPage
+                        section: "ConfigTaskList.qml"
+                        icon.name: "view-list-details"
+                        text: Wrappers.i18n("Task List")
+                    }
+                }
+
+                // One choice for enableToolTips and showToolTips.
+                ConfigPanel {
+                    Layout.alignment: Qt.AlignTop
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: implicitWidth
+                    Kirigami.Heading {
+                        level: 4
+                        type: Kirigami.Heading.Type.Primary
+                        text: Wrappers.i18nc("Quick Setup group", "Tooltips")
+                    }
+                    ButtonGroup {
+                        id: tooltipsGroup
+                    }
+                    // A choice of the thumbnails only: the tooltips stay on
+                    // either way. With them off in Task Tooltips, neither.
+                    RadioButton {
+                        ButtonGroup.group: tooltipsGroup
+                        text: Wrappers.i18n("With window thumbnails")
+                        checked: quickPage.cfg_enableToolTips && quickPage.cfg_showToolTips
+                        onToggled: {
+                            if (checked) {
+                                quickPage.cfg_enableToolTips = true;
+                                quickPage.cfg_showToolTips = true;
+                            }
+                        }
+                    }
+                    RadioButton {
+                        ButtonGroup.group: tooltipsGroup
+                        text: Wrappers.i18n("Without window thumbnails")
+                        checked: quickPage.cfg_enableToolTips && !quickPage.cfg_showToolTips
+                        onToggled: {
+                            if (checked) {
+                                quickPage.cfg_enableToolTips = true;
+                                quickPage.cfg_showToolTips = false;
+                            }
+                        }
+                    }
+                    // The link to the section sits at the bottom of the panel.
+                    Item { Layout.fillHeight: true }
+                    SectionLink {
+                        cfgPage: quickPage
+                        section: "ConfigTooltips.qml"
+                        icon.name: "help-hint"
+                        text: Wrappers.i18nc("Quick Setup group", "Tooltips")
+                    }
+                }
+            }
+
             ConfigPanel {
                 // A form gives a row its implicit width, too narrow here.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 40
@@ -353,156 +499,6 @@ ConfigPage {
                         tab: 1
                         icon.name: "input-keyboard"
                         text: Wrappers.i18n("Keyboard Actions")
-                    }
-                }
-            }
-
-            // --- Signals, grouping and tooltips: side by side as many as
-            // fit, the rest below ---
-            GridLayout {
-                id: smallPanels
-                // A form gives a row its implicit width, too narrow here.
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
-                Layout.fillWidth: true
-                Layout.maximumWidth: Kirigami.Units.gridUnit * 40
-                Layout.alignment: Qt.AlignHCenter
-                columnSpacing: Kirigami.Units.largeSpacing
-                rowSpacing: Kirigami.Units.largeSpacing
-                columns: {
-                    let widest = 0;
-                    for (const panel of smallPanels.children)
-                        widest = Math.max(widest, panel.implicitWidth);
-                    const fit = Math.floor((smallPanels.width + columnSpacing) / (widest + columnSpacing));
-                    return Math.max(1, Math.min(smallPanels.children.length, fit));
-                }
-
-                ConfigPanel {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.fillHeight: true
-                    Layout.preferredWidth: implicitWidth
-                    Kirigami.Heading {
-                        level: 4
-                        type: Kirigami.Heading.Type.Primary
-                        text: Wrappers.i18n("App Signals")
-                    }
-                    RowLayout {
-                        CheckBox {
-                            text: Wrappers.i18nc("App signals: turns them all on", "Enable")
-                            checked: quickPage.cfg_showAppSignals
-                            onToggled: quickPage.cfg_showAppSignals = checked
-                        }
-                        ConfigHint {
-                            info: Wrappers.i18n("Audio, notifications and progress on task buttons")
-                        }
-                    }
-                    // The link to the section sits at the bottom of the panel.
-                    Item { Layout.fillHeight: true }
-                    SectionLink {
-                        cfgPage: quickPage
-                        section: "ConfigAppSignals.qml"
-                        icon.name: "preferences-desktop-notification-bell"
-                        text: Wrappers.i18n("App Signals")
-                    }
-                }
-
-                ConfigPanel {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.fillHeight: true
-                    Layout.preferredWidth: implicitWidth
-                    Kirigami.Heading {
-                        level: 4
-                        type: Kirigami.Heading.Type.Primary
-                        text: Wrappers.i18n("Grouping of tasks")
-                    }
-                    ButtonGroup {
-                        id: groupingGroup
-                    }
-                    RadioButton {
-                        ButtonGroup.group: groupingGroup
-                        text: Wrappers.i18nc("State", "Disabled")
-                        checked: quickPage.cfg_groupingStrategy === 0
-                        onToggled: if (checked) quickPage.cfg_groupingStrategy = 0
-                    }
-                    RadioButton {
-                        ButtonGroup.group: groupingGroup
-                        text: Wrappers.i18n("Windows side by side")
-                        checked: quickPage.cfg_groupingStrategy === 1 && !quickPage.cfg_groupPopups
-                        onToggled: {
-                            if (checked) {
-                                quickPage.cfg_groupingStrategy = 1;
-                                quickPage.cfg_groupPopups = false;
-                            }
-                        }
-                    }
-                    RadioButton {
-                        ButtonGroup.group: groupingGroup
-                        text: Wrappers.i18n("Combined into one button")
-                        checked: quickPage.cfg_groupingStrategy === 1 && quickPage.cfg_groupPopups
-                        onToggled: {
-                            if (checked) {
-                                quickPage.cfg_groupingStrategy = 1;
-                                quickPage.cfg_groupPopups = true;
-                            }
-                        }
-                    }
-                    // The link to the section sits at the bottom of the panel.
-                    Item { Layout.fillHeight: true }
-                    SectionLink {
-                        cfgPage: quickPage
-                        section: "ConfigTaskList.qml"
-                        icon.name: "view-list-details"
-                        text: Wrappers.i18n("Task List")
-                    }
-                }
-
-                // One choice for enableToolTips and showToolTips.
-                ConfigPanel {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.fillHeight: true
-                    Layout.preferredWidth: implicitWidth
-                    Kirigami.Heading {
-                        level: 4
-                        type: Kirigami.Heading.Type.Primary
-                        text: Wrappers.i18nc("Quick Setup group", "Tooltips")
-                    }
-                    ButtonGroup {
-                        id: tooltipsGroup
-                    }
-                    RadioButton {
-                        ButtonGroup.group: tooltipsGroup
-                        text: Wrappers.i18n("Off")
-                        checked: !quickPage.cfg_enableToolTips
-                        onToggled: if (checked) quickPage.cfg_enableToolTips = false
-                    }
-                    RadioButton {
-                        ButtonGroup.group: tooltipsGroup
-                        text: Wrappers.i18n("Without window thumbnails")
-                        checked: quickPage.cfg_enableToolTips && !quickPage.cfg_showToolTips
-                        onToggled: {
-                            if (checked) {
-                                quickPage.cfg_enableToolTips = true;
-                                quickPage.cfg_showToolTips = false;
-                            }
-                        }
-                    }
-                    RadioButton {
-                        ButtonGroup.group: tooltipsGroup
-                        text: Wrappers.i18n("With window thumbnails")
-                        checked: quickPage.cfg_enableToolTips && quickPage.cfg_showToolTips
-                        onToggled: {
-                            if (checked) {
-                                quickPage.cfg_enableToolTips = true;
-                                quickPage.cfg_showToolTips = true;
-                            }
-                        }
-                    }
-                    // The link to the section sits at the bottom of the panel.
-                    Item { Layout.fillHeight: true }
-                    SectionLink {
-                        cfgPage: quickPage
-                        section: "ConfigTooltips.qml"
-                        icon.name: "help-hint"
-                        text: Wrappers.i18nc("Quick Setup group", "Tooltips")
                     }
                 }
             }
