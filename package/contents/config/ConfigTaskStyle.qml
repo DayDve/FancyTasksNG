@@ -145,6 +145,8 @@ ConfigPage {
                         Layout.fillWidth: true
                         ComboBox {
                             id: clipIconBackgroundColorMode
+                            // As wide as its longest item at most.
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             Layout.fillWidth: true
                             model: [
                                 Wrappers.i18n("Custom color"),

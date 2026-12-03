@@ -153,6 +153,8 @@ ConfigPage {
                         spacing: Kirigami.Units.smallSpacing
                         ComboBox {
                             id: badgeColorMode
+                            // As wide as its longest item at most.
+                            Layout.maximumWidth: Math.ceil(implicitWidth)
                             Layout.fillWidth: true
                             model: [
                                 Wrappers.i18n("Adaptive (theme color)"),

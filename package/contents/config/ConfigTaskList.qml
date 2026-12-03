@@ -159,6 +159,8 @@ ConfigPage {
             // launchers separate", so the combo starts at 1 and the checkbox
             // picks between 0 and 1.
             ComboBox {
+                // As wide as its longest item at most.
+                Layout.maximumWidth: Math.ceil(implicitWidth)
                 Layout.fillWidth: true
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 14
                 Layout.minimumWidth: Kirigami.Units.gridUnit * 6

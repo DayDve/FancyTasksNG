@@ -105,6 +105,9 @@ ConfigPage {
             iconName: "input-mouse"
 
             ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary
@@ -216,6 +219,9 @@ ConfigPage {
 
             // The wheel options on a panel of their own.
             ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
                 Kirigami.Heading {
                     level: 4
                     type: Kirigami.Heading.Type.Primary

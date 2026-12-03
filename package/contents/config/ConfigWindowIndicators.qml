@@ -93,6 +93,8 @@ ConfigPage {
             RowLayout {
                 ComboBox {
                     id: indicatorLocation
+                    // As wide as its longest item at most.
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
                     Layout.fillWidth: true
                     enabled: indicatorOverride.checked
                     model: [
