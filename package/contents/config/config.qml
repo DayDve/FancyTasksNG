@@ -16,52 +16,52 @@ ConfigModel {
     // qmllint disable unqualified
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Quick Setup")
-        icon: "speedometer"
+        icon: Qt.resolvedUrl("../icons/settings/quick-setup.svg")
         source: "../config/ConfigQuickSetup.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Task Layout")
-        icon: "distribute-horizontal-x"
+        icon: Qt.resolvedUrl("../icons/settings/task-layout.svg")
         source: "../config/ConfigLayout.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Task Styling")
-        icon: "preferences-desktop-color"
+        icon: Qt.resolvedUrl("../icons/settings/task-styling.svg")
         source: "../config/ConfigTaskStyle.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Window Indicators")
-        icon: "preferences-desktop-navigation"
+        icon: Qt.resolvedUrl("../icons/settings/window-indicators.svg")
         source: "../config/ConfigWindowIndicators.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "App Signals")
-        icon: "preferences-desktop-notification-bell"
+        icon: Qt.resolvedUrl("../icons/settings/app-signals.svg")
         source: "../config/ConfigAppSignals.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Task Actions")
-        icon: "input-mouse"
+        icon: Qt.resolvedUrl("../icons/settings/task-actions.svg")
         source: "../config/ConfigTaskActions.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Task Tooltips")
-        icon: "help-hint"
+        icon: Qt.resolvedUrl("../icons/settings/task-tooltips.svg")
         source: "../config/ConfigTooltips.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Context Menu")
-        icon: "application-menu"
+        icon: Qt.resolvedUrl("../icons/settings/context-menu.svg")
         source: "../config/ConfigContextMenu.qml"
     }
     ConfigCategory {
         name: i18nc("Short section name in the settings sidebar", "Pinned Applications")
-        icon: "window-pin"
+        icon: Qt.resolvedUrl("../icons/settings/pinned-applications.svg")
         source: "../config/ConfigPinnedApps.qml"
     }
     ConfigCategory {
         name: i18n("Advanced")
-        icon: "preferences-other"
+        icon: Qt.resolvedUrl("../icons/settings/advanced.svg")
         source: "../config/ConfigAdvanced.qml"
     }
 }
