@@ -24,6 +24,7 @@ MouseArea {
     required property var tasksModel
 
     property bool globalHovered: false
+    readonly property bool highlightHovered: containsMouse || globalHovered
     readonly property bool dragHovered: thumbnailDrop.containsDrag
 
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
@@ -72,10 +73,8 @@ MouseArea {
     property var toolTipDelegate
 
     function updateHoverState() {
-        if (rootTask.tasksRoot) {
-            const isHovered = containsMouse || globalHovered;
-            
-            if (isHovered) {
+        if (rootTask && rootTask.tasksRoot && winId !== undefined) {
+            if (highlightHovered) {
                 rootTask.tasksRoot.windowsHovered([winId], true);
             } else if (toolTipDelegate && toolTipDelegate.containsMouse && toolTipDelegate.isGroup) {
                 // Delegate handles clearing when mouse leaves the group, or next item takes over.
@@ -85,8 +84,8 @@ MouseArea {
         }
     }
 
-    onContainsMouseChanged: updateHoverState()
-    onGlobalHoveredChanged: updateHoverState()
+    onHighlightHoveredChanged: updateHoverState()
+    onWinIdChanged: if (highlightHovered) updateHoverState()
 
     // A file dragged over a thumbnail highlights its window; leaving the
     // thumbnail on any side but the panel's, not onto another thumbnail,
