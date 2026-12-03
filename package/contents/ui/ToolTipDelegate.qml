@@ -516,11 +516,6 @@ Loader {
 
             PlasmaComponents3.ScrollView {
                 id: scrollView
-                // In text mode (no thumbnails), extend to tooltip edges
-                Layout.leftMargin: toolTipDelegate.showThumbnails ? 0 : -6
-                Layout.rightMargin: toolTipDelegate.showThumbnails ? 0 : -6
-                Layout.bottomMargin: toolTipDelegate.showThumbnails ? 0 : -6
-                
                 // Remove default padding/background to prevent size mismatch
                 padding: 0
                 background: null
@@ -562,7 +557,8 @@ Loader {
                         ListView.Vertical : ListView.Horizontal
                         
                     reuseItems: true
-                    spacing: Kirigami.Units.smallSpacing
+                    // Rows of a list sit close, as in a menu.
+                    spacing: toolTipDelegate.showThumbnails ? Kirigami.Units.smallSpacing : Math.round(Kirigami.Units.smallSpacing / 2)
                     
                     clip: false
                 }

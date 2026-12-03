@@ -75,7 +75,6 @@ Item {
 
     PlasmaExtras.Highlight {
         anchors.fill: parent
-        anchors.margins: -Kirigami.Units.smallSpacing / 2
         visible: (root.isHovered || (root.isGroup && root.isWindowActive)) && !root.showThumbnails
         opacity: root.isHovered ? 1.0 : (root.isWindowActive ? 0.6 : 0.0)
 
