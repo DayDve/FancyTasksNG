@@ -282,7 +282,9 @@ Item {
                 anchors.fill: parent
 
                 roundToIconSize: false
-                active: iconBox._taskHighlighted
+                // Not the icon's "active" variant: it switches at once. The
+                // brightening, when on, fades in instead (the effect below).
+                active: false
                 // Classic mode dims a minimized window's icon with its title.
                 // A stylized icon is drawn by the stylizer instead.
                 opacity: iconBox.stylized && !iconBox.plainWhileStylized ? 0 : iconBox.iconOpacity
@@ -293,9 +295,16 @@ Item {
 
                 source: iconBox._taskHasModel ? iconBox.taskItem.iconSource : ""
 
-                layer.enabled: iconBox.castsShadow || iconBox.config.clipIconToShape
+                // Task Styling › Effects: brighter under the cursor, faded in.
+                property real hoverBrightness: iconBox.config.iconHoverBrighten && iconBox._taskHighlighted ? 0.2 : 0
+                Behavior on hoverBrightness {
+                    NumberAnimation { duration: Kirigami.Units.longDuration }
+                }
+
+                layer.enabled: iconBox.castsShadow || iconBox.config.clipIconToShape || hoverBrightness > 0
                 layer.smooth: true
                 layer.effect: MultiEffect {
+                    brightness: innerIcon.hoverBrightness
                     maskEnabled: iconBox.config.clipIconToShape
                     maskSource: iconBox._iconMask
                     maskThresholdMin: 0.5

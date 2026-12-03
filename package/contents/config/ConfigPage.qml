@@ -211,6 +211,8 @@ Kirigami.Page {
     property int cfg_backgroundAttentionDefault: 1
     property string cfg_backgroundAttentionColor: "#ff9800"
     property string cfg_backgroundAttentionColorDefault: "#ff9800"
+    property bool cfg_iconHoverBrighten: false
+    property bool cfg_iconHoverBrightenDefault: false
     property bool cfg_iconInactive: false
     property bool cfg_iconInactiveDefault: false
     property bool cfg_iconMinimized: true

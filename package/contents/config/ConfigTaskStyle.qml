@@ -198,23 +198,6 @@ ConfigPage {
                         checked: stylePage.cfg_iconMinimized
                         onToggled: stylePage.cfg_iconMinimized = checked
                     }
-                    // Moved here from App Signals › Attention request.
-                    RowLayout {
-                        Layout.fillWidth: true
-                        CheckBox {
-                            id: animateAttentionStatus
-                            Layout.fillWidth: true
-                            Layout.maximumWidth: Math.ceil(implicitWidth)
-                            enabled: stylePage.iconsOnly
-                            text: Wrappers.i18n("Animate task icon when a window wants attention")
-                            checked: stylePage.cfg_animateAttentionStatus
-                            onToggled: stylePage.cfg_animateAttentionStatus = checked
-                        }
-                        ConfigHint {
-                            target: animateAttentionStatus
-                            reason: Wrappers.i18n("Only in the icons-only mode.")
-                        }
-                    }
                 }
 
                 ConfigPanel {
@@ -663,114 +646,168 @@ ConfigPage {
             id: hoverTab
             title: Wrappers.i18nc("Tab with the hover zoom and the cursor glow", "Effects")
             iconName: "followmouse"
-
-            // A classic panel ignores it (see Task.qml). One list for two
-            // settings: zoom off, or on with its style.
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-                RowLayout {
-                    id: hoverEffect
-                    enabled: stylePage.iconsOnly
-                    spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("On hover:")
-                    }
-                    ComboBox {
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: Kirigami.Units.gridUnit * 14
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 6
-                        model: [Wrappers.i18nc("Hover effect", "No effect"), Wrappers.i18nc("Hover effect", "Simple zoom"), Wrappers.i18nc("Hover effect", "Parabola")]
-                        currentIndex: stylePage.cfg_taskHoverEffect ? 1 + stylePage.cfg_taskHoverEffectStyle : 0
-                        onActivated: (index) => {
-                            stylePage.cfg_taskHoverEffect = index > 0;
-                            if (index > 0)
-                                stylePage.cfg_taskHoverEffectStyle = index - 1;
-                        }
-                    }
-                }
-                ConfigHint {
-                    target: hoverEffect
-                    reason: Wrappers.i18n("Only in the icons-only mode.")
-                }
-            }
+            // Three groups, each on a panel of its own: the zoom, the
+            // icon's own effects, the panel's.
+            framed: false
+            wideMode: true
 
             readonly property bool zoomOn: stylePage.iconsOnly && stylePage.cfg_taskHoverEffect
             readonly property string zoomReason: stylePage.iconsOnly ? ""
                 : Wrappers.i18n("Only in the icons-only mode.")
 
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18nc("Task Styling › Effects: a group heading", "Icon zoom")
+                }
+                // A classic panel ignores it (see Task.qml). One list for two
+                // settings: zoom off, or on with its style.
                 RowLayout {
-                    id: iconZoomFactor
-                    enabled: hoverTab.zoomOn
                     spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18nc("Icon zoom on hover, followed by a number of pixels", "Zoom by:")
+                    RowLayout {
+                        id: hoverEffect
+                        enabled: stylePage.iconsOnly
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("On hover:")
+                        }
+                        ComboBox {
+                            model: [Wrappers.i18nc("Hover effect", "No effect"), Wrappers.i18nc("Hover effect", "Simple zoom"), Wrappers.i18nc("Hover effect", "Parabola")]
+                            currentIndex: stylePage.cfg_taskHoverEffect ? 1 + stylePage.cfg_taskHoverEffectStyle : 0
+                            onActivated: (index) => {
+                                stylePage.cfg_taskHoverEffect = index > 0;
+                                if (index > 0)
+                                    stylePage.cfg_taskHoverEffectStyle = index - 1;
+                            }
+                        }
                     }
-                    SpinBox {
-                        from: 0
-                        to: 50
-                        stepSize: 1
-                        value: stylePage.cfg_iconZoomFactor
-                        onValueModified: stylePage.cfg_iconZoomFactor = value
-                    }
-                    Label {
-                        text: Wrappers.i18nc("Pixels, after a number", "px")
-                    }
-                    ResetButton {
-                        page: stylePage
-                        key: "iconZoomFactor"
-                        suffix: " px"
+                    ConfigHint {
+                        target: hoverEffect
+                        reason: Wrappers.i18n("Only in the icons-only mode.")
                     }
                 }
-                ConfigHint {
-                    target: iconZoomFactor
-                    reason: hoverTab.zoomReason
-                }
-            }
-            RowLayout {
-                spacing: Kirigami.Units.smallSpacing
+
+
                 RowLayout {
-                    id: iconZoomDuration
-                    enabled: hoverTab.zoomOn
                     spacing: Kirigami.Units.smallSpacing
-                    Label {
-                        text: Wrappers.i18n("Zoom animation duration (ms):")
+                    RowLayout {
+                        id: iconZoomFactor
+                        enabled: hoverTab.zoomOn
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18nc("Icon zoom on hover, followed by a number of pixels", "Zoom by:")
+                        }
+                        SpinBox {
+                            from: 0
+                            to: 50
+                            stepSize: 1
+                            value: stylePage.cfg_iconZoomFactor
+                            onValueModified: stylePage.cfg_iconZoomFactor = value
+                        }
+                        Label {
+                            text: Wrappers.i18nc("Pixels, after a number", "px")
+                        }
+                        ResetButton {
+                            page: stylePage
+                            key: "iconZoomFactor"
+                            suffix: " px"
+                        }
                     }
-                    SpinBox {
-                        from: 0
-                        to: 1000
-                        stepSize: 50
-                        value: stylePage.cfg_iconZoomDuration
-                        onValueModified: stylePage.cfg_iconZoomDuration = value
-                    }
-                    ResetButton {
-                        page: stylePage
-                        key: "iconZoomDuration"
+                    ConfigHint {
+                        target: iconZoomFactor
+                        reason: hoverTab.zoomReason
                     }
                 }
-                ConfigHint {
-                    target: iconZoomDuration
-                    reason: hoverTab.zoomReason
+                RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    RowLayout {
+                        id: iconZoomDuration
+                        enabled: hoverTab.zoomOn
+                        spacing: Kirigami.Units.smallSpacing
+                        Label {
+                            text: Wrappers.i18n("Zoom animation duration (ms):")
+                        }
+                        SpinBox {
+                            from: 0
+                            to: 1000
+                            stepSize: 50
+                            value: stylePage.cfg_iconZoomDuration
+                            onValueModified: stylePage.cfg_iconZoomDuration = value
+                        }
+                        ResetButton {
+                            page: stylePage
+                            key: "iconZoomDuration"
+                        }
+                    }
+                    ConfigHint {
+                        target: iconZoomDuration
+                        reason: hoverTab.zoomReason
+                    }
                 }
             }
 
-            Item { height: Kirigami.Units.largeSpacing }
-
-            RowLayout {
-                Layout.fillWidth: true
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18nc("Task Styling › Effects: a group heading", "Icon")
+                }
                 CheckBox {
-                    id: cursorGlow
                     Layout.fillWidth: true
                     Layout.maximumWidth: Math.ceil(implicitWidth)
-                    enabled: stylePage.iconsOnly
-                    text: Wrappers.i18n("Glow following the cursor over task buttons")
-                    checked: stylePage.cfg_cursorGlow
-                    onToggled: stylePage.cfg_cursorGlow = checked
+                    text: Wrappers.i18n("Brighten the icon under the cursor")
+                    checked: stylePage.cfg_iconHoverBrighten
+                    onToggled: stylePage.cfg_iconHoverBrighten = checked
                 }
-                ConfigHint {
-                    target: cursorGlow
-                    reason: Wrappers.i18n("Only in the icons-only mode.")
+                RowLayout {
+                    Layout.fillWidth: true
+                    CheckBox {
+                        id: animateAttentionStatus
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
+                        enabled: stylePage.iconsOnly
+                        text: Wrappers.i18n("Animate task icon when a window wants attention")
+                        checked: stylePage.cfg_animateAttentionStatus
+                        onToggled: stylePage.cfg_animateAttentionStatus = checked
+                    }
+                    ConfigHint {
+                        target: animateAttentionStatus
+                        reason: Wrappers.i18n("Only in the icons-only mode.")
+                    }
+                }
+            }
+
+            ConfigPanel {
+                Kirigami.FormData.isSection: true
+                // A form gives a row its implicit width, too narrow here.
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 40
+                Kirigami.Heading {
+                    level: 4
+                    type: Kirigami.Heading.Type.Primary
+                    text: Wrappers.i18nc("Task Styling › Effects: a group heading", "Panel")
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    CheckBox {
+                        id: cursorGlow
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
+                        enabled: stylePage.iconsOnly
+                        text: Wrappers.i18n("Glow following the cursor over task buttons")
+                        checked: stylePage.cfg_cursorGlow
+                        onToggled: stylePage.cfg_cursorGlow = checked
+                    }
+                    ConfigHint {
+                        target: cursorGlow
+                        reason: Wrappers.i18n("Only in the icons-only mode.")
+                    }
                 }
             }
         }
