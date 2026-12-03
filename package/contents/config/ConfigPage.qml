@@ -522,7 +522,7 @@ Kirigami.Page {
                 icon.name: "starred"
                 text: Wrappers.i18n("My Other Projects")
                 Kirigami.Action {
-                    text: Wrappers.i18nc("A project and what it is", "MyFox ‒ installs Firefox with interface tweaks and keeps them up to date")
+                    text: Wrappers.i18nc("A project and what it is", "MyFox ‒ a layer over Firefox that deeply reworks its interface and settings")
                     onTriggered: Qt.openUrlExternally("https://myfox.in")
                 }
                 Kirigami.Action {
