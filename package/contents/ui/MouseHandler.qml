@@ -116,6 +116,7 @@ DropArea {
     }
 
     onExited: {
+        dropArea.tasks.dragExitTime = Date.now();
         dropArea.tasks.dragOverApplet = false;
         dropArea.tasks.dropIndicator.visible = false;
         hoveredItem = null;

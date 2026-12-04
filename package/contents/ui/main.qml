@@ -112,6 +112,9 @@ PlasmoidItem {
     // Whether a drag is over this widget, tracked by MouseHandler's DropArea:
     // a launcher dropped anywhere else is unpinned when unpinByDrag is on.
     property bool dragOverApplet: false
+    // When a drag last left the widget: a drag cancelled with Esc leaves
+    // it and ends at the same moment, one dragged off ends later.
+    property real dragExitTime: 0
 
     property bool _isApplyingConfig: false
     property bool _initialStartup: true
@@ -1356,11 +1359,14 @@ PlasmoidItem {
             Drag.onDragFinished: dropAction => {
                 // A pure launcher (no running windows) dropped anywhere but this
                 // widget is unpinned. The drop action can't tell: other targets
-                // may accept or ignore the drag either way.
+                // may accept or ignore the drag either way. A drag cancelled with
+                // Esc leaves the widget too, but ends the moment it leaves: then
+                // the launcher stays.
+                const cancelled = Date.now() - tasks.dragExitTime < 50;
                 const source = tasks.dragSource;
                 let pModel = "model";
                 let pWinIdList = "winIdList";
-                if (tasks.config.unpinByDrag && !tasks.dragOverApplet && source && source[pModel] && source[pModel].IsLauncher && source[pWinIdList].length === 0) {
+                if (tasks.config.unpinByDrag && !tasks.dragOverApplet && !cancelled && source && source[pModel] && source[pModel].IsLauncher && source[pWinIdList].length === 0) {
                     if (tasks.config.unpinAnimation > 0 && tasks.config.iconOnly === 1) {
                         tasks.spawnCloseEffect(tasks.config.unpinAnimation, source);
                         // The effect draws the icon itself from here on.
