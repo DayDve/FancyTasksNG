@@ -216,7 +216,10 @@ DropArea {
 
             if (increment === 0) return;
 
-            const anchor = dropArea.target.childAt(event.x, event.y);
+            // The task list may sit off the drop area's origin (centered
+            // icons), so the point goes into its coordinates first.
+            const position = dropArea.target.mapFromItem(dropArea, event.x, event.y);
+            const anchor = dropArea.target.childAt(position.x, position.y);
             const isCtrl = (event.modifiers & Qt.ControlModifier) && dropArea.config.wheelCtrlActionEnabled;
             const offButtons = !anchor || !anchor.model;
             const overGroup = !offButtons && anchor.model.IsGroupParent;
