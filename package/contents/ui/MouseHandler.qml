@@ -39,8 +39,8 @@ DropArea {
     }
 
     onPositionChanged: event => {
-        let above;
-        above = target.childAt(event.x, event.y);
+        const position = target.mapFromItem(dropArea, event.x, event.y);
+        const above = target.childAt(position.x, position.y);
 
         if (!above) {
             hoveredItem = null;
