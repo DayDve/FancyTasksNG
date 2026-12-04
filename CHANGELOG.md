@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Closing a Window From a Group Tooltip:** The thumbnail (or row) of a window closed from a group's tooltip fades and shrinks away, and the others slide into its place. No animation when Plasma's animations are off.
 - **Links Menu in the Settings:** A menu button in the header of every settings section opens the project on GitHub, the KDE Store page, the list of changes, a bug report or a feature request, ways to support me, and my other projects.
 - **Troubleshooting in the Settings:** Advanced can restart the widget's background service (app actions in the menus, recent files, notification counts, keyboard shortcuts) without restarting Plasma, and save the diagnostics report for a bug report without the repository.
 - **Reset All Settings:** Advanced can put every setting of the widget back to its default value, and on request the pinned apps and the icon replacements too. Advanced now has the preview, so the result of a reset or an import shows before Apply.

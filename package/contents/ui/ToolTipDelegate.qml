@@ -561,6 +561,33 @@ Loader {
                     spacing: toolTipDelegate.showThumbnails ? Kirigami.Units.smallSpacing : Math.round(Kirigami.Units.smallSpacing / 2)
                     
                     clip: false
+
+                    // A closed window's thumbnail or row fades and shrinks away,
+                    // and the others slide into its place. No animation when
+                    // Plasma's animations are off (the durations are 0).
+                    remove: Transition {
+                        ParallelAnimation {
+                            NumberAnimation {
+                                property: "opacity"
+                                to: 0
+                                duration: Kirigami.Units.longDuration
+                                easing.type: Easing.OutCubic
+                            }
+                            NumberAnimation {
+                                property: "scale"
+                                to: 0.85
+                                duration: Kirigami.Units.longDuration
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+                    }
+                    displaced: Transition {
+                        NumberAnimation {
+                            properties: "x,y"
+                            duration: Kirigami.Units.longDuration
+                            easing.type: Easing.OutCubic
+                        }
+                    }
                 }
 
                 DelegateModel {
@@ -589,6 +616,12 @@ Loader {
 
                     delegate: ToolTipInstance {
                         required property var model
+                        // Back from the pool, after a closed window's remove
+                        // transition faded and shrank it.
+                        ListView.onReused: {
+                            opacity = 1;
+                            scale = 1;
+                        }
                         
                         // In a vertical list (vertical panel) every instance spans the
                         // column, which is as wide as the widest thumbnail, and its own
