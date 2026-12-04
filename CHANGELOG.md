@@ -77,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Esc While Dragging a Pinned App:** Pressing Esc while dragging a pinned app that isn't running no longer unpins it, as if it had been dragged off the panel.
+- **Window Preview Switching:** Moving quickly between a group's window previews no longer lets a delayed hover notification highlight the previous window again.
 - **Window List Opened by a Click:** A list of a group's windows opened by a click (a group button's click set to "Shows textual list" or "Shows small window previews") no longer closes while the pointer crosses the gap between the button and the list.
 - **Window List Without Thumbnails:** The list of a group's windows without thumbnails no longer sticks to the tooltip's edges: its rows have even margins, and the highlight of a row keeps its rounded corners.
 - **Badge Text at a Fractional Scale:** At a display scale like 125% or 130%, the number or letter in a badge (notification counts, Meta+number and Letter Jump hints) sits in the middle of its circle instead of a pixel off.
