@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-03 21:30+0200\n"
+"POT-Creation-Date: 2026-12-06 18:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -293,6 +293,29 @@ msgstr ""
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Show badges as dots"
 msgid "Always"
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgid "Badge position:"
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "Badge position"
+msgid "Automatic"
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgid "By the button's side away from the screen edge."
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A badge: the notification count"
+msgid "Count"
+msgstr ""
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A badge: the mark of an app playing audio"
+msgid "Audio"
 msgstr ""
 
 #: package/contents/config/ConfigAppSignals.qml
@@ -1969,6 +1992,26 @@ msgstr ""
 
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Desaturate when minimized"
+msgstr ""
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Top left"
+msgstr ""
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Top right"
+msgstr ""
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Bottom left"
+msgstr ""
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Bottom right"
 msgstr ""
 
 #: package/contents/config/IconImportOptions.qml

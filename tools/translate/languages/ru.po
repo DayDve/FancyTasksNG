@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-03 21:30+0200\n"
+"POT-Creation-Date: 2026-12-06 18:44+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -297,6 +297,29 @@ msgstr "Если меньше"
 msgctxt "Show badges as dots"
 msgid "Always"
 msgstr "Всегда"
+
+#: package/contents/config/ConfigAppSignals.qml
+msgid "Badge position:"
+msgstr"Положение бейджей:"
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "Badge position"
+msgid "Automatic"
+msgstr"Автоматически"
+
+#: package/contents/config/ConfigAppSignals.qml
+msgid "By the button's side away from the screen edge."
+msgstr"У края кнопки, дальнего от края экрана."
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A badge: the notification count"
+msgid "Count"
+msgstr"Счётчик"
+
+#: package/contents/config/ConfigAppSignals.qml
+msgctxt "A badge: the mark of an app playing audio"
+msgid "Audio"
+msgstr"Звук"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Counter"
@@ -1755,7 +1778,7 @@ msgstr "Кроме незапущенных закреплённых прило�
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "The tooltip of a pinned app that isn't running has only its name and description."
-msgstr"В подсказке незапущенного закреплённого приложения только его название и описание."
+msgstr "В подсказке незапущенного закреплённого приложения только его название и описание."
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Hide other windows when hovering over a window in the tooltip"
@@ -1984,6 +2007,26 @@ msgstr "Непрозрачность неактивных индикаторов
 #: package/contents/config/ConfigWindowIndicators.qml
 msgid "Desaturate when minimized"
 msgstr "Обесцвечивать при сворачивании"
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Top left"
+msgstr"Слева вверху"
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Top right"
+msgstr"Справа вверху"
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Bottom left"
+msgstr"Слева внизу"
+
+#: package/contents/config/CornerPicker.qml
+msgctxt "A corner of a task button"
+msgid "Bottom right"
+msgstr"Справа внизу"
 
 #: package/contents/config/IconImportOptions.qml
 msgid "Icons from the icon theme:"
