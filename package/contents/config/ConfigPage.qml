@@ -362,6 +362,12 @@ Kirigami.Page {
     property int cfg_badgeDotModeDefault: 2
     property int cfg_badgeDotThreshold: 10
     property int cfg_badgeDotThresholdDefault: 10
+    property bool cfg_badgeAutoPosition: true
+    property bool cfg_badgeAutoPositionDefault: true
+    property int cfg_badgeCountCorner: 1
+    property int cfg_badgeCountCornerDefault: 1
+    property int cfg_badgeAudioCorner: 0
+    property int cfg_badgeAudioCornerDefault: 0
     property int cfg_badgeColorMode: 0
     property int cfg_badgeColorModeDefault: 0
     property string cfg_badgeCustomColor: "#ff3b30"

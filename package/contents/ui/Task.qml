@@ -1050,6 +1050,9 @@ Item {
             maxZoom: taskIconBox.maxZoom
             vertical: task.tasksRoot.vertical
             location: task.tasksRoot.effectiveLocation
+            autoPosition: task.config.badgeAutoPosition
+            countCorner: task.config.badgeCountCorner
+            audioCorner: task.config.badgeAudioCorner
             highlighted: task.highlighted
             dotMode: task.config.badgeDotMode
             dotThreshold: task.config.badgeDotThreshold

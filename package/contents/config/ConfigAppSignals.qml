@@ -100,6 +100,43 @@ ConfigPage {
                     }
                 }
             }
+            // Where the count and the audio mark sit on a button: by the
+            // panel's edge, or each in a corner picked here.
+            RowLayout {
+                Layout.fillWidth: true
+                enabled: dotMode.enabled
+                spacing: Kirigami.Units.smallSpacing
+                Label {
+                    text: Wrappers.i18n("Badge position:")
+                }
+                CheckBox {
+                    id: badgeAutoPosition
+                    text: Wrappers.i18nc("Badge position", "Automatic")
+                    checked: signalsPage.cfg_badgeAutoPosition
+                    onToggled: signalsPage.cfg_badgeAutoPosition = checked
+                }
+                ConfigHint {
+                    target: badgeAutoPosition
+                    info: Wrappers.i18n("By the button's side away from the screen edge.")
+                }
+            }
+            RowLayout {
+                enabled: dotMode.enabled && !badgeAutoPosition.checked
+                spacing: Kirigami.Units.largeSpacing * 2
+                Item { implicitWidth: Kirigami.Units.gridUnit }
+                CornerPicker {
+                    text: Wrappers.i18nc("A badge: the notification count", "Count")
+                    corner: signalsPage.cfg_badgeCountCorner
+                    takenCorner: signalsPage.cfg_badgeAudioCorner
+                    onPicked: (corner) => signalsPage.cfg_badgeCountCorner = corner
+                }
+                CornerPicker {
+                    text: Wrappers.i18nc("A badge: the mark of an app playing audio", "Audio")
+                    corner: signalsPage.cfg_badgeAudioCorner
+                    takenCorner: signalsPage.cfg_badgeCountCorner
+                    onPicked: (corner) => signalsPage.cfg_badgeAudioCorner = corner
+                }
+            }
         }
 
         ConfigTab {

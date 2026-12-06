@@ -32,6 +32,11 @@ Item {
     property real maxZoom: 1  // and its zoom when fully hovered
     property bool vertical: false
     property int location: PlasmaCore.Types.BottomEdge
+    // Off: each badge in a corner of its own, picked in the settings
+    // (0 top left, 1 top right, 2 bottom left, 3 bottom right).
+    property bool autoPosition: true
+    property int countCorner: 1
+    property int audioCorner: 0
     property bool highlighted: false
     property int dotMode: 2
     property int dotThreshold: 10
@@ -101,18 +106,37 @@ Item {
     readonly property real nearOffset: (vertical ? button.height : button.width) / 2 - restDiameter * 1.35
     readonly property real restLift: restDiameter * 0.1
 
+    // A picked corner: across the panel the badge pokes past the button's
+    // edge as an automatic one does; along it, it stays inside the button,
+    // so it doesn't meet the badges of the next button. Each grows away
+    // from the button's middle, so two badges never cover each other.
+    function corner(isCount: bool): int {
+        return autoPosition ? -1 : (isCount ? countCorner : audioCorner);
+    }
     function growsLeft(isCount: bool): bool {
+        const c = corner(isCount);
+        if (c >= 0) return (c & 1) === 0;
         return vertical ? farEdge === Qt.LeftEdge : !isCount;
     }
     function growsUp(isCount: bool): bool {
+        const c = corner(isCount);
+        if (c >= 0) return c < 2;
         return vertical ? !isCount : farEdge === Qt.TopEdge;
     }
     function anchorX(isCount: bool): real {
+        const c = corner(isCount);
+        if (c >= 0 && !vertical) return button.x + button.width / 2 + ((c & 1) === 0 ? -nearOffset : nearOffset);
+        if (c >= 0) return (c & 1) === 0 ? button.x - restLift + restDiameter
+                                         : button.x + button.width + restLift - restDiameter;
         if (!vertical) return button.x + button.width / 2 + (isCount ? nearOffset : -nearOffset);
         return farEdge === Qt.LeftEdge ? button.x - restLift + restDiameter
                                        : button.x + button.width + restLift - restDiameter;
     }
     function anchorY(isCount: bool): real {
+        const c = corner(isCount);
+        if (c >= 0 && vertical) return button.y + button.height / 2 + (c < 2 ? -nearOffset : nearOffset);
+        if (c >= 0) return c < 2 ? button.y - restLift + restDiameter
+                                 : button.y + button.height + restLift - restDiameter;
         if (vertical) return button.y + button.height / 2 + (isCount ? nearOffset : -nearOffset);
         return farEdge === Qt.TopEdge ? button.y - restLift + restDiameter
                                       : button.y + button.height + restLift - restDiameter;

@@ -649,6 +649,18 @@
       <label>Badge size in pixels below which badges are shown as dots (badgeDotMode 2).</label>
       <default>10</default>
     </entry>
+    <entry name="badgeAutoPosition" type="Bool">
+      <label>Place the badges by the panel's edge: by the button's side away from it. Off: the corners below.</label>
+      <default>true</default>
+    </entry>
+    <entry name="badgeCountCorner" type="Int">
+      <label>The corner of the notification count when badgeAutoPosition is off: 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right</label>
+      <default>1</default>
+    </entry>
+    <entry name="badgeAudioCorner" type="Int">
+      <label>The corner of the audio mark when badgeAutoPosition is off: 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right</label>
+      <default>0</default>
+    </entry>
     <entry name="badgeColorMode" type="Enum">
       <label>Notification badge background color mode: 0 = Theme background, 1 = Fixed red, 2 = System accent color, 3 = Custom color</label>
       <default>0</default>
