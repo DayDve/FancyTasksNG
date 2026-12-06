@@ -163,9 +163,18 @@ Item {
     }
 
     transform: [
+        // The attention jump goes away from the panel's edge.
         Translate {
             id: attentionTranslate
-            y: 0
+            readonly property point away: {
+                if (iconBox.location === PlasmaCore.Types.TopEdge) return Qt.point(0, 1);
+                if (iconBox.location === PlasmaCore.Types.LeftEdge) return Qt.point(1, 0);
+                if (iconBox.location === PlasmaCore.Types.RightEdge) return Qt.point(-1, 0);
+                return Qt.point(0, -1);
+            }
+            property real jump: 0
+            x: away.x * jump
+            y: away.y * jump
         },
         Scale {
             id: zoomScale
@@ -197,18 +206,18 @@ Item {
         id: attentionAnimation
         running: iconBox._taskHasModel && iconBox.taskItem.model.IsDemandingAttention && iconBox._iconsOnly && iconBox.config.animateAttentionStatus && !iconBox._taskHighlighted
         loops: Animation.Infinite
-        onRunningChanged: if (!running) attentionTranslate.y = 0
+        onRunningChanged: if (!running) attentionTranslate.jump = 0
 
         NumberAnimation {
             target: attentionTranslate
-            property: "y"
-            to: -Kirigami.Units.gridUnit / 3.5
+            property: "jump"
+            to: Kirigami.Units.gridUnit / 3.5
             duration: 300
             easing.type: Easing.OutQuad
         }
         NumberAnimation {
             target: attentionTranslate
-            property: "y"
+            property: "jump"
             to: 0
             duration: 400
             easing.type: Easing.OutBounce
