@@ -34,7 +34,8 @@ Item {
     QtCore.Settings {
         id: previewSettings
         category: "FancyTasksNGLivePreview"
-        property bool showLivePreview: true
+        // Off until turned on: it takes much of the page's height.
+        property bool showLivePreview: false
         property int previewSize: 48
     }
 

@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Audio Mark Appearance:** The audio mark has its own tab under App Signals: its size relative to the notification count, its color (the theme's, the accent or a custom one) and an optional round background like the count's.
 
 ### Changed
+- **Settings Preview Off by Default:** The preview at the top of a settings section is off until turned on with its "Preview" checkbox, as it takes much of the page's height; the choice is kept for every section.
 - **Task List in Task Layout:** The Task List section of the settings is now part of Task Layout: its Filters, Grouping and Sorting tabs come after Buttons and Placement.
 - **Window Indicators as One Type with Presets:** Indicators are one per window, in the group's window order, and the Line and Dashes styles became presets of their sizes, with a new Dots one; changing a size by hand makes it Custom. A line now marks the active window, with the other windows as indicators beside it on their side (at most 4 in all); with more windows a "+" stands in for the outermost one on the side with more hidden windows. The active window's indicator can have a color of its own. The old style is carried over.
 - **Settings Sidebar Icons:** The sections of the settings have icons of their own, drawn as one set. They follow the color scheme, light or dark, and the color of the selected section.
