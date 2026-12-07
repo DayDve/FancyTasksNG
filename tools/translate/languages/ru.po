@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Fancy Tasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-06 18:44+0200\n"
+"POT-Creation-Date: 2026-12-07 00:37+0200\n"
 "PO-Revision-Date: 2025-12-22 13:00+0300\n"
 "Last-Translator: Vitaliy Elin <daydve@smbit/.pro>\n"
 "Language-Team: Russian\n"
@@ -300,26 +300,26 @@ msgstr "Всегда"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Badge position:"
-msgstr"Положение бейджей:"
+msgstr "Положение бейджей:"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "Badge position"
 msgid "Automatic"
-msgstr"Автоматически"
+msgstr "Автоматически"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "By the button's side away from the screen edge."
-msgstr"У края кнопки, дальнего от края экрана."
+msgstr "У края кнопки, дальнего от края экрана."
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "A badge: the notification count"
 msgid "Count"
-msgstr"Счётчик"
+msgstr "Счётчик"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgctxt "A badge: the mark of an app playing audio"
 msgid "Audio"
-msgstr"Звук"
+msgstr "Звук"
 
 #: package/contents/config/ConfigAppSignals.qml
 msgid "Counter"
@@ -1785,6 +1785,14 @@ msgid "Hide other windows when hovering over a window in the tooltip"
 msgstr "Скрывать другие окна при наведении на окно во всплывающей подсказке"
 
 #: package/contents/config/ConfigTooltips.qml
+msgid "Keep a preview opened by a click until a click elsewhere"
+msgstr"Не закрывать превью, открытое щелчком, до щелчка в другом месте"
+
+#: package/contents/config/ConfigTooltips.qml
+msgid "For a group button whose click shows the window previews."
+msgstr"Для кнопки группы, у которой щелчок показывает миниатюры окон."
+
+#: package/contents/config/ConfigTooltips.qml
 msgid "Tooltips are turned off."
 msgstr "Всплывающие подсказки выключены."
 
@@ -2011,22 +2019,22 @@ msgstr "Обесцвечивать при сворачивании"
 #: package/contents/config/CornerPicker.qml
 msgctxt "A corner of a task button"
 msgid "Top left"
-msgstr"Слева вверху"
+msgstr "Слева вверху"
 
 #: package/contents/config/CornerPicker.qml
 msgctxt "A corner of a task button"
 msgid "Top right"
-msgstr"Справа вверху"
+msgstr "Справа вверху"
 
 #: package/contents/config/CornerPicker.qml
 msgctxt "A corner of a task button"
 msgid "Bottom left"
-msgstr"Слева внизу"
+msgstr "Слева внизу"
 
 #: package/contents/config/CornerPicker.qml
 msgctxt "A corner of a task button"
 msgid "Bottom right"
-msgstr"Справа внизу"
+msgstr "Справа внизу"
 
 #: package/contents/config/IconImportOptions.qml
 msgid "Icons from the icon theme:"

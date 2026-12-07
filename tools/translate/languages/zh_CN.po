@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fancytasks\n"
 "Report-Msgid-Bugs-To: https://github.com/daydve/FancyTasksNG\n"
-"POT-Creation-Date: 2026-12-06 18:44+0200\n"
+"POT-Creation-Date: 2026-12-07 00:37+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1768,6 +1768,14 @@ msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml
 msgid "Hide other windows when hovering over a window in the tooltip"
+msgstr ""
+
+#: package/contents/config/ConfigTooltips.qml
+msgid "Keep a preview opened by a click until a click elsewhere"
+msgstr ""
+
+#: package/contents/config/ConfigTooltips.qml
+msgid "For a group button whose click shows the window previews."
 msgstr ""
 
 #: package/contents/config/ConfigTooltips.qml

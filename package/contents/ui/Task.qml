@@ -718,6 +718,10 @@ Item {
         onPressedChanged: if (pressed) pressHold.restart()
 
         function leftClick(): void {
+            // A preview this button opened by a click and keeps open stays
+            // as it is.
+            if (task.tasksRoot.clickPreviewPinned && task.tasksRoot.toolTipOpenedByClick === task)
+                return;
             task.tasksRoot.currentHoveredTask = null;
             openTimer.stop();
             if (task.containsMouse)

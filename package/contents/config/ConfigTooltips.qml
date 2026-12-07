@@ -63,6 +63,23 @@ ConfigPage {
                     onToggled: tooltipsPage.cfg_highlightWindows = checked
                 }
             }
+            RowLayout {
+                Layout.fillWidth: true
+                Item { implicitWidth: Kirigami.Units.gridUnit }
+                CheckBox {
+                    id: keepClickPreviewsOpen
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
+                    enabled: enableToolTips.checked
+                    text: Wrappers.i18n("Keep a preview opened by a click until a click elsewhere")
+                    checked: tooltipsPage.cfg_keepClickPreviewsOpen
+                    onToggled: tooltipsPage.cfg_keepClickPreviewsOpen = checked
+                }
+                ConfigHint {
+                    target: keepClickPreviewsOpen
+                    info: Wrappers.i18n("For a group button whose click shows the window previews.")
+                }
+            }
         }
 
         ConfigTab {

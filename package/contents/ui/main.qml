@@ -351,6 +351,18 @@ PlasmoidItem {
     // then stays until clicked again or dismissed, in text mode for groups).
     property Task currentHoveredTask: null
     property Task toolTipOpenedByClick: null
+    // With keepClickPreviewsOpen, a tooltip opened by a click stays until a
+    // window is picked or a click lands elsewhere (clickCatcher).
+    readonly property bool clickPreviewPinned: tasks.config.keepClickPreviewsOpen && toolTipOpenedByClick !== null
+    onClickPreviewPinnedChanged: {
+        if (clickPreviewPinned) {
+            clickCatcher.visible = true;
+            clickCatcher.requestActivate();
+            clickCatcherItem.forceActiveFocus();
+        } else {
+            clickCatcher.visible = false;
+        }
+    }
     property Task instantHoveredTask: null
     property int instantHoveredIndex: instantHoveredTask ? instantHoveredTask.index : -1
     property real instantHoveredFraction: 0.5
@@ -488,9 +500,9 @@ PlasmoidItem {
         // A tooltip opened by a click waits longer while the pointer is on
         // its way from the button to it, so crossing the gap doesn't close it.
         interval: tasks.toolTipOpenedByClick !== null && !tasks.tooltipReached ? 1500 : 250
-        running: !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
+        running: !tasks.clickPreviewPinned && !tasks.groupHintMode && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && tasks.currentHoveredTask !== null && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem
         onTriggered: {
-            if (!tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
+            if (!tasks.clickPreviewPinned && !tasks.isTooltipHovered && !tasks.thumbnailMenuOpen && (tasks.currentHoveredTask && !tasks.currentHoveredTask.containsMouse && tasks.currentHoveredTask !== mouseHandler.hoveredItem)) {
                 tasks.currentHoveredTask = null;
             }
         }
@@ -1050,6 +1062,29 @@ PlasmoidItem {
         interval: Math.max(1, tasks.config.letterJumpTimeout) * 1000
         onTriggered: tasks.endHintMode()
     }
+    // A pinned click preview's way to see a click elsewhere: a tiny window
+    // that takes the keyboard while the preview is up, as Letter Jump's does.
+    // A click anywhere else takes it away and still lands where it was
+    // made; then, or on Esc, the preview closes. The preview itself stays a
+    // tooltip that takes no focus.
+    PlasmaCore.Dialog {
+        id: clickCatcher
+        visualParent: tasks
+        location: tasks.effectiveLocation
+        type: PlasmaCore.Dialog.PopupMenu
+        backgroundHints: PlasmaCore.Types.NoBackground
+        hideOnWindowDeactivate: true
+        onVisibleChanged: if (!visible && tasks.clickPreviewPinned) tasks.dismissTooltip()
+
+        mainItem: Item {
+            id: clickCatcherItem
+            implicitWidth: 1
+            implicitHeight: 1
+            focus: true
+            Keys.onEscapePressed: tasks.dismissTooltip()
+        }
+    }
+
     PlasmaCore.Dialog {
         id: letterJumpPopup
         // Over the task buttons, not the whole widget (it can fill the panel).

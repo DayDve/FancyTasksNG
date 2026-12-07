@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Previews Kept Open After a Click:** New option under Task Tooltips: a group's previews opened by a click stay open when the pointer leaves and on another click on the same button, until a window is picked, a click lands anywhere else (that click still does what it would) or Esc is pressed. Off by default.
 - **Badge Position:** App Signals can put the notification count and the audio mark each in a corner of its own, picked on a square of four corners; by default they stay by the button's side away from the screen edge, as before.
 - **Closing a Window From a Group Tooltip:** The thumbnail (or row) of a window closed from a group's tooltip fades and shrinks away, and the others slide into its place. No animation when Plasma's animations are off.
 - **Links Menu in the Settings:** A menu button in the header of every settings section opens the project on GitHub, the KDE Store page, the list of changes, a bug report or a feature request, ways to support me, and my other projects.
