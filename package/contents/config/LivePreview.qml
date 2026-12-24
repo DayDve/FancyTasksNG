@@ -439,6 +439,9 @@ Item {
                                         colorization: 1.0
                                         colorizationColor: {
                                             if (!mockTask.cfgReady) return "transparent";
+                                            if (mockTask.isInactive && !mockTask.isHovered) {
+                                                return mockTask.cfg.cfg_buttonColorizeInactiveCustom;
+                                            }
                                             return mockTask.cfg.cfg_buttonColorizeDominant ?
                                                 mockTask.indicatorColor : mockTask.cfg.cfg_buttonColorizeCustom;
                                         }
