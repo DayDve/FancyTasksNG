@@ -773,7 +773,7 @@ Item {
             colorization: 1.0
             colorizationColor: (task.model.IsDemandingAttention && task.config.attentionCustomColorEnabled) ?
                 task.config.attentionCustomColor :
-                (task.config.buttonColorizeDominant ? backgroundFrame.indicatorColor : task.config.buttonColorizeCustom)
+                ((!task.model.IsActive && !backgroundFrame.isHovered) ? task.config.buttonColorizeInactiveCustom : (task.config.buttonColorizeDominant ? backgroundFrame.indicatorColor : task.config.buttonColorizeCustom))
         }
 
         // Avoid repositioning delegate item after dragFinished

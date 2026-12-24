@@ -311,12 +311,28 @@ ConfigPage {
         onToggled: appearancePage.cfg_disableButtonInactiveSvg = checked
                 }
     
-                CheckBox {
-        id: cfg_buttonColorizeInactive
-        text: Wrappers.i18n("Colorize inactive buttons")
-        enabled: !cfg_disableButtonSvg.checked && appearancePage.cfg_buttonColorize && !cfg_disableButtonInactiveSvg.checked
-        checked: appearancePage.cfg_buttonColorizeInactive
-        onToggled: appearancePage.cfg_buttonColorizeInactive = checked
+                RowLayout {
+        spacing: appearancePage.smallSpacing
+        CheckBox {
+            id: cfg_buttonColorizeInactive
+            text: Wrappers.i18n("Colorize inactive buttons")
+            enabled: !cfg_disableButtonSvg.checked && appearancePage.cfg_buttonColorize && !cfg_disableButtonInactiveSvg.checked
+            checked: appearancePage.cfg_buttonColorizeInactive
+            onToggled: appearancePage.cfg_buttonColorizeInactive = checked
+        }
+        KQuickAddons.ColorButton {
+            id: cfg_buttonColorizeInactiveCustom
+            showAlphaChannel: true
+            enabled: cfg_buttonColorizeInactive.enabled && cfg_buttonColorizeInactive.checked
+            visible: cfg_buttonColorizeInactive.checked
+            Layout.maximumHeight: buttonColorCombo.height
+            color: appearancePage.cfg_buttonColorizeInactiveCustom
+            onColorChanged: {
+                if (!Qt.colorEqual(color, appearancePage.cfg_buttonColorizeInactiveCustom)) {
+                    appearancePage.cfg_buttonColorizeInactiveCustom = color
+                }
+            }
+        }
                 }
     
                 Item { height: appearancePage.largeSpacing }

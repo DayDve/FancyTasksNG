@@ -149,6 +149,8 @@ Kirigami.Page {
     property bool cfg_buttonColorizeDominantDefault: true
     property string cfg_buttonColorizeCustom: ""
     property string cfg_buttonColorizeCustomDefault: "#FFFFFF"
+    property string cfg_buttonColorizeInactiveCustom: ""
+    property string cfg_buttonColorizeInactiveCustomDefault: "#026871"
     property bool cfg_disableButtonSvg: false
     property bool cfg_disableButtonSvgDefault: false
     property bool cfg_disableButtonInactiveSvg: false

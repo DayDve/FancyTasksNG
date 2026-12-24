@@ -401,6 +401,10 @@
       <label>Colorize inactive task buttons</label>
       <default>false</default>
     </entry>
+    <entry name="buttonColorizeInactiveCustom" type="String">
+      <label>Set a custom color for inactive task buttons.</label>
+      <default>#026871</default>
+    </entry>
     <entry name="buttonColorizeDominant" type="Bool">
       <label>Make the task button use the icon's dominant color</label>
       <default>true</default>
