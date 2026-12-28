@@ -23,10 +23,12 @@ Kirigami.Page {
     // Plasmoid.configuration.keys() and get pushed as initial properties
     // just like any other setting. Kept manually since sync_defaults.py only
     // knows about this plasmoid's own main.xml.
-    property bool cfg_expanding: false
-    property bool cfg_expandingDefault: false
-    property int cfg_length: 0
-    property int cfg_lengthDefault: 0
+    // Both can be undefined, which only fits a var: from Qt 6.12 on, a page
+    // whose initial property can't be set isn't created at all.
+    property var cfg_expanding
+    property var cfg_expandingDefault
+    property var cfg_length
+    property var cfg_lengthDefault
 
     property bool cfg_showOnlyCurrentScreen: false
     property bool cfg_showOnlyCurrentScreenDefault: false
